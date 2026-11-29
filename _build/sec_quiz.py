@@ -72,7 +72,7 @@ def home():
 </ul>
 <p>If two of those landed, start with <a href="organize/index.html">the organizing playbook</a>. If all four did, start with <a href="book.html">the book</a>.</p>
 """
-    body = summit_promo.card("Same weekend as the Libertarian Party of Ohio summit · Columbus", "Two days of cannabis education at the same hotel the same weekend: record sealing and expungement, patient and veteran rights, learning, cooking and healing. Built for veterans, people with disabilities, moms and families, patients and the cannabis community.", track="libertarianenough:summit") + body
+    body = summit_promo.card("Libertarians welcome · Columbus, Ohio", "Two days of cannabis education under the same roof as the Libertarian Party of Ohio summit: record sealing and expungement, patient and veteran rights, learning, cooking and healing. Built for veterans, people with disabilities, moms and families, patients and the cannabis community.", track="libertarianenough:summit") + body
     page("index.html", "Are you libertarian enough? The quiz, the guide and the organizing playbook | Libertarian Enough",
          "Take the cheeky libertarian purity test, see where you land on the political spectrum, and learn how to actually organize and fundraise in your state.",
          "", body, scripts=("assets/data.js", "assets/score.js", "assets/home.js"))
