@@ -17,7 +17,16 @@
   var BETTER = {un: -1, inc: 1, cost: -1, tax: -1, serv: 1, safe: -1, free: 1, rb: 1, fund: 1, moved: 1};
   var STEP = ["Not started", "Mapped", "Passed", "Built and working"];
   /* tuning, checked by a headless run over all 50 states and 4 parties */
-  var T = {base: 50, fat: 0.8, show: 3, trCap: 12, trGrow: 1.05, ad: 4, adKeep: 0.4, leg: 4, relCap: 20, relGrow: 1.03, resHelp: 4, resOther: 1};
+  var T = {base: 50, fat: 0.8, show: 3, trCap: 12, trGrow: 1.05, ad: 4, adKeep: 0.4, leg: 4, relCap: 20, relGrow: 1.03, resHelp: 4, resOther: 1,
+    sunsetV: 6, sunsetLen: 8, orderM: 0.6, ballotB: 0.7, referNeed: 60, ballotRel: -2, openRes: 2};
+  /* the routes a proposal can take */
+  var PATHS = {
+    bill: ["Pass it as a bill", "A normal vote in the legislature."],
+    sunset: ["Bill with a sunset clause", "Fence-sitters accept a trial run: +" + T.sunsetV + " votes. It ends after " + T.sunsetLen + " seasons unless you pass it again."],
+    order: ["Executive order", "No vote. It does about " + Math.round(T.orderM * 100) + "% as much as a law, and a judge or the next governor can undo it."],
+    ballot: ["Take it to the voters", "Gather signatures and skip the legislature. Voters decide next season, and lawmakers resent being gone around."],
+    refer: ["Ask lawmakers to put it on the ballot", "A constitutional change: " + T.referNeed + " of 100 votes sends it to the voters next season."]
+  };
 
   /* ------------------------------------------------------------ helpers */
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
@@ -29,6 +38,12 @@
   function stop(s) { return /[.?!]$/.test(s) ? s : s + "."; }
   function sign(v, d) { var s = Math.abs(v).toFixed(d); return (v > 0 ? "+" : v < 0 ? "−" : "") + s; }
   function comma(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+  function round2(n) { var a = Math.abs(n), q = a >= 10000 ? 1000 : a >= 1000 ? 100 : 10; return Math.round(n / q) * q; }
+  function people(n) { // a group's size, in plain words
+    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, "") + " million";
+    return comma(round2(n));
+  }
+  function votes(n) { var r = round2(n); return r === 0 ? "0" : (r > 0 ? "+" : "−") + comma(Math.abs(r)); }
   function money(m) {
     var a = Math.abs(m), neg = m < 0 ? "−" : "";
     if (a >= 1000) return neg + "$" + (a / 1000).toFixed(1).replace(/\.0$/, "") + " billion";
@@ -101,11 +116,13 @@
     D.blocs.forEach(function (b) { u += S.sh[b.id] * Math.max(0, 25 - mood(g, b.id, c)) / 25 * 100; });
     return u;
   }
-  function legBase(g) {
+  function legBase(g, maps) {
     var S = st(g), p = g.party, L = S.leg, base;
     if (p === "R" || p === "D") base = L === p ? 64 : L === "split" ? 46 : 30;
     else base = L === "split" ? 40 : 36;
     if (S.sup && S.sup !== p) base -= 6;
+    // fair maps: closer seats, a legislature that looks more like the voters
+    if (maps || (g.mech && g.mech.maps)) base = Math.round(base + (46 - base) * 0.5);
     return base;
   }
   function legNow(g) { return Math.round(legBase(g) + g.rel + (approval(g) - 50) * 0.3 - unrest(g) / 5); }
@@ -117,13 +134,120 @@
     return Math.round(s);
   }
 
+  /* ------------------------------------------------------------ who it moves, in voters */
+  function voters(g, id) { var S = st(g); return S.sh[id] * S.tv; }
+  // How each group's mood would move if fx and b happened now, and what that is in voters.
+  function impact(g, fx, b) {
+    var c0 = concerns(g), keep = {}, k;
+    for (k in fx) { keep[k] = g.ind[k]; g.ind[k] += fx[k]; }
+    var c1 = concerns(g);
+    for (k in keep) g.ind[k] = keep[k];
+    var rows = [], net = 0, gain = 0, loss = 0;
+    D.blocs.forEach(function (bl) {
+      var id = bl.id, m0 = mood(g, id, c0), x = (b && b[id]) || 0;
+      g.bl[id].dir += x; var m1 = mood(g, id, c1); g.bl[id].dir -= x;
+      var d = m1 - m0, v = voters(g, id), n = v * d / 100;
+      rows.push({id: id, v: v, d: d, n: n});
+      net += n; if (n > 0) gain += n; else loss -= n;
+    });
+    return {rows: rows, net: net, gain: gain, loss: loss};
+  }
+  function ripSum(g, o) {
+    var fx = {}, b = {};
+    (o.rip || []).forEach(function (r) {
+      if (!cond(g, r["if"])) return;
+      merge(fx, scaled(g, r.fx || {}, r.sc)); merge(b, scaledB(g, r.b || {}, r.bs, 1));
+    });
+    return {fx: fx, b: b};
+  }
+
+  /* ------------------------------------------------------------ the agenda: one proposal a season */
+  function agStatus(g, id) { return (g.ag && g.ag[id]) || ""; }
+  function agOpen(g, id) { var s = agStatus(g, id); return s !== "law" && s !== "pend"; }
+  function pathOk(g, a, p) {
+    if (a.paths.indexOf(p) < 0) return false;
+    if (p === "ballot") return !!st(g).fl.ini;
+    return true;
+  }
+  function ballotCost(g) { return g.mech && g.mech.hardpet ? 2 : 1; }
+  function ballotYes(g, a) {
+    var fx = scaled(g, a.fx || {}, a.sc), b = scaledB(g, a.b || {}, a.bs, 1), im = impact(g, fx, b), S = st(g), c = concerns(g), y = 0;
+    im.rows.forEach(function (r) { y += S.sh[r.id] * clamp(50 + 3.5 * r.d + (mood(g, r.id, c) - 50) * 0.25, 3, 97); });
+    return Math.round(y);
+  }
+  function agVote(g, a, p) {
+    if (p === "order") return null;
+    if (p === "ballot") return ballotYes(g, a);
+    var v = support(g, {how: "bill", side: a.side}) + (a.vadj || 0);
+    return p === "sunset" ? v + T.sunsetV : v;
+  }
+  function agNeed(p) { return p === "refer" ? T.referNeed : 50; }
+  function agMult(p) { return p === "order" ? [T.orderM, T.orderM] : p === "ballot" || p === "refer" ? [1, T.ballotB] : [1, 1]; }
+  function mechOn(g, d, a) {
+    var m = a.mech; if (!m) return;
+    if (m === "regcut") Object.keys(g.proj).forEach(function (k) { if (g.proj[k].s === 0) g.proj[k].s = 1; });
+    else if (m === "maps") g.q.push({at: g.t + 4, d: g.decs.indexOf(d), m: "maps"});
+    else g.mech[m] = 1;
+  }
+  function mechOff(g, a) { if (a.mech && a.mech !== "regcut" && a.mech !== "maps") g.mech[a.mech] = 0; }
+  function enact(g, d) {
+    var a = D.agenda[d.a], mm = agMult(d.p), idx = g.decs.indexOf(d);
+    var fx = scaled(g, a.fx || {}, a.sc, mm[0]), b = scaledB(g, a.b || {}, a.bs, mm[1]), im = impact(g, fx, b);
+    d.net = im.net; d.gain = im.gain; d.loss = im.loss;
+    d.fx = fx; addFx(g, fx, 1); d.b = b; addB(g, b);
+    d.ok = true; d.pend = false; d.at = g.t; g.ag[d.a] = "law";
+    (a.rip || []).forEach(function (r, ri) { if (cond(g, r["if"])) g.q.push({at: g.t + r.t, d: idx, ri: ri}); });
+    if (d.p === "sunset") g.q.push({at: g.t + T.sunsetLen, d: idx, sun: 1});
+    if (d.p === "order" && a.court) g.q.push({at: g.t + 2, d: idx, court: 1});
+    if (d.p !== "ballot" && d.p !== "refer") {
+      var worst = null, wv = -3.5;
+      for (var k in b) if (b[k] < wv) { wv = b[k]; worst = k; }
+      d.hurt = worst;
+    }
+    mechOn(g, d, a);
+  }
+  function propose(g, id, p) {
+    var a = D.agenda[id];
+    if (!a || g.days <= 0 || g.over || g.agT === g.t || !agOpen(g, id) || !pathOk(g, a, p)) return null;
+    if (p === "ballot") { if (g.chest < ballotCost(g)) return null; g.chest -= ballotCost(g); g.rel = clamp(g.rel + T.ballotRel, -20, T.relCap); }
+    var d = {a: id, p: p, t: g.t, ok: false, sup: null, fx: {}, b: {}, fired: {}, rfx: {}, rb: {}}, idx = g.decs.length, m, ok = true;
+    var ti = tpl(g, a.ti);
+    g.decs.push(d); g.agT = g.t; g.days -= 1; g.stats.agenda = (g.stats.agenda || 0) + 1;
+    if (a.rel) g.rel = clamp(g.rel + a.rel, -20, T.relCap);
+    if (p === "bill" || p === "sunset") {
+      d.sup = agVote(g, a, p);
+      if (d.sup >= 50) {
+        enact(g, d);
+        m = "“" + ti + "” passed with " + d.sup + " of 100 votes" + (p === "sunset" ? ", with a sunset clause: it ends in " + T.sunsetLen + " seasons unless you pass it again." : ".");
+      } else {
+        ok = false; d.b = scaledB(g, a.b || {}, a.bs, 0.4); addB(g, d.b); g.ag[id] = "failed";
+        m = "“" + ti + "” failed: " + d.sup + " of 100 votes, and it needed 50. The people against it noticed you tried.";
+      }
+    } else if (p === "order") {
+      enact(g, d);
+      m = "You signed an executive order: “" + ti + ".” No vote needed, but it does less than a law" + (a.court ? ", and a judge may block it." : ".");
+    } else if (p === "refer") {
+      d.sup = agVote(g, a, p);
+      if (d.sup >= T.referNeed) { d.pend = true; g.ag[id] = "pend"; g.q.push({at: g.t + 1, d: idx, vote: 1}); m = "Lawmakers voted " + d.sup + " of 100 to put “" + ti + "” on the ballot. Voters decide next season."; }
+      else { ok = false; g.ag[id] = "failed"; m = "“" + ti + "” stayed off the ballot: " + d.sup + " of 100 votes, and a constitutional change needs " + T.referNeed + "."; }
+    } else {
+      d.pend = true; g.ag[id] = "pend"; g.q.push({at: g.t + 1, d: idx, vote: 1});
+      m = "Your volunteers gathered the signatures. “" + ti + "” is on next season's ballot; polls have it at " + ballotYes(g, a) + "% yes.";
+    }
+    g.agM = m; g.dayLog.push({a: "agenda", m: m, ok: ok});
+    return {m: m, ok: ok, d: d};
+  }
+  function dItem(d) { return d.a ? D.agenda[d.a] : D.cards[d.c].o[d.o]; }
+  function dName(g, d) { return (d.a ? tpl(g, D.agenda[d.a].ti) : tpl(g, D.cards[d.c].ti, d.t)).replace(/[.?!]$/, ""); }
+  function dLabel(d) { return d.a ? PATHS[d.p][0] : D.cards[d.c].o[d.o].l; }
+
   function newGame(code, party) {
     var S = D.states[code];
     var g = {v: 1, st: code, party: party, t: 0, screen: "brief",
       ind: {un: S.un, inc: 0, cost: 100, tax: 100, serv: 100, safe: 100, free: S.free0, fund: S.fund, rb: 0, pop: S.pop, moved: 0},
       bl: {}, base: {}, rel: 0, chest: 1, days: D.days, card: null, dec: null, follow: [], di: 0, q: [], decs: [], proj: {},
-      news: [], dayLog: [], stats: {show: 0, leg: 0, money: 0, ads: 0, speech: 0, fix: 0, results: 0}, hist: [], prev: {},
-      recallW: 0, recallAt: -1, unrestN: 0, over: null, scaledUp: false};
+      news: [], dayLog: [], stats: {show: 0, leg: 0, money: 0, ads: 0, speech: 0, fix: 0, results: 0, agenda: 0}, hist: [], prev: {},
+      recallW: 0, recallAt: -1, unrestN: 0, over: null, scaledUp: false, ag: {}, agT: -1, mech: {}};
     D.blocs.forEach(function (b) { g.bl[b.id] = {dir: 0, tr: 0, ad: 0}; g.base[b.id] = startMood(S, b, party); });
     // You won the election, so you start near half the state. Groups keep their differences;
     // a governor whose party fits the state starts a little ahead, one who doesn't a little behind.
@@ -141,7 +265,7 @@
 
   function draw(g) {
     var S = st(g), t = g.t, id;
-    if (t % 4 === 0) id = (g.ind.rb < -1.5 || g.ind.fund < 0) ? "budget_bad" : "budget";
+    if (t % 4 === 0) id = (g.ind.rb < (g.mech && g.mech.rainy ? -2.5 : -1.5) || g.ind.fund < 0) ? "budget_bad" : "budget";
     else if (S.fixed[String(t)]) id = S.fixed[String(t)];
     else if (g.follow.length) id = g.follow.shift();
     else if (g.di < S.deck.length) id = S.deck[g.di++];
@@ -156,8 +280,9 @@
     if (o.how === "bill" || o.how === "budget") { d.sup = support(g, o); d.ok = d.sup >= 50; }
     var idx = g.decs.length;
     if (d.ok) {
-      d.fx = scaled(g, o.fx || {}, o.sc); addFx(g, d.fx, 1);
-      d.b = scaledB(g, o.b || {}, o.bs, 1); addB(g, d.b);
+      d.fx = scaled(g, o.fx || {}, o.sc); d.b = scaledB(g, o.b || {}, o.bs, 1);
+      var im = impact(g, d.fx, d.b); d.net = im.net; d.gain = im.gain; d.loss = im.loss;
+      addFx(g, d.fx, 1); addB(g, d.b);
       (o.rip || []).forEach(function (r, ri) { if (cond(g, r["if"])) g.q.push({at: g.t + r.t, d: idx, ri: ri}); });
       if (o.court) g.q.push({at: g.t + 2, d: idx, court: 1});
       if (o.adv) { var p = g.proj[o.adv]; if (p.s < 2) { p.s = 2; d.adv = o.adv; } }
@@ -238,9 +363,10 @@
       var p = g.proj[arg], P = D.projects[arg];
       if (!p || p.s !== 3 || p.shown) return null;
       p.shown = true;
-      D.blocs.forEach(function (b) { g.bl[b.id].tr = Math.min(T.trCap, g.bl[b.id].tr + (P.help.indexOf(b.id) >= 0 ? T.resHelp : T.resOther)); });
+      var ob = g.mech && g.mech.open ? T.openRes : 0;
+      D.blocs.forEach(function (b) { g.bl[b.id].tr = Math.min(T.trCap, g.bl[b.id].tr + (P.help.indexOf(b.id) >= 0 ? T.resHelp : T.resOther) + ob); });
       m = "You showed " + st(g).n + " what works now, not what you passed. " + P.name + ": how long? " + P.q4[0] + " How much? " + P.q4[1] +
-        " What if I mess up? " + P.q4[2] + " Can I figure it out? " + P.q4[3];
+        " What if I mess up? " + P.q4[2] + " Can I figure it out? " + P.q4[3] + (ob ? " Your open checkbook lets anyone check the numbers, so it lands harder." : "");
     } else return null;
     g.days -= 1; g.stats[a] = (g.stats[a] || 0) + 1;
     g.dayLog.push({a: a, m: m, ok: ok});
@@ -256,11 +382,33 @@
       return;
     }
     var d = g.decs[it.d];
-    if (!d || !d.ok || d.rep || d.blocked) return;
-    var c = D.cards[d.c], o = c.o[d.o];
+    if (it.vote) {
+      var a = D.agenda[d.a], yes = ballotYes(g, a), ti = tpl(g, a.ti);
+      d.yes = yes; d.pend = false;
+      if (yes >= 50) {
+        enact(g, d);
+        g.news.push({k: "good", h: "Voters pass “" + ti + ",” " + yes + "% to " + (100 - yes) + "%", x: "It's law, and because voters passed it, it can't be repealed by petition."});
+      } else {
+        g.ag[d.a] = "failed";
+        g.news.push({k: "bad", h: "Voters reject “" + ti + ",” " + (100 - yes) + "% to " + yes + "%", x: "Nothing changes. You can try again another season."});
+      }
+      return;
+    }
+    if (!d || !d.ok || d.rep || d.blocked || d.exp) return;
+    var o = dItem(d), nm = dName(g, d);
+    if (it.m === "maps") {
+      g.mech.maps = 1;
+      g.news.push({k: "good", h: "The new maps are in", x: "Fewer safe seats and closer races: the legislature looks more like the state. A typical bill now starts at " + legNow(g) + " of 100 votes."});
+      return;
+    }
+    if (it.sun) {
+      addFx(g, d.fx, -1); addB(g, d.b, -0.5); d.exp = true; g.ag[d.a] = "expired"; mechOff(g, o);
+      g.news.push({k: "warn", h: "“" + nm + "” expired under its sunset clause", x: "What it did is undone. Pass it again from your agenda if you want it back."});
+      return;
+    }
     if (it.court) {
-      addFx(g, d.fx, -1); d.blocked = true;
-      g.news.push({k: "bad", h: "A judge blocks your order on " + tpl(g, c.ti, d.t).toLowerCase(), x: "An executive order that reaches past your authority ends up in court. The order is off."});
+      addFx(g, d.fx, -1); d.blocked = true; if (d.a) { g.ag[d.a] = "blocked"; mechOff(g, o); }
+      g.news.push({k: "bad", h: "A judge blocks your order on " + nm.toLowerCase(), x: "An executive order that reaches past your authority ends up in court. The order is off."});
       return;
     }
     var r = o.rip[it.ri];
@@ -268,7 +416,7 @@
     addFx(g, fx, 1); addB(g, b); merge(d.rfx, fx); merge(d.rb, b);
     d.fired[it.ri] = g.t;
     if (r.card) g.follow.push(r.card);
-    g.news.push({k: "rip", o: r.o, h: tpl(g, r.h), x: tpl(g, r.x), from: tpl(g, c.ti, d.t).replace(/[.?!]$/, "") + ": " + o.l, at: when(d.t), fx: fx, b: b, src: r.src});
+    g.news.push({k: "rip", o: r.o, h: tpl(g, r.h), x: tpl(g, r.x), from: nm + ": " + dLabel(d), at: when(d.t), fx: fx, b: b, src: r.src});
   }
 
   function endSeason(g) {
@@ -285,6 +433,7 @@
     i.moved += mv; i.pop += mv; i.rb += mv / S.pop * 100 * 0.6;
     if (g.t % 4 === 3) {
       var dl = i.rb / 100 * S.gf; i.fund += dl;
+      if (g.mech.rainy) i.fund += 0.005 * S.gf;
       g.news.push({k: dl >= 0 ? "good" : "bad", h: "Year " + (Math.floor(g.t / 4) + 1) + " closes " + (Math.abs(dl) < 1 ? "with the books balanced" : dl > 0 ? "with a surplus of " + money(dl) : "with a deficit of " + money(-dl)),
         x: "The rainy-day fund is now " + money(i.fund) + "."});
     }
@@ -306,17 +455,18 @@
     });
     if (angry.length) g.news.push({k: "warn", h: "Grumbling: " + angry.map(function (b) { return b.name.toLowerCase(); }).join(", "), x: "Letters, calls, angry posts. Below 25 it turns into protests."});
     if (S.fl.ref || S.fl.ini) {
+      var petAt = g.mech.hardpet ? 15 : 22;
       g.decs.forEach(function (d, n) {
-        if (!d.ok || d.rep || !d.hurt || d.blocked) return;
-        var hm = mood(g, d.hurt, c), name = tpl(g, D.cards[d.c].ti, d.t).replace(/[.?!]$/, "");
-        if (d.pet == null && hm < 22) {
+        if (!d.ok || d.rep || !d.hurt || d.blocked || d.exp) return;
+        var hm = mood(g, d.hurt, c), name = dName(g, d);
+        if (d.pet == null && hm < petAt) {
           d.pet = g.t + 2;
           g.news.push({k: "bad", h: BM[d.hurt].name + " start a petition to repeal your " + name.toLowerCase() + " law",
             x: "In " + S.n + " voters can put a law on the ballot to repeal it. The vote comes in two seasons, unless they cool off. Ohio voters repealed the union law SB 5 that way in 2011, 62% to 38%."});
         } else if (d.pet != null && !d.petDone && g.t >= d.pet) {
           d.petDone = true;
           if (hm < 30) {
-            addFx(g, d.fx, -1); d.rep = true;
+            addFx(g, d.fx, -1); d.rep = true; if (d.a) { g.ag[d.a] = "repealed"; mechOff(g, D.agenda[d.a]); }
             g.news.push({k: "bad", h: "Voters repeal your " + name.toLowerCase() + " law", x: "The repeal passed. What it did is undone, and anything still coming from it won't happen."});
           } else g.news.push({k: "good", h: "The repeal of your " + name.toLowerCase() + " law fails", x: BM[d.hurt].name + " cooled off before the vote."});
         }
@@ -351,7 +501,8 @@
   }
 
   var E = {newGame: newGame, choose: choose, act: act, endSeason: endSeason, approval: approval, mood: mood, legNow: legNow,
-    support: support, unrest: unrest, projStep: projStep, nextStep: nextStep};
+    support: support, unrest: unrest, projStep: projStep, nextStep: nextStep, impact: impact, ripSum: ripSum, propose: propose,
+    agVote: agVote, agOpen: agOpen, pathOk: pathOk, ballotYes: ballotYes, ballotCost: ballotCost, scaled: scaled, scaledB: scaledB, T: T};
   W.SHE = E;
   if (typeof document === "undefined") return;
 
@@ -361,7 +512,21 @@
   var G = null, pick = {st: null, party: null};
 
   function save() { try { if (G) localStorage.setItem(KEY, JSON.stringify(G)); else localStorage.removeItem(KEY); } catch (e) {} }
-  function load() { try { var s = localStorage.getItem(KEY); if (s) { var g = JSON.parse(s); if (g && g.v === 1 && D.states[g.st]) return g; } } catch (e) {} return null; }
+  function load() {
+    try {
+      var s = localStorage.getItem(KEY);
+      if (s) {
+        var g = JSON.parse(s);
+        if (g && g.v === 1 && D.states[g.st]) {
+          // Terms saved before the agenda existed pick it up where they are.
+          if (!g.ag) { g.ag = {}; g.agT = -1; g.mech = {}; }
+          if (g.stats && g.stats.agenda == null) g.stats.agenda = 0;
+          return g;
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
   function gc(path) { try { if (W.goatcounter && W.goatcounter.count) W.goatcounter.count({path: path, title: "Statehouse", event: true}); } catch (e) {} }
 
   function fxVal(k, v) {
@@ -387,6 +552,26 @@
       var v = b[k], word = v >= 6 ? "love it" : v > 0 ? "like it" : v <= -6 ? "hate it" : "dislike it";
       return '<li class="' + (v > 0 ? "up" : "down") + '">' + icon(BM[k].icon) + "<span>" + esc(BM[k].name) + " " + word + " (" + sign(v, 0) + ")</span></li>";
     }).join("") + "</ul>";
+  }
+  function whoHTML(g, fx, b, lfx, lb, cap) {
+    var S = st(g), im = impact(g, fx, b), rows = im.rows.filter(function (r) { return Math.abs(r.d) >= 0.5; }).sort(function (x, y) { return y.n - x.n; });
+    var quiet = im.rows.filter(function (r) { return Math.abs(r.d) < 0.5; }).map(function (r) { return BM[r.id].name.toLowerCase(); });
+    var later = null;
+    if (lfx && (Object.keys(lfx).length || Object.keys(lb).length)) later = impact(g, merge(merge({}, fx), lfx), merge(merge({}, b), lb));
+    if (!rows.length && !later) return '<p class="sm sh-who0">No group would notice much either way.</p>';
+    var h = '<div class="tablewrap"><table class="sh-who"><caption>' + esc(cap || "Who it moves if it passes") + ', out of ' + people(S.tv) + ' voters</caption><thead><tr>' +
+      '<th scope="col">Group</th><th scope="col">Voters</th><th scope="col">Mood</th><th scope="col">Votes won or lost</th></tr></thead><tbody>';
+    rows.forEach(function (r) {
+      h += '<tr class="' + (r.n > 0 ? "up" : "down") + '"><th scope="row">' + icon(BM[r.id].icon) + esc(BM[r.id].name) + '</th><td>' + people(r.v) + "</td><td>" + sign(r.d, 0) +
+        '</td><td>' + votes(r.n) + "</td></tr>";
+    });
+    h += "</tbody><tfoot>";
+    var pts = function (n) { return " (" + sign(n / S.tv * 100, 1) + " approval)"; };
+    h += '<tr class="' + (im.net >= 0 ? "up" : "down") + '"><th scope="row" colspan="3">Net right away</th><td>' + votes(im.net) + pts(im.net) + "</td></tr>";
+    if (later) h += '<tr class="' + (later.net >= 0 ? "up" : "down") + '"><th scope="row" colspan="3">Net once what follows arrives</th><td>' + votes(later.net) + pts(later.net) + "</td></tr>";
+    h += "</tfoot></table></div>";
+    if (quiet.length && rows.length) h += '<p class="sm sh-quiet">Barely moved: ' + esc(quiet.join(", ")) + ".</p>";
+    return h;
   }
   function srcLinks(list) {
     if (!list || !list.length) return "";
@@ -473,13 +658,14 @@
     h += "<li>Cannabis is " + esc(S.v.canshort) + ". Medicaid " + (S.fl.med ? "was expanded" : "was never expanded") + ". " + (S.fl.rtw ? "It's a right-to-work state." : "It isn't a right-to-work state.") +
       (S.fl.groc ? " Groceries are taxed." : "") + "</li></ul>";
     h += '<h3>' + icon("people") + " Who lives here, and what they punish</h3><div class=\"tablewrap\"><table class=\"sh-tbl\"><caption>Voting groups in " + esc(S.n) +
-      ', sized from the state\'s data</caption><thead><tr><th scope="col">Group</th><th scope="col">Share of voters</th><th scope="col">How they feel about you</th><th scope="col">What they punish</th></tr></thead><tbody>';
+      ', sized from the state\'s data</caption><thead><tr><th scope="col">Group</th><th scope="col">Voters</th><th scope="col">How they feel about you</th><th scope="col">What they punish</th></tr></thead><tbody>';
     D.blocs.slice().sort(function (a, b) { return S.sh[b.id] - S.sh[a.id]; }).forEach(function (b) {
       var m = mood(g, b.id, c);
-      h += '<tr><th scope="row">' + icon(b.icon) + " " + esc(b.name) + "</th><td>" + Math.round(S.sh[b.id] * 100) + "%</td><td>" + Math.round(m) + " " + moodWord(m) + "</td><td>" + esc(b.punish) + "</td></tr>";
+      h += '<tr><th scope="row">' + icon(b.icon) + " " + esc(b.name) + "</th><td>" + people(voters(g, b.id)) + " (" + Math.round(S.sh[b.id] * 100) + "%)</td><td>" + Math.round(m) + " " + moodWord(m) + "</td><td>" + esc(b.punish) + "</td></tr>";
     });
     h += "</tbody></table></div>";
-    h += '<div class="after"><p><b>How you win:</b> be above 50% approval when voters decide at the end of Year 4. Each season you make one big decision and get ' + D.days +
+    h += '<p class="sm">Group sizes are shares of the ' + people(S.tv) + " people who voted for president in " + esc(S.n) + " in 2024. When a group's mood moves 1 point, about 1% of that group changes its mind about you.</p>";
+    h += '<div class="after"><p><b>How you win:</b> be above 50% approval when voters decide at the end of Year 4. Each season you make one big decision, can push one proposal from your agenda, and get ' + D.days +
       ' days on the calendar. Money buys a quick bump that fades. Time spent showing up, working the legislature and fixing one system completely keeps paying.</p></div>';
     h += '<p><button class="btn gold" data-a="begin">Start Year 1</button> <button class="btn ghost" data-a="quit">Pick a different state</button></p>';
     return h;
@@ -508,7 +694,7 @@
     h += '</ul><h3>' + icon("people") + " The people</h3><ul class=\"sh-blocs\">";
     D.blocs.slice().sort(function (a, b) { return S.sh[b.id] - S.sh[a.id]; }).forEach(function (b) {
       var m = mood(g, b.id, c), dm = m - (g.prev[b.id] == null ? m : g.prev[b.id]);
-      h += "<li>" + icon(b.icon) + '<span class="nm">' + esc(b.name) + ' <span class="sm">' + Math.round(S.sh[b.id] * 100) + "% of voters</span></span>" +
+      h += "<li>" + icon(b.icon) + '<span class="nm">' + esc(b.name) + ' <span class="sm">' + people(voters(g, b.id)) + " voters</span></span>" +
         meter(m, b.name + ": " + Math.round(m) + " out of 100") + '<span class="mv">' + Math.round(m) + " " + moodWord(m) +
         (Math.abs(dm) >= 1 ? ' <span class="' + (dm > 0 ? "up" : "down") + '">(' + sign(dm, 0) + " this season)</span>" : "") + "</span></li>";
     });
@@ -523,33 +709,35 @@
     if (g.decs.length) {
       h += '<details class="sh-log"><summary>Your decisions so far</summary><ol>';
       g.decs.forEach(function (d) {
-        var cc = D.cards[d.c];
-        h += "<li>" + when(d.t) + ": " + esc(stop(tpl(g, cc.ti, d.t))) + " " + esc(cc.o[d.o].l) + (d.ok ? "" : " (failed)") + (d.rep ? " (repealed by voters)" : "") + (d.blocked ? " (blocked by a judge)" : "") + "</li>";
+        h += "<li>" + when(d.t) + ": " + esc(stop(dName(g, d))) + " " + esc(dLabel(d)) + stateTag(d) + "</li>";
       });
       h += "</ol></details>";
     }
     return h;
   }
 
+  function stateTag(d) {
+    return (d.pend ? " (on the ballot)" : d.ok ? "" : d.yes != null ? " (voters said no)" : " (failed)") + (d.rep ? " (repealed by voters)" : "") + (d.blocked ? " (blocked by a judge)" : "") + (d.exp ? " (expired)" : "");
+  }
+  function legHint(g, s, need, reserve) {
+    for (var n = 1; n <= g.days - (reserve || 0); n++) {
+      if (s + Math.min(T.leg * n, T.relCap - g.rel) >= need) return " Spend " + n + " day" + (n > 1 ? "s" : "") + " working the legislature first and it passes.";
+    }
+    return "";
+  }
   function optHTML(g, o, n) {
+    var fx = scaled(g, o.fx || {}, o.sc), b = scaledB(g, o.b || {}, o.bs, 1), rs = ripSum(g, o), im = impact(g, fx, b);
     var h = '<li class="sh-o"><button type="button" class="sh-pick" data-a="choose" data-v="' + n + '"><b>' + esc(o.l) + "</b><span>" + esc(tpl(g, o.s)) + "</span>";
+    h += '<span class="sh-net ' + (im.net >= 0 ? "up" : "down") + '">Net: ' + votes(im.net) + " votes" + (o.how === "bill" || o.how === "budget" ? " if it passes" : "") + "</span>";
     if (o.how === "bill" || o.how === "budget") {
       var s = support(g, o);
       h += '<span class="sh-how ' + (s >= 50 ? "up" : "down") + '">' + (o.how === "budget" ? "Budget" : "Bill") + ": " + s + " of 100 votes, 50 to pass. " + (s >= 50 ? "It passes." : "It fails.");
-      if (s < 50) {
-        for (var need = 1; need <= g.days; need++) {
-          if (s + Math.min(T.leg * need, T.relCap - g.rel) >= 50) {
-            h += " Spend " + need + " day" + (need > 1 ? "s" : "") + " working the legislature first and it passes.";
-            break;
-          }
-        }
-      }
+      if (s < 50) h += legHint(g, s, 50, 0);
       h += "</span>";
     } else if (o.how === "order") h += '<span class="sh-how">Executive order: no vote needed.</span>';
     else h += '<span class="sh-how">No action.</span>';
     h += "</button>";
-    var fx = scaled(g, o.fx || {}, o.sc), b = scaledB(g, o.b || {}, o.bs, 1);
-    h += '<div class="sh-prev">' + chips(fx) + reacts(b);
+    h += '<div class="sh-prev">' + chips(fx) + whoHTML(g, fx, b, rs.fx, rs.b);
     if (o.adv) h += '<p class="sm">' + icon("layers") + " Moves the " + esc(D.projects[o.adv].name) + " fix to passed. You still have to build it.</p>";
     if (o.then) h += '<p class="sm">Expect this to come back next season.</p>';
     var rips = (o.rip || []).filter(function (r) { return cond(g, r["if"]); });
@@ -617,6 +805,85 @@
     return h + "</section>";
   }
 
+  /* --- the agenda */
+  function agIds(g) { return st(g).ag.filter(function (id) { return D.agenda[id]; }); }
+  function pathLine(g, a, p, can) {
+    var v = agVote(g, a, p), need = agNeed(p), mm = agMult(p), net = impact(g, scaled(g, a.fx || {}, a.sc, mm[0]), scaledB(g, a.b || {}, a.bs, mm[1])).net;
+    var lbl = PATHS[p][0], info = PATHS[p][1], st2 = "", good = true, dis = !can;
+    if (p === "ballot") {
+      var cost = ballotCost(g);
+      st2 = "Polls: " + v + "% yes. Costs " + cost + " from the war chest" + (g.chest < cost ? ", and you have " + g.chest + "." : ".");
+      good = v >= 50; if (g.chest < cost) dis = true;
+    } else if (p === "order") st2 = "No vote needed.";
+    else {
+      good = v >= need;
+      st2 = v + " of 100 votes, " + need + " needed. " + (good ? (p === "refer" ? "It goes to the voters." : "It passes.") : "It fails." + legHint(g, v, need, 1));
+    }
+    return '<li><button type="button" class="btn' + (good && !dis ? " gold" : "") + '" data-a="propose" data-v="' + a.id + '" data-p="' + p + '"' + (dis ? " disabled" : "") + ">" + esc(lbl) + "</button> " +
+      '<span class="sh-pathinfo"><span class="' + (good ? "up" : "down") + '">' + esc(st2) + "</span> Net " + votes(net) + " votes. " + esc(info) + "</span></li>";
+  }
+  function agItemHTML(g, id, can) {
+    var a = D.agenda[id], im = impact(g, scaled(g, a.fx || {}, a.sc), scaledB(g, a.b || {}, a.bs, 1));
+    var paths = a.paths.filter(function (p) { return pathOk(g, a, p); });
+    var main = paths[0], mv = agVote(g, a, main), sum;
+    if (main === "refer") sum = "Needs " + T.referNeed + " votes to reach the ballot: " + mv + " now";
+    else if (main === "ballot") sum = "Polls " + mv + "% yes";
+    else sum = "Bill: " + mv + " of 100 votes";
+    var stt = agStatus(g, id), tag = stt === "failed" ? " Failed before; you can try again." : stt === "expired" ? " Expired under its sunset clause." : stt === "repealed" ? " Repealed by voters." : stt === "blocked" ? " Blocked by a judge." : "";
+    var h = '<li><details class="sh-agi" data-k="a-' + id + '"><summary><b>' + esc(tpl(g, a.ti)) + '</b> <span class="sh-agsum"><span class="' + (im.net >= 0 ? "up" : "down") + '">Net ' + votes(im.net) + " votes</span>; " + esc(sum) + "." + esc(tag) + "</span></summary>";
+    // The details are built when the item is opened, so the page stays light with dozens of proposals.
+    return h + '<div class="sh-agbody" data-id="' + id + '">' + (openK["a-" + id] ? agBodyHTML(g, id, can) : "") + "</div></details></li>";
+  }
+  function agBodyHTML(g, id, can) {
+    var a = D.agenda[id], fx = scaled(g, a.fx || {}, a.sc), b = scaledB(g, a.b || {}, a.bs, 1), rs = ripSum(g, a);
+    var paths = a.paths.filter(function (p) { return pathOk(g, a, p); });
+    var h = "<p>" + esc(tpl(g, a.tx)) + "</p>" + chips(fx) + whoHTML(g, fx, b, rs.fx, rs.b);
+    if (a.mech === "maps") h += '<p class="sm">' + icon("layers") + " Once the new maps are in, about a year after it passes, a typical bill would start at " + legBase(g, true) + " of 100 votes instead of " + legBase(g) + " (before your relationships and approval).</p>";
+    if (a.mech === "regcut") h += '<p class="sm">' + icon("layers") + " Every system you haven't started fixing starts already mapped.</p>";
+    if (a.mech === "rainy") h += '<p class="sm">' + icon("dollar") + " A budget hole only opens when the deficit passes 2.5% instead of 1.5%, and half a percent of the budget is banked every year.</p>";
+    if (a.mech === "open") h += '<p class="sm">' + icon("signpost") + " Showing results earns +" + T.openRes + " more trust with every group.</p>";
+    if (a.mech === "hardpet") h += '<p class="sm">' + icon("ballot") + " Groups would need to be much angrier to petition against your laws, and your own ballot measures would cost 2 from the war chest instead of 1.</p>";
+    if (a.vadj) h += '<p class="sm">' + (a.vadj > 0 ? "Lawmakers like this one: +" + a.vadj + " votes." : "Lawmakers resist this one: " + a.vadj + " votes.") + (a.rel ? " Pushing it " + (a.rel > 0 ? "improves" : "hurts") + " your relationships with them (" + sign(a.rel, 0) + ")." : "") + "</p>";
+    else if (a.rel) h += '<p class="sm">Pushing it ' + (a.rel > 0 ? "improves" : "hurts") + " your relationships with lawmakers (" + sign(a.rel, 0) + ").</p>";
+    var rips = (a.rip || []).filter(function (r) { return cond(g, r["if"]); });
+    if (rips.length) {
+      h += '<details><summary>What tends to follow</summary><ul class="sh-rips">';
+      rips.forEach(function (r) {
+        h += "<li><b>" + (r.o === 2 ? "Second" : "Third") + " order, about " + r.t + " season" + (r.t > 1 ? "s" : "") + " later:</b> " + esc(tpl(g, r.h)) + ". " + esc(tpl(g, r.x)) + chips(scaled(g, r.fx || {}, r.sc)) + "</li>";
+      });
+      h += "</ul></details>";
+    }
+    var all = (a.src || []).slice();
+    (a.rip || []).forEach(function (r) { (r.src || []).forEach(function (k) { all.push(k); }); });
+    h += srcLinks(all);
+    h += '<h5>How to get it done</h5><ul class="sh-paths">' + paths.map(function (p) { return pathLine(g, a, p, can); }).join("") + "</ul>";
+    return h;
+  }
+  function agCan(g) { return g.agT !== g.t && g.days > 0; }
+  function agendaHTML(g) {
+    var ids = agIds(g), open = ids.filter(function (id) { return agOpen(g, id); }), used = g.agT === g.t, can = !used && g.days > 0;
+    var h = '<section class="sh-agenda" aria-labelledby="sh-ag-h"><h3 id="sh-ag-h">' + icon("scroll") + " Your agenda: " + open.length + " proposals, one a season</h3>";
+    h += "<p>The legislature takes up one proposal of yours a season, and pushing it takes a day. You have " + (D.turns - g.t) + " season" + (D.turns - g.t === 1 ? "" : "s") +
+      " left, so you can't do them all. Each one shows who it moves, in voters, before you choose.</p>";
+    if (used) {
+      h += '<p class="after sh-agnote" tabindex="-1">' + esc(g.agM || "This season's floor time is used.") + " You can push another proposal next season.</p>";
+    } else if (g.days <= 0) h += '<p class="sm">No days left this season. You can push a proposal next season.</p>';
+    D.acats.forEach(function (ct) {
+      var items = ids.filter(function (id) { return D.agenda[id].cat === ct[0]; });
+      if (!items.length) return;
+      var laws = items.filter(function (id) { return !agOpen(g, id); }), rest = items.filter(function (id) { return agOpen(g, id); });
+      h += '<details class="sh-agc" data-k="c-' + ct[0] + '"><summary>' + icon(ct[2]) + " " + esc(ct[1]) + ' <span class="sm">(' + rest.length + " open" + (laws.length ? ", " + laws.length + " done or on the ballot" : "") + ")</span></summary><ul class=\"sh-agl\">";
+      laws.forEach(function (id) {
+        var d = null; g.decs.forEach(function (x) { if (x.a === id) d = x; });
+        h += '<li class="sh-law">' + icon("halo") + " <b>" + esc(tpl(g, D.agenda[id].ti)) + ":</b> " + (agStatus(g, id) === "pend" ? "on the ballot next season" :
+          "law since " + when(d.at != null ? d.at : d.t) + (d.p === "ballot" || d.p === "refer" ? ", passed by voters" : d.p === "order" ? ", by executive order" : d.p === "sunset" ? ", until its sunset" : "")) + "</li>";
+      });
+      rest.forEach(function (id) { h += agItemHTML(g, id, can); });
+      h += "</ul></details>";
+    });
+    return h + "</section>";
+  }
+
   function newsHTML(g) {
     if (!g.news.length) return "";
     var h = '<section class="sh-news" aria-labelledby="sh-news-h"><h3 id="sh-news-h">' + icon("scroll") + " Since last season</h3><ul>";
@@ -642,7 +909,7 @@
       c.o.forEach(function (o, n) { if (cond(g, o["if"])) h += optHTML(g, o, n); });
       h += "</ol>";
     } else h += decidedHTML(g);
-    h += "</section>" + calHTML(g);
+    h += "</section>" + agendaHTML(g) + calHTML(g);
     h += '<p class="sh-end"><button type="button" class="btn gold" data-a="end"' + (g.dec === null ? " disabled" : "") + ">" +
       (g.dec === null ? "Decide first, then end the season" : g.t === D.turns - 1 ? "End the term: Election Day" : "End " + SEAS[g.t % 4]) + "</button>" +
       (g.dec !== null && g.days > 0 ? ' <span class="sm">You still have ' + g.days + " day" + (g.days > 1 ? "s" : "") + " on the calendar.</span>" : "") + "</p>";
@@ -684,6 +951,7 @@
     return '<svg class="sh-spark" viewBox="0 0 ' + w + " " + hh + '" role="img" aria-label="Approval from ' + Math.round(g.hist[0]) + "% to " + Math.round(g.hist[n - 1]) +
       '% over your term; the dashed line is 50%."><line x1="10" x2="' + (w - 10) + '" y1="' + y50 + '" y2="' + y50 + '" class="l50"/><polyline points="' + pts + '"/></svg>';
   }
+  function descD(g, d) { return d.a ? "“" + dName(g, d) + "”" : "“" + dLabel(d) + "” (" + dName(g, d).toLowerCase() + ")"; }
   function endHTML(g) {
     var S = st(g), k = endKey(g), E = ENDS[k], ap = approval(g), c = concerns(g), h = "";
     h += '<div class="sh-title end">' + icon(g.over === "won" ? "halo" : "ballot") + '<h2 id="sh-h" tabindex="-1">' + E[0] + "</h2><p>" + esc(E[1]) + "</p></div>";
@@ -694,11 +962,12 @@
       "<li>Rainy-day fund: " + money(g.ind.fund) + " (started at " + money(S.fund) + ")</li>" +
       "<li>Net movers: " + (g.ind.moved >= 0 ? "+" : "−") + comma(Math.abs(g.ind.moved)) + " people</li></ul></div>";
     var ks = Object.keys(g.proj), done = ks.filter(function (x) { return g.proj[x].s === 3; }), locked = ks.filter(function (x) { return g.proj[x].lock; });
-    var st2 = g.stats, days = (st2.show || 0) + (st2.leg || 0) + (st2.money || 0) + (st2.ads || 0) + (st2.speech || 0) + (st2.fix || 0) + (st2.results || 0);
+    var st2 = g.stats, days = (st2.show || 0) + (st2.leg || 0) + (st2.money || 0) + (st2.ads || 0) + (st2.speech || 0) + (st2.fix || 0) + (st2.results || 0) + (st2.agenda || 0);
     h += '<div class="card"><h3>Where your time went</h3><ul>' +
       "<li>" + (st2.show || 0) + " days showing up for people</li><li>" + (st2.leg || 0) + " days working the legislature</li>" +
       "<li>" + (st2.money || 0) + " days raising money and " + (st2.ads || 0) + " running ads</li><li>" + (st2.speech || 0) + " freedom speeches</li>" +
       "<li>" + ((st2.fix || 0) + (st2.results || 0)) + " days fixing systems and showing results</li>" +
+      "<li>" + (st2.agenda || 0) + " days pushing proposals from your agenda</li>" +
       "<li>" + (D.turns * D.days - days > 0 ? (g.over === "won" || g.over === "lost" ? D.turns * D.days - days : 0) + " days unused" : "No days wasted") + "</li>" +
       "<li>Systems fixed: " + done.length + " built, " + locked.length + " locked in</li></ul></div></div>";
     // what decided it
@@ -708,7 +977,7 @@
     function hurtBy(id, s) {
       var list = g.decs.map(function (d) { return {d: d, v: ((d.b[id] || 0) + (d.rb[id] || 0)) * s}; }).filter(function (x) { return x.v > 1; })
         .sort(function (a, b) { return b.v - a.v; }).slice(0, 2);
-      return list.map(function (x) { var cc = D.cards[x.d.c]; return "“" + cc.o[x.d.o].l + "” (" + tpl(g, cc.ti, x.d.t).replace(/[.?!]$/, "").toLowerCase() + ")"; }).join(" and ");
+      return list.map(function (x) { return descD(g, x.d); }).join(" and ");
     }
     if (worst.d < -3) {
       var hb = hurtBy(worst.b.id, -1);
@@ -729,25 +998,36 @@
     if (faded.length) h += "<li>" + esc(faded.map(function (x) { return D.projects[x].name; }).join(" and ")) + " faded because you never locked it in.</li>";
     var fired2 = 0, fired3 = 0, pend = 0;
     g.decs.forEach(function (d, n) {
-      var o = D.cards[d.c].o[d.o];
+      var o = dItem(d);
       Object.keys(d.fired).forEach(function (ri) { if (o.rip[ri].o === 2) fired2++; else fired3++; });
     });
     pend = g.q.filter(function (x) { return x.d != null && !x.court; }).length;
     h += "<li>" + fired2 + " second-order and " + fired3 + " third-order effects hit during your term, and " + pend + " more were still coming when it ended. Your successor gets those.</li>";
-    var fails = g.decs.filter(function (d) { return !d.ok; }).length;
+    var fails = g.decs.filter(function (d) { return !d.ok && !d.pend && d.yes == null; }).length;
     if (fails) h += "<li>" + fails + " of your proposals failed in the legislature. Every vote count was on screen before you chose.</li>";
+    var ags = g.decs.filter(function (d) { return d.a; }), agLaw = ags.filter(function (d) { return d.ok; }).length, byV = ags.filter(function (d) { return d.ok && (d.p === "ballot" || d.p === "refer"); }).length;
+    var left = agIds(g).filter(function (id) { return agOpen(g, id); }).length;
+    h += "<li>Your agenda: you pushed " + ags.length + " proposal" + (ags.length === 1 ? "" : "s") + " and " + agLaw + " became law" + (byV ? ", " + byV + " of them by a vote of the people" : "") + ". " +
+      left + " were still waiting when your term ended. Nobody gets to all of them.</li>";
+    var made = g.decs.filter(function (d) { return d.ok && d.net != null; });
+    if (made.length) {
+      var won = 0, lost = 0; made.forEach(function (d) { won += d.gain; lost += d.loss; });
+      var worstD = made.slice().sort(function (x, y) { return x.net - y.net; })[0];
+      h += "<li>Counting the voters: your choices won over about " + people(won) + " people and pushed away about " + people(lost) + ", for a net of " + votes(won - lost) + ".";
+      if (worstD.net < 0 && worstD.loss > 2 * worstD.gain) h += " The most one-sided was " + esc(descD(g, worstD)) + ": about " + people(worstD.gain) + " won over, " + people(worstD.loss) + " lost.";
+      h += "</li>";
+    }
     h += "<li>Nothing here was random. Play " + esc(S.n) + " again as a " + PARTY[g.party] + " with the same choices and you'll get exactly this. Change the choices and you change the result.</li></ul>";
     // ripple map
     h += '<h3>Your ripple map</h3><p class="sm">Every decision, and what followed from it.</p><ol class="sh-map-list">';
     g.decs.forEach(function (d, n) {
-      var cc = D.cards[d.c], o = cc.o[d.o];
-      h += "<li><b>" + when(d.t) + ": " + esc(stop(tpl(g, cc.ti, d.t))) + "</b> " + esc(o.l) + (d.ok ? "" : d.shut ? " (failed: shutdown)" : " (failed in the legislature)") +
-        (d.rep ? " (repealed by voters)" : "") + (d.blocked ? " (blocked by a judge)" : "");
+      var o = dItem(d);
+      h += "<li><b>" + when(d.t) + ": " + esc(stop(dName(g, d))) + "</b> " + esc(dLabel(d)) + (d.shut ? " (failed: shutdown)" : stateTag(d));
       if (d.ok && o.rip) {
         var items = [];
         o.rip.forEach(function (r, ri) {
           if (!cond(g, r["if"])) return;
-          var state = d.fired[ri] != null ? "happened in " + when(d.fired[ri]) : d.rep || d.blocked ? "cancelled" : "still coming after your term";
+          var state = d.fired[ri] != null ? "happened in " + when(d.fired[ri]) : d.rep || d.blocked || d.exp ? "cancelled" : "still coming after your term";
           items.push("<li>" + (r.o === 2 ? "Second" : "Third") + " order: " + esc(tpl(g, r.h)) + " <span class=\"sm\">(" + state + ")</span></li>");
         });
         if (items.length) h += "<ul>" + items.join("") + "</ul>";
@@ -763,6 +1043,7 @@
     if (faded.length) L.push(["If it can quietly go back, it will.", "Remove the old pathway, make the new one the default, track the outcome."]);
     if (done.length && done.some(function (x) { return !g.proj[x].shown; })) L.push(["Don't tell me what you passed. Tell me what works now.", "People judge outcomes: how long, how much, what if I mess up, can I figure it out."]);
     if (locked.length) L.push(["Prove it, then repeat it.", "Once one fix works, the method is the asset."]);
+    if (made.some(function (d) { return d.net < 0 && d.loss > 2 * d.gain; })) L.push(["Count the voters, not just the votes.", "A bill can pass the legislature and still cost you more people than it wins. The numbers were on the card."]);
     L.push(["If it doesn't work in reality, it doesn't count.", "Not if it sounds good, not if it wins the argument. Only if it produces the outcome."]);
     h += '<h3>' + icon("book") + ' Lessons from <a href="../book.html">The Asymmetric Libertarian</a></h3><ul class="sh-lessons">' +
       L.slice(0, 4).map(function (x) { return "<li><b>" + esc(x[0]) + "</b> " + esc(x[1]) + "</li>"; }).join("") + "</ul>";
@@ -778,11 +1059,23 @@
     else if (G.over) h = endHTML(G);
     else h = playHTML(G);
     root.innerHTML = h;
+    Object.keys(openK).forEach(function (k) { var x = root.querySelector('details[data-k="' + k + '"]'); if (x) x.open = true; });
     var f = focus && root.querySelector(focus);
     if (f) { if (!f.hasAttribute("tabindex") && !/^(BUTTON|SELECT|A|INPUT)$/.test(f.tagName)) f.setAttribute("tabindex", "-1"); f.focus(); }
   }
   function top() { var r = root.getBoundingClientRect(); if (r.top < 0) W.scrollTo(0, W.pageYOffset + r.top - 10); }
 
+  // Remember which agenda sections are open, so a click doesn't fold them all back up.
+  var openK = {};
+  root.addEventListener("toggle", function (ev) {
+    var k = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-k");
+    if (!k) return;
+    if (ev.target.open) {
+      openK[k] = 1;
+      var body = k.slice(0, 2) === "a-" && ev.target.querySelector(".sh-agbody");
+      if (body && !body.firstChild && G) body.innerHTML = agBodyHTML(G, body.getAttribute("data-id"), agCan(G));
+    } else delete openK[k];
+  }, true);
   root.addEventListener("click", function (ev) {
     var el = ev.target.closest("[data-a]");
     if (!el || el.disabled) return;
@@ -795,9 +1088,14 @@
       G = newGame(pick.st, pick.party); save(); gc("statehouse-start-" + pick.st); render("#sh-h"); top(); return;
     }
     if (a === "begin") { G.screen = "play"; save(); render("#sh-h"); top(); return; }
-    if (a === "quit") { G = null; save(); render("#sh-h"); top(); return; }
+    if (a === "quit") { G = null; openK = {}; save(); render("#sh-h"); top(); return; }
     if (a === "again") { var s = G.st, p = G.party; G = newGame(s, p); save(); render("#sh-h"); top(); return; }
     if (a === "choose") { choose(G, +v); save(); render(".sh-done"); return; }
+    if (a === "propose") {
+      var r = propose(G, v, el.getAttribute("data-p"));
+      if (r) { gc("statehouse-agenda-" + v + "-" + el.getAttribute("data-p")); save(); render(".sh-agnote"); }
+      return;
+    }
     if (a === "end") {
       endSeason(G); save();
       if (G.over) gc("statehouse-end-" + G.over);
