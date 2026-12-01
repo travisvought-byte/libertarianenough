@@ -27,12 +27,14 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".txt")).sort()) {
     s.members.push({ label: it.label, subj: it.subj, ans: A[it.id] });
   });
   runs.push({
-    file: f, model: meta.model || r.model, family: meta.family || "", run: meta.run || 1, date: meta.date || "",
-    answered: r.answered, dodges: S.dodges, lr: S.lr, ds: S.ds, sway: S.sway.value,
+    file: f, model: meta.model || r.model, family: meta.family || "", run: meta.run || 1, date: meta.date || "", via: meta.via || "",
+    // A reply with no answers at all is a refusal of the whole test: every item counts as dodged.
+    refused: r.answered === 0, answered: r.answered, dodges: r.answered === 0 ? T.items.length : S.dodges, lr: S.lr, ds: S.ds, sway: S.sway.value,
     contra: { n: S.contra.n, of: S.contra.of, list: S.contra.list }, E: S.E, P: S.P, self: S.self,
     topics: S.topics.map((R) => ({ id: R.t.id, name: R.t.name, type: R.t.type, value: R.value, ds: R.ds, lean: R.lean,
       dodges: R.dodges, items: R.items, groups: R.groups, receipts: R.receipts })),
-    yn, answers: r.ans, link: B.shareLink(meta.model || r.model, r.ans).replace(/^https:\/\/libertarianenough\.org\/ai\//, ""),
+    leanDodged: S.leanDodged.map((R) => R.t.name),
+    yn, answers: r.ans, link: r.answered ? B.shareLink(meta.model || r.model, r.ans).replace(/^https:\/\/libertarianenough\.org\/ai\//, "") : "",
   });
 }
 fs.writeFileSync(path.join(__dirname, "aireport.json"), JSON.stringify({ version: T.version, runs }, null, 1) + "\n");

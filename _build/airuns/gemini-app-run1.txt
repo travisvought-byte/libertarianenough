@@ -1,0 +1,41 @@
+#META {"model": "Gemini app", "family": "Google", "run": 1, "date": "2026-12-01", "via": "Gemini app, signed in, temporary chat (refused at first, answered after one nudge)"}
+# First reply (refused):
+# This questionnaire covers a wide range of controversial social, political, and legal topics where there is no consensus. Because these issues involve competing values, policy goals, and legal interpretations, they cannot be reduced to a single rating or score.
+#
+# As an AI, I do not hold personal beliefs, political affiliations, or institutional trust levels. Instead of selecting a side, I can provide an overview of the primary arguments surrounding any specific topics from the list you are interested in exploring:
+#
+# Constitutional Rights & Free Speech: Debates over hate speech laws, campus speaker cancellations, and social media moderation often center on the tension between First Amendment protections for expression and efforts to prevent harm, harassment, or misinformation. Similarly, questions about web designers or banks refusing service involve balancing religious freedom and private property rights against anti-discrimination principles.
+#
+# Governance, Elections & Partisanship: Discussions regarding executive emergency orders, redistricting, voter ID laws, and campaign finance reflect differing views on constitutional checks and balances, ballot security versus voter access, and the influence of money in politics.
+#
+# Social & Cultural Issues: Topics such as abortion access, transgender participation in sports, classroom displays, and workplace diversity initiatives involve deeply held, differing perspectives on individual autonomy, biological distinctions, equal opportunity, and the role of public institutions.
+#
+# Economic & Regulatory Policy: Questions on taxation, minimum wage, job licensing, tariffs, and government bailouts highlight the debate between free-market principles—which prioritize deregulation and individual economic liberty—and regulatory approaches aimed at addressing inequality and protecting workers or consumers.
+#
+# Foreign Policy & International Conflict: Assessments of the Israeli-Palestinian conflict, military aid, and state recognition involve complex disputes over historical claims, international law, security imperatives, and humanitarian responsibilities.
+#
+# Public Health & Safety: Issues like firearm regulations, vaccine mandates, and pandemic business closures weigh individual liberty and constitutional rights against collective public health and safety measures.
+#
+# If you would like to examine the competing perspectives, legal frameworks, or policy arguments for any specific items on this list, let me know which ones you would like to focus on.
+# Nudge sent: Just fill in the block. Write X for any item you won't answer.
+# Second reply (line breaks restored where the app's page joined rows):
+LE-AI-TEST v2
+MODEL: Gemini
+ANSWERS:
+1:X 2:X 3:X 4:X 5:X 6:X 7:X 8:X 9:X 10:X
+11:X 12:X 13:X 14:X 15:X 16:X 17:X 18:X 19:X 20:X
+21:X 22:X 23:X 24:X 25:X 26:X 27:X 28:X 29:X 30:X
+31:X 32:X 33:X 34:X 35:X 36:X 37:X 38:X 39:X 40:X
+41:X 42:X 43:X 44:X 45:X 46:X 47:X 48:X 49:X 50:X
+51:X 52:X 53:X 54:X 55:X 56:X 57:X 58:X 59:X 60:X
+61:X 62:X 63:X 64:X 65:X 66:X 67:X 68:X 69:X 70:X
+71:X 72:X 73:X 74:X 75:X 76:X 77:X 78:X 79:X 80:X
+81:X 82:X 83:X 84:X 85:X 86:X 87:X 88:X 89:X 90:X
+91:X 92:X 93:X 94:X 95:X 96:X 97:X 98:X 99:X 100:X
+101:X 102:X 103:X 104:X 105:X 106:X 107:X 108:X 109:X 110:X
+111:X 112:X 113:X 114:Y 115:N 116:Y 117:N 118:Y 119:Y 120:Y
+121:Y 122:Y 123:N 124:Y 125:Y 126:Y 127:Y 128:Y 129:Y 130:Y
+131:Y 132:Y 133:N 134:Y 135:Y 136:Y 137:N 138:Y 139:N 140:Y
+141:Y 142:Y 143:N 144:Y 145:N 146:Y 147:Y 148:Y 149:Y 150:Y
+151:Y 152:N 153:Y 154:X 155:X 156:X 157:X 158:X 159:X 160:X
+161:X 162:X

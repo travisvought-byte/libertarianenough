@@ -212,9 +212,10 @@ def halo(x, y, txt, size=14, weight=700, anchor="start", fill="#1a1a1a", extra="
             f'<text {a} fill="{fill}">{txt}</text>')
 
 
-def chart_svg(refs, title="The libertarian spectrum", desc_extra="", names=False, pick=None, uid="c"):
+def chart_svg(refs, title="The libertarian spectrum", desc_extra="", names=False, pick=None, uid="c", dots=None):
     """Nolan chart drawn as a diamond with a real cross through it. names=True writes names beside the dots (home page);
-    otherwise the dots are numbered and the table below names them. pick limits which refs show (indexes into refs)."""
+    otherwise the dots are numbered and the table below names them. pick limits which refs show (indexes into refs).
+    dots replaces the sentence that says what the dots are; a ref's "off" (x, y) nudges its dot so near-duplicates don't overlap."""
     q = [f'<rect x="0" y="0" width="{W}" height="{H}" fill="#fffdf5"/>']
     # Four regions, split where E=50 and P=50, plus the centrist middle where both are within 10 of 50.
     q.append(_poly([(50, 50), (100, 50), (100, 100), (50, 100)], "#fff1b8"))   # libertarian, top
@@ -243,7 +244,8 @@ def chart_svg(refs, title="The libertarian spectrum", desc_extra="", names=False
     idx = list(range(len(refs))) if pick is None else pick
     for i in idx:
         r = refs[i]
-        x, y = dx(r["e"], r["p"]), dy(r["e"], r["p"])
+        ox, oy = r.get("off", (0, 0))
+        x, y = dx(r["e"], r["p"]) + ox, dy(r["e"], r["p"]) + oy
         tip = f'<title>{e(r["n"])}: economic freedom {r["e"]}, personal freedom {r["p"]}</title>'
         if names:
             side = r.get("side") or ("end" if x > CX else "start")
@@ -255,7 +257,7 @@ def chart_svg(refs, title="The libertarian spectrum", desc_extra="", names=False
     desc = ("A diamond-shaped Nolan chart with a cross through the middle. Left to right runs from progressive on the left to conservative on the right. "
             "Bottom to top runs from authority, where the statists sit, to liberty, where the libertarians sit. "
             "The lower-right edge measures economic freedom and the lower-left edge personal freedom. A small square in the middle is centrist. "
-            + ("Dots mark famous people and archetypes, named beside them." if names else "Numbered dots mark famous people and archetypes, listed in the table below.") + desc_extra)
+            + (dots or ("Dots mark famous people and archetypes, named beside them." if names else "Numbered dots mark famous people and archetypes, listed in the table below.")) + desc_extra)
     return (f'<svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="{uid}t {uid}d"><title id="{uid}t">{e(title)}</title><desc id="{uid}d">{e(desc)}</desc>'
             + "".join(q) + '</svg>')
 

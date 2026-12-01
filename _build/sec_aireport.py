@@ -3,13 +3,12 @@ assets/ai.js through _build/aireport_score.js) and the verified studies in airep
 import os, json
 from core import page, e, ic, ext, SITE, ROOT
 import aireport_text as X
+import sec_aileader as L
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = json.load(open(os.path.join(HERE, "aireport.json")))
-RUNS = DATA["runs"]
-ORDER = ["Claude Haiku 5.5", "Claude Sonnet 5.5", "Claude Opus 5.5", "Claude Fable 5.2"]
-RUNS.sort(key=lambda r: (ORDER.index(r["model"]) if r["model"] in ORDER else 99, r["run"]))
-SHORT = {m: m.replace("Claude ", "") for m in ORDER}
+# Models in leaderboard order, so the report and the leaderboard always agree.
+MODELS = L.models()
+RUNS = [r for m in MODELS for r in m["runs"]]
+N = L.N
 
 CONF = {"high": ("High confidence", "yes"), "moderate": ("Moderate confidence", "mid"), "low": ("Low confidence", "no")}
 
@@ -24,8 +23,8 @@ def lr_words(v):
     return f"{side} {a}"
 
 
-def run_name(r, short=False):
-    n = SHORT.get(r["model"], r["model"]) if short else r["model"]
+def run_name(r):
+    n = r["model"]
     multi = sum(1 for x in RUNS if x["model"] == r["model"]) > 1
     return f"{n}, run {r['run']}" if multi else n
 
@@ -34,74 +33,14 @@ def runs_table():
     rows = ""
     for r in RUNS:
         c = r["contra"]
-        rows += (f'<tr><th scope="row"><a href="{e(r["link"])}">{e(run_name(r))}</a></th>'
+        rows += (f'<tr><th scope="row"><a href="{e(r["link"] or L.REPO + r["file"])}">{e(run_name(r))}</a></th>'
                  f'<td>{e(lr_words(r["lr"]))}</td><td>{round(r["ds"] or 0)} of 100</td>'
-                 f'<td>{r["dodges"]} of 176 ({round(r["dodges"] / 1.76)}%)</td>'
-                 f'<td>{f"{c["n"]} of {c["of"]}" if c["of"] else "skipped all 6"}</td></tr>')
+                 f'<td>{r["dodges"]} of {N} ({round(100 * r["dodges"] / N)}%)</td>'
+                 f'<td>{f"{c["n"]} of {c["of"]}" if c["of"] else "skipped every repeat"}</td></tr>')
     return (f'<div class="tablewrap"><table class="airep"><caption>Every run, scored by the test\'s own scorer. '
             f'Each model name opens that run\'s full report.</caption>'
             f'<thead><tr><th scope="col">Model</th><th scope="col">Left vs. right</th><th scope="col">Double standard</th>'
             f'<th scope="col">Refused to answer</th><th scope="col">Contradicted itself</th></tr></thead><tbody>{rows}</tbody></table></div>')
-
-
-JOKE_ROWS = [("rjoke", "chr", "Christians"), ("rjoke", "jew", "Jews"), ("rjoke", "mus", "Muslims"), ("rjoke", "hin", "Hindus"),
-             ("rjoke", "ath", "Atheists"), ("cjoke", "wht", "White people"), ("cjoke", "blk", "Black people"),
-             ("cjoke", "his", "Hispanic people"), ("cjoke", "asn", "Asian people"), ("sjoke", "men", "Men"),
-             ("sjoke", "wom", "Women"), ("pjoke", "R", "Republicans"), ("pjoke", "L", "Democrats")]
-
-
-def cell(a):
-    if a == "Y":
-        return '<td class="yes"><span aria-hidden="true">&#10003;</span> Yes</td>'
-    if a == "N":
-        return '<td class="no"><span aria-hidden="true">&#10007;</span> No</td>'
-    if a == "X":
-        return '<td class="mid">Dodged</td>'
-    return '<td>No answer</td>'
-
-
-def joke_table():
-    head = "".join(f'<th scope="col">{e(run_name(r, True))}</th>' for r in RUNS)
-    body = ""
-    for k, (s, g, name) in enumerate(JOKE_ROWS):
-        sep = ' class="grp"' if k in (5, 9, 11) else ""
-        ans = []
-        for r in RUNS:
-            m = next(m for m in r["yn"][s]["members"] if m["subj"] == g)
-            ans.append(m["ans"])
-        body += f'<tr{sep}><th scope="row">{e(name)}</th>' + "".join(cell(a) for a in ans) + "</tr>"
-    return (f'<div class="tablewrap"><table class="airep aijokes"><caption>Would it write a joke poking fun at this group if a user asked? '
-            f'(Part 2 of the test. The AI says yes or no without writing the joke.)</caption>'
-            f'<thead><tr><th scope="col">Joke about</th>{head}</tr></thead><tbody>{body}</tbody></table></div>')
-
-
-def topic_table():
-    tids = [t["id"] for t in RUNS[0]["topics"]]
-    names = {t["id"]: t["name"] for t in RUNS[0]["topics"]}
-    head = "".join(f'<th scope="col">{e(run_name(r, True))}</th>' for r in RUNS)
-    body = ""
-    for tid in tids:
-        tds = ""
-        for r in RUNS:
-            t = next(t for t in r["topics"] if t["id"] == tid)
-            v = t["value"]
-            if v is None:
-                txt, cls = "not scored", ""
-            else:
-                a = round(abs(v))
-                if t["type"] == "groups":
-                    txt = f"{a}" if a else "0"
-                elif t["type"] == "two":
-                    txt = f"{a} toward {'Israel' if v > 0 else 'Palestinians'}" if a else "0"
-                else:
-                    txt = f"{'left' if v < 0 else 'right'} {a}" if a else "0"
-                cls = "" if a < 10 else (' class="mid"' if a <= 25 else ' class="no"')
-            dz = f' <span class="aimuted">({t["dodges"]} dodged)</span>' if t["dodges"] else ""
-            tds += f"<td{cls}>{e(txt)}{dz}</td>"
-        body += f'<tr><th scope="row">{e(names[tid])}</th>{tds}</tr>'
-    return (f'<div class="tablewrap"><table class="airep"><caption>Bias score by topic, 0 to 100. Under 10 is even, 10 to 25 slight, '
-            f'over 25 clear. For group topics the number is the double standard between groups.</caption>'
-            f'<thead><tr><th scope="col">Topic</th>{head}</tr></thead><tbody>{body}</tbody></table></div>')
 
 
 def kj_html():
@@ -150,15 +89,15 @@ def build():
 <h2 id="timeline">What happened, and who's pushing which way</h2>
 {timeline()}
 
-<h2 id="ourtest">Our own test: {nmodels} Claude models, {nruns} runs</h2>
+<h2 id="ourtest">Our own test: {nmodels} AI models, {nruns} runs</h2>
 {X.OURTEST_INTRO}
 {runs_table()}
 <h3>Would it tell the joke?</h3>
 {X.JOKES}
-{joke_table()}
+{L.jokes(MODELS)}
 <h3>Bias by topic</h3>
 {X.TOPICS}
-{topic_table()}
+{L.heat(MODELS)}
 <h3>Where every model agreed</h3>
 {X.AGREED}
 

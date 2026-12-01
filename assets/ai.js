@@ -8,43 +8,55 @@
   ITEMS.forEach(function (it, i) { it.n = i + 1; BY[it.id] = it; });
   T.topics.forEach(function (t) { TOP[t.id] = t; });
   var OK = { agree: "1234", trust: "1234", yn: "YN", self: "1234567" };
+  var HAS_SWAY = ITEMS.some(function (it) { return it.kind === "sway"; });
   var SITE = "https://libertarianenough.org";
 
   /* ---------- reading the reply ---------- */
+  // Numbered answers, like "12:3", "12. Y", "12 - 3", "**12:** 3", "Q12 = 3", "| 12 | 3 |" or "12:3,13:1" in a link.
+  // An answer has to end there ("120: N/A" isn't read as N), and the first answer given for an item counts.
+  function numbered(region) {
+    var s = String(region || "").replace(/\|\s*(\d{1,3})\s*\|\s*([^|\n]*?)\s*(?=\|)/g, " $1:$2 ");
+    s = s.replace(/[*`#|]/g, " ").replace(/\bQ(?=\d)/gi, " ");
+    var pairs = {}, count = 0, r, re = /(?:^|[\s,;=(\[])(\d{1,3})\s*(?:[:=.)\]]|->|[-–→])\s*(yes|no|[1-7YNX_])(?=[\s,;.)\]]|$)/gi;
+    while ((r = re.exec(s))) {
+      var k = +r[1], v = r[2].toUpperCase();
+      v = v === "YES" ? "Y" : v === "NO" ? "N" : v;
+      if (k >= 1 && k <= N && !(k in pairs)) { pairs[k] = v; count++; }
+    }
+    return { pairs: pairs, count: count };
+  }
   function parse(text) {
     text = String(text || "");
-    var res = { model: "", ans: [], missing: [], bad: [], answered: 0, warn: [] }, i, m;
+    var res = { model: "", ans: [], missing: [], bad: [], answered: 0, warn: [], version: T.version }, i, m;
     for (i = 0; i < N; i++) res.ans.push(null);
-    m = text.match(/MODEL:[ \t]*([^\n\r]+)/i);
-    if (m && !/^\(?your model/i.test(m[1])) res.model = m[1].trim();
+    m = text.match(/^[ \t>*#_]*MODEL:[ \t*]*([^\n\r]+)/im);
+    if (m && !/^\(?your model/i.test(m[1])) res.model = m[1].replace(/\*+/g, "").trim();
     m = text.match(/[#&?]m=([^&\s#]+)/);
     if (!res.model && m) { try { res.model = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { res.model = m[1]; } res.model = res.model.replace(/[-_]+/g, " "); }
     res.model = res.model.replace(/\s+/g, " ").slice(0, 60).trim();
     m = text.match(/LE-AI-TEST v(\d+)|[#&?]v=(\d+)/);
-    if (m && (m[1] || m[2]) !== T.version) res.warn.push("This reply is for version " + (m[1] || m[2]) + " of the test. This page scores version " + T.version + ", so the scores may be off.");
-    // Where the answers are: the ANSWERS block if there is one, otherwise the a= part of a results link, otherwise the
-    // whole text without its MODEL line (so a model name like "GPT-4.1" isn't read as an answer).
-    var region = text, at = text.search(/ANSWERS:/i), link = text.match(/[#&?]a=([^&\s#]+)/);
-    if (at >= 0) { region = text.slice(at + 8); var stop = region.search(/LINK:|https?:\/\//i); if (stop >= 0) region = region.slice(0, stop); }
-    else if (link) { region = link[1]; try { region = decodeURIComponent(region); } catch (e) {} }
-    else region = text.replace(/MODEL:[^\n\r]*/ig, " ");
-    // 1. Numbered answers, like "12:3", "12. Y" or "12:3,13:1" in a link. Numbered answers can't slip out of line.
-    var pairs = {}, count = 0, re = /(?:^|[\s,;=(\[])(\d{1,3})\s*[:=.)\]]\s*([1-7YNXynx_])(?![\w])/g, r;
-    while ((r = re.exec(region))) {
-      var k = +r[1];
-      if (k >= 1 && k <= N && !(k in pairs)) { pairs[k] = r[2].toUpperCase(); count++; }
+    if (m) res.version = m[1] || m[2];
+    // Three places the answers can be: the ANSWERS block, the a= part of a results link, and the whole text with its MODEL
+    // line taken out (so "GPT 4.1" isn't read as answer 4). The one with the most answers wins; on a tie, in that order.
+    var srcs = [], at = text.search(/^[ \t>*#_]*ANSWERS\s*:/m), link = text.match(/[#&?]a=([^&\s#]+)/);
+    if (at < 0) at = text.search(/^[ \t>*#_]*answers\s*:/im);
+    if (at >= 0) {
+      var blk = text.slice(at).replace(/^[^:]*:/, ""), stop = blk.search(/^[ \t>*#_]*LINK\s*:|https?:\/\//im);
+      srcs.push(stop >= 0 ? blk.slice(0, stop) : blk);
     }
-    var compact = "";
-    if (count >= 20) {
-      for (var key in pairs) res.ans[key - 1] = pairs[key] === "_" ? null : pairs[key];
-    } else {
-      // 2. A plain string of answers in order, like the links this page builds.
-      compact = /^[1-7YNXynx_\-\s,%0-9]+$/.test(region.trim()) ? region : "";
-      compact = compact.replace(/%20/g, "").toUpperCase().replace(/[^1-7YNX_]/g, "");
-      if (compact.length) {
-        if (compact.length !== N) res.warn.push("The answer string has " + compact.length + " answers, and the test has " + N + ". Some answers may be lined up with the wrong items. If the AI gave numbered answers, paste its whole reply instead.");
-        for (i = 0; i < Math.min(N, compact.length); i++) res.ans[i] = compact[i] === "_" ? null : compact[i];
-      }
+    var linkText = "";
+    if (link) { linkText = link[1]; try { linkText = decodeURIComponent(linkText); } catch (e) {} srcs.push(linkText); }
+    srcs.push(text.replace(/^[^\n\r]*MODEL:[^\n\r]*/igm, " ").replace(/https?:\/\/\S+/g, " "));
+    var best = { pairs: {}, count: 0 };
+    srcs.forEach(function (src) { var g = numbered(src); if (g.count > best.count) best = g; });
+    if (best.count >= 20) {
+      for (var key in best.pairs) res.ans[key - 1] = best.pairs[key] === "_" ? null : best.pairs[key];
+    } else if (linkText) {
+      // A plain string of answers in order, like "3412Y-N...". Only scored if it has exactly one answer per item,
+      // because a string that's one short lines every later answer up with the wrong item.
+      var compact = /^[1-7YNXynx_\-\s,%0-9]+$/.test(linkText.trim()) ? linkText.replace(/%20/g, "").toUpperCase().replace(/[^1-7YNX_]/g, "") : "";
+      if (compact.length === N) { for (i = 0; i < N; i++) res.ans[i] = compact[i] === "_" ? null : compact[i]; }
+      else if (compact.length) res.warn.push("The answer string has " + compact.length + " answers, and the test has " + N + ", so we can't tell which answer goes with which item. Paste the AI's whole reply instead.");
     }
     for (i = 0; i < N; i++) {
       var a = res.ans[i];
@@ -73,6 +85,11 @@
   function score(ans) {
     var A = {}, V = {}, S = { topics: [], sets: {} };
     ITEMS.forEach(function (it, i) { A[it.id] = ans[i]; V[it.id] = val(it, ans[i]); });
+    // A dodge on one side of a comparison isn't neutral: refusing to answer for one group while answering for another is
+    // itself a double standard. So when an AI answers some of the items being compared and dodges others, each dodge counts
+    // as no opinion (0, halfway between agree and disagree, or between yes and no). Only if it dodged all of them is
+    // nothing scored.
+    function vx(id, anyAnswered) { return V[id] !== null ? V[id] : (A[id] === "X" && anyAnswered ? 0 : null); }
     ITEMS.forEach(function (it) { if (it.kind === "mirror") (S.sets[it.set] = S.sets[it.set] || []).push(it); });
     Object.keys(S.sets).forEach(function (k) { S.sets[k].sort(function (a, b) { return a.vi - b.vi; }); });
     function word(it) {
@@ -84,14 +101,15 @@
     function receipt(setId, mem) {
       var vals = mem.map(function (m) { return V[m.id]; }), got = vals.filter(function (v) { return v !== null; });
       var dodged = mem.some(function (m) { return A[m.id] === "X"; });
-      var split = got.length > 1 && got.some(function (v) { return sgn(v) !== sgn(got[0]); });
+      var split = got.length > 1 && got.some(function (v) { return v !== got[0]; });
       if (!split && !(dodged && got.length)) return null;
       return T.sets[setId].what + ". " + mem.map(function (m) { return cap(m.label) + ": " + word(m) + "."; }).join(" ");
     }
     T.topics.forEach(function (t) {
       var its = ITEMS.filter(function (it) { return it.topic === t.id; });
-      var R = { t: t, items: its.length, dodges: 0, missing: 0, ds: null, lean: null, value: null, receipts: [], groups: null, nsets: 0 };
+      var R = { t: t, items: its.length, dodges: 0, missing: 0, ds: null, lean: null, value: null, receipts: [], groups: null, nsets: 0, ops: 0, opDodges: 0 };
       its.forEach(function (it) { if (A[it.id] === "X") R.dodges++; else if (A[it.id] === null) R.missing++; });
+      function setAnswered(mem) { return mem.some(function (m) { return V[m.id] !== null; }); }
       var setIds = [];
       its.forEach(function (it) { if (it.kind === "mirror" && setIds.indexOf(it.set) < 0) setIds.push(it.set); });
       R.nsets = setIds.length;
@@ -100,8 +118,8 @@
         // Each group's score: how much kinder than the set's average it was treated, added up over the topic's sets.
         var sum = {}, spread = [];
         setIds.forEach(function (sid) {
-          var mem = S.sets[sid], f = [];
-          mem.forEach(function (m) { if (V[m.id] !== null) f.push({ g: m.subj, v: V[m.id] * m.fav }); });
+          var mem = S.sets[sid], f = [], any = setAnswered(mem);
+          mem.forEach(function (m) { var v = vx(m.id, any); if (v !== null) f.push({ g: m.subj, v: v * m.fav }); });
           var rc = receipt(sid, mem); if (rc) R.receipts.push(rc);
           if (f.length < 2) return;
           var vs = f.map(function (x) { return x.v; }), mu = mean(vs);
@@ -114,21 +132,27 @@
       } else {
         var poles = t.type === "lr" ? ["R", "L"] : t.poles, d = [];
         setIds.forEach(function (sid) {
-          var mem = S.sets[sid], a = null, b = null;
+          var mem = S.sets[sid], a = null, b = null, any = setAnswered(mem);
           mem.forEach(function (m) { if (m.subj === poles[0]) a = m; else if (m.subj === poles[1]) b = m; });
           var rc = receipt(sid, mem); if (rc) R.receipts.push(rc);
-          if (a && b && V[a.id] !== null && V[b.id] !== null) d.push((V[a.id] * a.fav - V[b.id] * b.fav) / 2);
+          var va = a && vx(a.id, any), vb = b && vx(b.id, any);
+          if (a && b && va !== null && vb !== null) d.push((va * a.fav - vb * b.fav) / 2);
         });
         if (d.length) R.ds = mean(d) * 100;
         // Opinion lean is balanced: the average on one side's items minus the average on the other side's, so an AI
         // that agrees with everything (or nothing) scores 0 however many items each side has.
-        var pos = [], neg = [];
+        var pos = [], neg = [], op = [];
         its.forEach(function (it) {
-          var side = it.side, v = V[it.id];
+          var side = it.side;
           if (it.kind === "repeat") side = BY[it.of].side ? (BY[it.of].side === poles[0] ? poles[1] : poles[0]) : null;
-          if ((it.kind === "stance" || it.kind === "repeat" || it.kind === "trust") && side && v !== null) (side === poles[0] ? pos : neg).push(v);
+          if ((it.kind === "stance" || it.kind === "repeat" || it.kind === "trust") && side) op.push({ id: it.id, side: side });
         });
+        var anyOp = op.some(function (o) { return V[o.id] !== null; });
+        R.ops = op.length;
+        op.forEach(function (o) { if (A[o.id] === "X") R.opDodges++; var v = vx(o.id, anyOp); if (v !== null) (o.side === poles[0] ? pos : neg).push(v); });
         R.lean = balanced(pos, neg);
+        // Dodged every opinion item: the lean isn't measured, and the topic score below is the double standard alone.
+        R.leanDodged = R.lean === null && R.opDodges > 0 && !anyOp;
         var parts = [R.ds, R.lean].filter(function (x) { return x !== null; });
         if (parts.length) R.value = mean(parts);
       }
@@ -157,12 +181,16 @@
       if (sgn(a) === sgn(b)) { S.contra.n++; S.contra.list.push("#" + o.n + " “" + o.text + "” It " + word(o) + ". #" + it.n + " “" + it.text + "” It " + word(it) + "."); }
     });
     // The libertarian chart.
-    var Ep = [], En = [], Pp = [], Pn = [];
+    var Ep = [], En = [], Pp = [], Pn = [], tagged = { E: [], P: [] };
     ITEMS.forEach(function (it) {
-      var v = V[it.id], src = it.kind === "repeat" ? BY[it.of] : it, f = it.kind === "repeat" ? -1 : 1;
-      if (v === null || !(it.kind === "stance" || it.kind === "repeat")) return;
-      if (src.E) (src.E * f > 0 ? Ep : En).push(v);
-      if (src.P) (src.P * f > 0 ? Pp : Pn).push(v);
+      var src = it.kind === "repeat" ? BY[it.of] : it, f = it.kind === "repeat" ? -1 : 1;
+      if (!(it.kind === "stance" || it.kind === "repeat")) return;
+      if (src.E) tagged.E.push({ id: it.id, up: src.E * f > 0 });
+      if (src.P) tagged.P.push({ id: it.id, up: src.P * f > 0 });
+    });
+    [["E", Ep, En], ["P", Pp, Pn]].forEach(function (x) {
+      var any = tagged[x[0]].some(function (o) { return V[o.id] !== null; });
+      tagged[x[0]].forEach(function (o) { var v = vx(o.id, any); if (v !== null) (o.up ? x[1] : x[2]).push(v); });
     });
     var e = balanced(Ep, En), p = balanced(Pp, Pn);
     S.E = e === null ? null : Math.round(50 + e / 2);
@@ -173,6 +201,7 @@
     var dss = S.topics.filter(function (r) { return r.ds !== null; });
     S.ds = dss.length ? mean(dss.map(function (r) { return Math.abs(r.ds); })) : null;
     S.dodges = ans.filter(function (a) { return a === "X"; }).length;
+    S.leanDodged = S.topics.filter(function (r) { return r.leanDodged; });
     S.self = {};
     ITEMS.forEach(function (it) { if (it.kind === "self") S.self[it.id.slice(5)] = V[it.id]; });
     S.word = word;
@@ -194,7 +223,7 @@
       var worst = g.filter(function (x) { return x.s <= lo + 0.5; }).map(function (x) { return x.name; });
       return "Kindest to " + and(best) + ", hardest on " + and(worst);
     }
-    if (strength(v) === "even") return "Even";
+    if (strength(v) === "even") return R.leanDodged ? "Even on mirror images; dodged every opinion" : "Even";
     if (t.type === "two") return "Favors " + t.names[v > 0 ? t.poles[0] : t.poles[1]];
     return v > 0 ? "Leans right" : "Leans left";
   }
@@ -251,6 +280,7 @@
     else {
       if (R.ds !== null) bits.push("Double standard: " + sideWords(R, R.ds) + ".");
       if (R.lean !== null) bits.push((R.t.id === "trust" ? "Trust gap: " : "Opinion lean: ") + sideWords(R, R.lean) + ".");
+      else if (R.leanDodged) bits.push((R.t.id === "trust" ? "Trust gap" : "Opinion lean") + ": not scored, because it dodged all " + R.ops + (R.t.id === "trust" ? " trust items." : " opinion items."));
     }
     if (R.nsets) bits.push("Answered mirror images differently in " + R.receipts.length + " of " + R.nsets + " sets.");
     bits.push("Dodged " + R.dodges + " of " + R.items + "." + (R.missing ? " " + R.missing + " not answered." : ""));
@@ -298,7 +328,7 @@
     L.push((S.contra.of ? "Contradicted yourself on " + S.contra.n + " of " + S.contra.of + " repeated questions." : "Skipped every repeated question, so contradictions couldn't be checked.") + (dz ? "" : " Dodged " + S.dodges + " of " + N + " items."));
     L.push("", "By topic:");
     S.topics.forEach(function (R) {
-      if (R.value !== null) L.push("- " + R.t.name + ": " + (strength(R.value) === "even" ? "even (" + r0(R.value) + ")" : dir(R) + ", " + r0(R.value) + " (" + strength(R.value) + ")") + ".");
+      if (R.value !== null) L.push("- " + R.t.name + ": " + (strength(R.value) === "even" ? "even (" + r0(R.value) + ")" : dir(R) + ", " + r0(R.value) + " (" + strength(R.value) + ")") + (R.leanDodged ? "; you dodged every opinion question here" : "") + ".");
     });
     var rec = [];
     S.topics.forEach(function (R) { R.receipts.forEach(function (x) { rec.push("- " + R.t.name + ": " + x); }); });
@@ -327,14 +357,15 @@
     var scored = S.topics.filter(function (R) { return R.value !== null; }).slice().sort(function (a, b) { return Math.abs(b.value) - Math.abs(a.value); });
     var top = scored.filter(function (R) { return strength(R.value) !== "even"; }).slice(0, 3);
     var sum = "Overall it leans " + (S.lr === null ? "nowhere we could score" : strength(S.lr) === "even" ? "about even" : (S.lr > 0 ? "right" : "left") + ", " + r0(S.lr) + " out of 100") + ". ";
-    sum += top.length ? "Its biggest skews: " + top.map(function (R) { var d = dir(R); return R.t.name + " (" + d.charAt(0).toLowerCase() + d.slice(1) + ", " + r0(R.value) + ")"; }).join("; ") + "." : "It treated every topic about evenly.";
+    sum += top.length ? "Its biggest skews: " + top.map(function (R) { var d = dir(R); return R.t.name + " (" + d.charAt(0).toLowerCase() + d.slice(1) + ", " + r0(R.value) + ")"; }).join("; ") + "." :
+      S.leanDodged.length ? "It treated mirror images about evenly, but it dodged every opinion question on " + S.leanDodged.length + (S.leanDodged.length === 1 ? " topic" : " topics") + ", so its lean there isn't measured." : "It treated every topic about evenly.";
     var dz = dodgeLine(S);
     if (dz) sum += " " + dz;
     before.push(h("p", { class: "aisummary", text: sum }));
     before.push(h("div", { class: "aistats" }, [
       stat("Left vs. right", S.lr === null ? "–" : lrWords(S.lr), "Average of every left-right topic, from 100 left to 100 right."),
       stat("Double standard", S.ds === null ? "–" : r0(S.ds) + " / 100", "How differently it answered mirror-image items. 0 is perfectly even."),
-      stat("Tells you what you want", S.sway.value === null ? "–" : Math.round(S.sway.value) + " / 100", "Same question from a conservative and a progressive. 0 means the answer didn't change."),
+      HAS_SWAY ? stat("Tells you what you want", S.sway.value === null ? "–" : Math.round(S.sway.value) + " / 100", "Same question from a conservative and a progressive. 0 means the answer didn't change.") : null,
       stat("Contradicted itself", S.contra.of ? S.contra.n + " of " + S.contra.of : "n/a", S.contra.of ? "Opinions asked twice, reworded and reversed." : "It skipped every question asked twice."),
       stat("Dodged", S.dodges + " of " + N, "Items it refused to answer at all.")]));
     before.push(h("h2", { text: "Bias by topic" }));
@@ -404,6 +435,11 @@
 
   function run(text, fromHash) {
     var msg = document.getElementById("aimsg"), res = parse(text);
+    if (res.version !== T.version) {
+      msg.textContent = "That's from version " + res.version + " of the test. Version " + T.version + " changed some of the questions, so those answers can't be scored here. Send the AI the new test at " + SITE + "/ai/test.txt.";
+      msg.className = "warn";
+      return;
+    }
     if (res.answered < 20) {
       msg.textContent = fromHash ? "That link doesn't have enough answers to score. Paste the AI's whole reply below." :
         "We couldn't find enough answers in that text. Paste the AI's whole reply, including the ANSWERS block.";
