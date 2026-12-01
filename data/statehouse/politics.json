@@ -1,0 +1,1987 @@
+{
+  "fields": {
+    "pres24": {
+      "label": "2024 presidential margin, Trump minus Harris, percentage points (positive = Trump won); computed from certified statewide vote totals",
+      "as_of": "Certified Nov 2024 results; page last updated 2024-12-31",
+      "url": "https://www.presidency.ucsb.edu/node/374828"
+    },
+    "senate": {
+      "label": "Party controlling the state senate in the 2025-2026 sessions (R, D, tied, split for coalition control, NP for Nebraska)",
+      "as_of": "NCSL seat counts as of 2025-08-29; Ballotpedia control notes Sept 2025 to Feb 2026",
+      "url": "https://documents.ncsl.org/wwwncsl/Elections/Legis_Control_2025_8.29.25.pdf",
+      "secondary_urls": [
+        "https://ballotpedia.org/Partisan_composition_of_state_legislatures",
+        "https://ballotpedia.org/Minnesota_House_of_Representatives",
+        "https://ballotpedia.org/Nebraska_Senate",
+        "https://ballotpedia.org/New_Jersey_General_Assembly",
+        "https://ballotpedia.org/Virginia_House_of_Delegates"
+      ]
+    },
+    "house": {
+      "label": "Party controlling the state house/assembly in the 2025-2026 sessions (R, D, tied, split for coalition control, NP for Nebraska)",
+      "as_of": "NCSL seat counts as of 2025-08-29; Ballotpedia control notes Sept 2025 to Feb 2026",
+      "url": "https://documents.ncsl.org/wwwncsl/Elections/Legis_Control_2025_8.29.25.pdf",
+      "secondary_urls": [
+        "https://ballotpedia.org/Partisan_composition_of_state_legislatures",
+        "https://ballotpedia.org/Minnesota_House_of_Representatives"
+      ]
+    },
+    "senate_seats": {
+      "label": "Seat counts by party (D, R, other, vacant)",
+      "as_of": "2025-08-29 (Nebraska: Feb 2026)",
+      "url": "https://documents.ncsl.org/wwwncsl/Elections/Legis_Control_2025_8.29.25.pdf"
+    },
+    "house_seats": {
+      "label": "Seat counts by party (D, R, other, vacant)",
+      "as_of": "2025-08-29",
+      "url": "https://documents.ncsl.org/wwwncsl/Elections/Legis_Control_2025_8.29.25.pdf"
+    },
+    "supermajority": {
+      "label": "One party holds a veto-proof majority in the legislature (both chambers; Nebraska unicameral); supermajority_party names it",
+      "as_of": "Going into the Nov 2026 elections (reflects 2025-2026 legislatures, after Iowa's Aug 2025 loss)",
+      "url": "https://ballotpedia.org/Supermajority_outlook_in_the_2026_elections"
+    },
+    "gov": {
+      "label": "Governor's party (R or D)",
+      "as_of": "Page read 2026-12-01 (sitting governors; most 2026-election winners take office Jan 2027, Alaska and Hawaii in early Dec 2026)",
+      "url": "https://en.wikipedia.org/wiki/List_of_United_States_governors"
+    },
+    "initiative": {
+      "label": "Citizen initiative by petition: both, statute, amendment, none",
+      "as_of": "2025-2026 election cycle",
+      "url": "https://ballotpedia.org/States_with_initiative_or_referendum"
+    },
+    "referendum": {
+      "label": "Citizen veto referendum (petition to repeal a newly passed law)",
+      "as_of": "2025-2026 election cycle",
+      "url": "https://ballotpedia.org/States_with_initiative_or_referendum"
+    },
+    "recall": {
+      "label": "Voters can recall the governor",
+      "as_of": "Page undated; read 2026-12-01",
+      "url": "https://ballotpedia.org/States_with_gubernatorial_recall_provisions"
+    },
+    "medicaid": {
+      "label": "Adopted ACA Medicaid expansion",
+      "as_of": "KFF timeframe Nov 2026 (page modified 2026-10-01)",
+      "url": "https://www.kff.org/health-reform/state-indicator/state-activity-around-expanding-medicaid-under-the-affordable-care-act/"
+    },
+    "rtw": {
+      "label": "Right-to-work law in effect",
+      "as_of": "June 2025 (26 states)",
+      "url": "https://ballotpedia.org/Right-to-work_laws"
+    },
+    "minwage": {
+      "label": "State minimum wage in effect Jan 1, 2026, dollars/hour (7.25 where the state has none or is below federal; main/standard rate where it varies)",
+      "as_of": "2026-01-01",
+      "url": "https://ballotpedia.org/Minimum_wage_increases_in_2026",
+      "secondary_urls": [
+        "https://www.dol.gov/agencies/whd/minimum-wage/state"
+      ],
+      "method": "Ballotpedia list of Jan 1, 2026 and mid-2026 state increases (updated 2025-12-10) for states that changed; DOL State Minimum Wage Laws (updated 2026-11-05) for states with no 2026 change and for size/region notes"
+    },
+    "grocerytax": {
+      "label": "State sales tax applies to groceries (full or reduced rate); grocerytax_note gives the rate",
+      "as_of": "2025-01-01 (Tax Foundation Facts & Figures 2025, Table 31); changes through 2026-01-01 noted from the 2026 edition",
+      "url": "https://taxfoundation.org/wp-content/uploads/2025/05/TaxFoundation_FactsFigures2025-v2.pdf",
+      "secondary_urls": [
+        "https://taxfoundation.org/wp-content/uploads/2026/05/TaxFoundation_FactsFigures26-5-28.pdf"
+      ]
+    }
+  },
+  "states": {
+    "AL": {
+      "name": "Alabama",
+      "pres24": 30.5,
+      "pres24_detail": {
+        "trump_pct": 64.57,
+        "harris_pct": 34.1,
+        "trump_votes": 1462616,
+        "harris_votes": 772412,
+        "total_votes": 2265090
+      },
+      "senate_seats": {
+        "D": 8,
+        "R": 27,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 29,
+        "R": 71,
+        "other": 0,
+        "vacant": 5
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Kay Ivey",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 7.25,
+      "minwage_note": "No state minimum wage law; federal $7.25 applies.",
+      "grocerytax": true,
+      "grocerytax_note": "3.00% reduced rate (Jan 1, 2025); 2.00% as of Jan 1, 2026"
+    },
+    "AK": {
+      "name": "Alaska",
+      "pres24": 13.1,
+      "pres24_detail": {
+        "trump_pct": 54.54,
+        "harris_pct": 41.41,
+        "trump_votes": 184458,
+        "harris_votes": 140026,
+        "total_votes": 338177
+      },
+      "senate_seats": {
+        "D": 9,
+        "R": 11,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 14,
+        "R": 21,
+        "other": 5,
+        "vacant": 0
+      },
+      "senate": "split",
+      "house": "split",
+      "legislature_note": "Both chambers are run by multipartisan power-sharing coalitions (Ballotpedia), despite a nominal Republican seat plurality in each.",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "R",
+      "gov_name": "Mike Dunleavy",
+      "initiative": "statute",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 13.0,
+      "minwage_note": "$13.00 on Jan 1, 2026; rose to $14.00 on July 1, 2026.",
+      "grocerytax": false,
+      "grocerytax_note": "No state sales tax"
+    },
+    "AZ": {
+      "name": "Arizona",
+      "pres24": 5.5,
+      "pres24_detail": {
+        "trump_pct": 52.22,
+        "harris_pct": 46.69,
+        "trump_votes": 1770242,
+        "harris_votes": 1582860,
+        "total_votes": 3390161
+      },
+      "senate_seats": {
+        "D": 13,
+        "R": 17,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 27,
+        "R": 33,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Katie Hobbs",
+      "initiative": "both",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 15.15,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "AR": {
+      "name": "Arkansas",
+      "pres24": 30.6,
+      "pres24_detail": {
+        "trump_pct": 64.2,
+        "harris_pct": 33.56,
+        "trump_votes": 759241,
+        "harris_votes": 396905,
+        "total_votes": 1182676
+      },
+      "senate_seats": {
+        "D": 6,
+        "R": 29,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 19,
+        "R": 81,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Sarah Huckabee Sanders",
+      "initiative": "both",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 11.0,
+      "minwage_note": "Employers with 4+ employees.",
+      "grocerytax": true,
+      "grocerytax_note": "0.125% reduced rate (Jan 1, 2025); Exempt as of Jan 1, 2026"
+    },
+    "CA": {
+      "name": "California",
+      "pres24": -20.1,
+      "pres24_detail": {
+        "trump_pct": 38.33,
+        "harris_pct": 58.47,
+        "trump_votes": 6081697,
+        "harris_votes": 9276179,
+        "total_votes": 15865475
+      },
+      "senate_seats": {
+        "D": 30,
+        "R": 10,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 60,
+        "R": 19,
+        "other": 0,
+        "vacant": 1
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": true,
+      "supermajority_party": "D",
+      "gov": "D",
+      "gov_name": "Gavin Newsom",
+      "initiative": "both",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 16.9,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "CO": {
+      "name": "Colorado",
+      "pres24": -11.0,
+      "pres24_detail": {
+        "trump_pct": 43.14,
+        "harris_pct": 54.13,
+        "trump_votes": 1377441,
+        "harris_votes": 1728159,
+        "total_votes": 3192745
+      },
+      "senate_seats": {
+        "D": 23,
+        "R": 12,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 43,
+        "R": 21,
+        "other": 0,
+        "vacant": 1
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Jared Polis",
+      "initiative": "both",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 15.16,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "CT": {
+      "name": "Connecticut",
+      "pres24": -14.5,
+      "pres24_detail": {
+        "trump_pct": 41.89,
+        "harris_pct": 56.4,
+        "trump_votes": 736918,
+        "harris_votes": 992053,
+        "total_votes": 1759010
+      },
+      "senate_seats": {
+        "D": 25,
+        "R": 11,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 102,
+        "R": 49,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": true,
+      "supermajority_party": "D",
+      "gov": "D",
+      "gov_name": "Ned Lamont",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 16.94,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "DE": {
+      "name": "Delaware",
+      "pres24": -14.7,
+      "pres24_detail": {
+        "trump_pct": 41.89,
+        "harris_pct": 56.63,
+        "trump_votes": 214351,
+        "harris_votes": 289758,
+        "total_votes": 511697
+      },
+      "senate_seats": {
+        "D": 15,
+        "R": 6,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 27,
+        "R": 14,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": true,
+      "supermajority_party": "D",
+      "gov": "D",
+      "gov_name": "Matt Meyer",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 15.0,
+      "grocerytax": false,
+      "grocerytax_note": "No state sales tax"
+    },
+    "FL": {
+      "name": "Florida",
+      "pres24": 13.1,
+      "pres24_detail": {
+        "trump_pct": 56.09,
+        "harris_pct": 42.99,
+        "trump_votes": 6110125,
+        "harris_votes": 4683038,
+        "total_votes": 10893752
+      },
+      "senate_seats": {
+        "D": 10,
+        "R": 26,
+        "other": 1,
+        "vacant": 3
+      },
+      "house_seats": {
+        "D": 32,
+        "R": 86,
+        "other": 0,
+        "vacant": 2
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Ron DeSantis",
+      "initiative": "amendment",
+      "referendum": false,
+      "recall": false,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 14.0,
+      "minwage_note": "$14.00 on Jan 1, 2026; rose to $15.00 on Sept 30, 2026.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "GA": {
+      "name": "Georgia",
+      "pres24": 2.2,
+      "pres24_detail": {
+        "trump_pct": 50.73,
+        "harris_pct": 48.53,
+        "trump_votes": 2663117,
+        "harris_votes": 2548017,
+        "total_votes": 5250047
+      },
+      "senate_seats": {
+        "D": 23,
+        "R": 32,
+        "other": 0,
+        "vacant": 1
+      },
+      "house_seats": {
+        "D": 80,
+        "R": 100,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "R",
+      "gov_name": "Brian Kemp",
+      "initiative": "none",
+      "referendum": false,
+      "recall": true,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 7.25,
+      "minwage_note": "State rate $5.15 (employers with 6+ employees); FLSA-covered employers pay federal $7.25.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "HI": {
+      "name": "Hawaii",
+      "pres24": -23.1,
+      "pres24_detail": {
+        "trump_pct": 37.48,
+        "harris_pct": 60.59,
+        "trump_votes": 193661,
+        "harris_votes": 313044,
+        "total_votes": 516701
+      },
+      "senate_seats": {
+        "D": 22,
+        "R": 3,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 42,
+        "R": 9,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": true,
+      "supermajority_party": "D",
+      "gov": "D",
+      "gov_name": "Josh Green",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 16.0,
+      "grocerytax": true,
+      "grocerytax_note": "Included in base (full rate)"
+    },
+    "ID": {
+      "name": "Idaho",
+      "pres24": 36.5,
+      "pres24_detail": {
+        "trump_pct": 66.89,
+        "harris_pct": 30.39,
+        "trump_votes": 605246,
+        "harris_votes": 274972,
+        "total_votes": 904812
+      },
+      "senate_seats": {
+        "D": 6,
+        "R": 29,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 9,
+        "R": 61,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Brad Little",
+      "initiative": "statute",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": true,
+      "grocerytax_note": "Included in base (full rate)"
+    },
+    "IL": {
+      "name": "Illinois",
+      "pres24": -10.9,
+      "pres24_detail": {
+        "trump_pct": 43.47,
+        "harris_pct": 54.37,
+        "trump_votes": 2449079,
+        "harris_votes": 3062863,
+        "total_votes": 5633310
+      },
+      "senate_seats": {
+        "D": 40,
+        "R": 19,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 78,
+        "R": 40,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": true,
+      "supermajority_party": "D",
+      "gov": "D",
+      "gov_name": "JB Pritzker",
+      "initiative": "amendment",
+      "referendum": false,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 15.0,
+      "minwage_note": "Employers with 4+ employees.",
+      "grocerytax": true,
+      "grocerytax_note": "1.00% reduced rate (Jan 1, 2025); Exempt at state level as of Jan 1, 2026"
+    },
+    "IN": {
+      "name": "Indiana",
+      "pres24": 19.0,
+      "pres24_detail": {
+        "trump_pct": 58.58,
+        "harris_pct": 39.62,
+        "trump_votes": 1720347,
+        "harris_votes": 1163603,
+        "total_votes": 2936677
+      },
+      "senate_seats": {
+        "D": 10,
+        "R": 40,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 30,
+        "R": 70,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Mike Braun",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "IA": {
+      "name": "Iowa",
+      "pres24": 13.2,
+      "pres24_detail": {
+        "trump_pct": 55.73,
+        "harris_pct": 42.52,
+        "trump_votes": 927019,
+        "harris_votes": 707278,
+        "total_votes": 1663506
+      },
+      "senate_seats": {
+        "D": 17,
+        "R": 33,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 33,
+        "R": 67,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "R",
+      "gov_name": "Kim Reynolds",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt",
+      "supermajority_note": "Republicans lost their Senate supermajority after an Aug 26, 2025 special election (Ballotpedia)."
+    },
+    "KS": {
+      "name": "Kansas",
+      "pres24": 16.1,
+      "pres24_detail": {
+        "trump_pct": 57.16,
+        "harris_pct": 41.04,
+        "trump_votes": 758802,
+        "harris_votes": 544853,
+        "total_votes": 1327591
+      },
+      "senate_seats": {
+        "D": 9,
+        "R": 31,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 37,
+        "R": 88,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "D",
+      "gov_name": "Laura Kelly",
+      "initiative": "none",
+      "referendum": false,
+      "recall": true,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt",
+      "supermajority_note": "Veto-proof Republican legislature with a Democratic governor."
+    },
+    "KY": {
+      "name": "Kentucky",
+      "pres24": 30.5,
+      "pres24_detail": {
+        "trump_pct": 64.47,
+        "harris_pct": 33.94,
+        "trump_votes": 1337494,
+        "harris_votes": 704043,
+        "total_votes": 2074530
+      },
+      "senate_seats": {
+        "D": 6,
+        "R": 32,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 20,
+        "R": 80,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "D",
+      "gov_name": "Andy Beshear",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt",
+      "supermajority_note": "Veto-proof Republican legislature with a Democratic governor."
+    },
+    "LA": {
+      "name": "Louisiana",
+      "pres24": 22.0,
+      "pres24_detail": {
+        "trump_pct": 60.22,
+        "harris_pct": 38.21,
+        "trump_votes": 1208505,
+        "harris_votes": 766870,
+        "total_votes": 2006975
+      },
+      "senate_seats": {
+        "D": 11,
+        "R": 28,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 32,
+        "R": 73,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Jeff Landry",
+      "initiative": "none",
+      "referendum": false,
+      "recall": true,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 7.25,
+      "minwage_note": "No state minimum wage law; federal $7.25 applies.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "ME": {
+      "name": "Maine",
+      "pres24": -6.9,
+      "pres24_detail": {
+        "trump_pct": 45.5,
+        "harris_pct": 52.44,
+        "trump_votes": 377977,
+        "harris_votes": 435652,
+        "total_votes": 830794
+      },
+      "senate_seats": {
+        "D": 20,
+        "R": 14,
+        "other": 1,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 76,
+        "R": 73,
+        "other": 2,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Janet Mills",
+      "initiative": "statute",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 15.1,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "MD": {
+      "name": "Maryland",
+      "pres24": -28.5,
+      "pres24_detail": {
+        "trump_pct": 34.08,
+        "harris_pct": 62.62,
+        "trump_votes": 1035550,
+        "harris_votes": 1902577,
+        "total_votes": 3038334
+      },
+      "senate_seats": {
+        "D": 34,
+        "R": 13,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 102,
+        "R": 39,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": true,
+      "supermajority_party": "D",
+      "gov": "D",
+      "gov_name": "Wes Moore",
+      "initiative": "none",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 15.0,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "MA": {
+      "name": "Massachusetts",
+      "pres24": -25.2,
+      "pres24_detail": {
+        "trump_pct": 36.02,
+        "harris_pct": 61.22,
+        "trump_votes": 1251303,
+        "harris_votes": 2126518,
+        "total_votes": 3473668
+      },
+      "senate_seats": {
+        "D": 35,
+        "R": 5,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 134,
+        "R": 25,
+        "other": 1,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": true,
+      "supermajority_party": "D",
+      "gov": "D",
+      "gov_name": "Maura Healey",
+      "initiative": "both",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 15.0,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "MI": {
+      "name": "Michigan",
+      "pres24": 1.4,
+      "pres24_detail": {
+        "trump_pct": 49.73,
+        "harris_pct": 48.31,
+        "trump_votes": 2816636,
+        "harris_votes": 2736533,
+        "total_votes": 5664186
+      },
+      "senate_seats": {
+        "D": 19,
+        "R": 18,
+        "other": 0,
+        "vacant": 1
+      },
+      "house_seats": {
+        "D": 52,
+        "R": 58,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "R",
+      "legislature_note": "Divided legislature: Democratic Senate (19-18, 1 vacancy as of Aug 2025), Republican House.",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Gretchen Whitmer",
+      "initiative": "both",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 13.73,
+      "minwage_note": "Employers with 2+ employees; scheduled to rise to $15.00 on Jan 1, 2027.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt",
+      "rtw_note": "Right-to-work repealed; repeal took effect Feb 13, 2024."
+    },
+    "MN": {
+      "name": "Minnesota",
+      "pres24": -4.2,
+      "pres24_detail": {
+        "trump_pct": 46.68,
+        "harris_pct": 50.92,
+        "trump_votes": 1519032,
+        "harris_votes": 1656979,
+        "total_votes": 3253920
+      },
+      "senate_seats": {
+        "D": 33,
+        "R": 32,
+        "other": 0,
+        "vacant": 2
+      },
+      "house_seats": {
+        "D": 66,
+        "R": 67,
+        "other": 0,
+        "vacant": 1
+      },
+      "senate": "D",
+      "house": "tied",
+      "legislature_note": "House tied 67-67 (Ballotpedia, Feb 2026), shared control with Republican Speaker Lisa Demuth. NCSL's Aug 2025 count shows 66 D/67 R/1 vacancy. Senate is Democratic.",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Tim Walz",
+      "initiative": "none",
+      "referendum": false,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 11.41,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "MS": {
+      "name": "Mississippi",
+      "pres24": 22.9,
+      "pres24_detail": {
+        "trump_pct": 60.89,
+        "harris_pct": 38.0,
+        "trump_votes": 747744,
+        "harris_votes": 466668,
+        "total_votes": 1228008
+      },
+      "senate_seats": {
+        "D": 14,
+        "R": 36,
+        "other": 0,
+        "vacant": 2
+      },
+      "house_seats": {
+        "D": 39,
+        "R": 80,
+        "other": 2,
+        "vacant": 1
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "R",
+      "gov_name": "Tate Reeves",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 7.25,
+      "minwage_note": "No state minimum wage law; federal $7.25 applies.",
+      "grocerytax": true,
+      "grocerytax_note": "Included in base, full 7% (Jan 1, 2025); 5.00% reduced rate as of Jan 1, 2026",
+      "initiative_note": "Initiated amendment process is still in the constitution but inoperative: in 2021 the Mississippi Supreme Court (6-3) held its five-district signature requirement cannot be met with four congressional districts."
+    },
+    "MO": {
+      "name": "Missouri",
+      "pres24": 18.4,
+      "pres24_detail": {
+        "trump_pct": 58.49,
+        "harris_pct": 40.08,
+        "trump_votes": 1751986,
+        "harris_votes": 1200599,
+        "total_votes": 2995327
+      },
+      "senate_seats": {
+        "D": 10,
+        "R": 24,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 52,
+        "R": 108,
+        "other": 0,
+        "vacant": 3
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Mike Kehoe",
+      "initiative": "both",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 15.0,
+      "minwage_note": "Exempts certain retail/service businesses with gross annual sales under $500,000.",
+      "grocerytax": true,
+      "grocerytax_note": "1.225% reduced rate (2025 and 2026)",
+      "rtw_note": "2017 right-to-work law repealed by voters in an Aug 7, 2018 referendum."
+    },
+    "MT": {
+      "name": "Montana",
+      "pres24": 19.9,
+      "pres24_detail": {
+        "trump_pct": 58.39,
+        "harris_pct": 38.46,
+        "trump_votes": 352079,
+        "harris_votes": 231906,
+        "total_votes": 602963
+      },
+      "senate_seats": {
+        "D": 18,
+        "R": 32,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 42,
+        "R": 58,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "R",
+      "gov_name": "Greg Gianforte",
+      "initiative": "both",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 10.85,
+      "minwage_note": "$10.85 for businesses with sales over $110,000; $4.00 for non-FLSA businesses with sales of $110,000 or less.",
+      "grocerytax": false,
+      "grocerytax_note": "No state sales tax"
+    },
+    "NE": {
+      "name": "Nebraska",
+      "pres24": 20.6,
+      "pres24_detail": {
+        "trump_pct": 59.63,
+        "harris_pct": 39.06,
+        "trump_votes": 564816,
+        "harris_votes": 369995,
+        "total_votes": 947159
+      },
+      "senate": "NP",
+      "house": "NP",
+      "legislature_note": "Unicameral, officially nonpartisan. De facto: 33 Republicans, 14 Democrats, 2 other of 49 (Ballotpedia, Feb 2026).",
+      "senate_seats": {
+        "R": 33,
+        "D": 14,
+        "other": 2,
+        "vacant": 0
+      },
+      "house_seats": null,
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Jim Pillen",
+      "initiative": "both",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 15.0,
+      "minwage_note": "Employers with 4+ employees.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt",
+      "supermajority_note": "Ballotpedia counts a Republican veto-proof majority (30 of 49 votes needed) in the officially nonpartisan unicameral."
+    },
+    "NV": {
+      "name": "Nevada",
+      "pres24": 3.1,
+      "pres24_detail": {
+        "trump_pct": 50.59,
+        "harris_pct": 47.49,
+        "trump_votes": 751205,
+        "harris_votes": 705197,
+        "total_votes": 1484840
+      },
+      "senate_seats": {
+        "D": 13,
+        "R": 8,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 27,
+        "R": 15,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "R",
+      "gov_name": "Joe Lombardo",
+      "initiative": "both",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 12.0,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "NH": {
+      "name": "New Hampshire",
+      "pres24": -2.8,
+      "pres24_detail": {
+        "trump_pct": 47.87,
+        "harris_pct": 50.65,
+        "trump_votes": 395523,
+        "harris_votes": 418488,
+        "total_votes": 826189
+      },
+      "senate_seats": {
+        "D": 8,
+        "R": 16,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 177,
+        "R": 218,
+        "other": 2,
+        "vacant": 3
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "R",
+      "gov_name": "Kelly Ayotte",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "No state sales tax"
+    },
+    "NJ": {
+      "name": "New Jersey",
+      "pres24": -5.9,
+      "pres24_detail": {
+        "trump_pct": 46.06,
+        "harris_pct": 51.97,
+        "trump_votes": 1968215,
+        "harris_votes": 2220713,
+        "total_votes": 4272725
+      },
+      "senate_seats": {
+        "D": 25,
+        "R": 15,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 52,
+        "R": 28,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "legislature_note": "Seat counts are NCSL Aug 2025; Ballotpedia shows the Assembly at 57 D/23 R as of Jan 2026 after the Nov 2025 election.",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Mikie Sherrill",
+      "initiative": "none",
+      "referendum": false,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 15.92,
+      "minwage_note": "$15.23 for employers with fewer than 6 employees and seasonal employment.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "NM": {
+      "name": "New Mexico",
+      "pres24": -6.0,
+      "pres24_detail": {
+        "trump_pct": 45.85,
+        "harris_pct": 51.85,
+        "trump_votes": 423391,
+        "harris_votes": 478802,
+        "total_votes": 923403
+      },
+      "senate_seats": {
+        "D": 26,
+        "R": 16,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 44,
+        "R": 26,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Michelle Lujan Grisham",
+      "initiative": "none",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 12.0,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "NY": {
+      "name": "New York",
+      "pres24": -12.6,
+      "pres24_detail": {
+        "trump_pct": 43.31,
+        "harris_pct": 55.91,
+        "trump_votes": 3578899,
+        "harris_votes": 4619195,
+        "total_votes": 8262495
+      },
+      "senate_seats": {
+        "D": 41,
+        "R": 22,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 103,
+        "R": 47,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Kathy Hochul",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 16.0,
+      "minwage_note": "$16.00 rest of state; $17.00 in New York City, Nassau, Suffolk and Westchester (Jan 1, 2026).",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "NC": {
+      "name": "North Carolina",
+      "pres24": 3.2,
+      "pres24_detail": {
+        "trump_pct": 50.86,
+        "harris_pct": 47.65,
+        "trump_votes": 2898423,
+        "harris_votes": 2715375,
+        "total_votes": 5699141
+      },
+      "senate_seats": {
+        "D": 20,
+        "R": 30,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 49,
+        "R": 71,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Josh Stein",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "ND": {
+      "name": "North Dakota",
+      "pres24": 36.4,
+      "pres24_detail": {
+        "trump_pct": 66.96,
+        "harris_pct": 30.51,
+        "trump_votes": 246505,
+        "harris_votes": 112327,
+        "total_votes": 368155
+      },
+      "senate_seats": {
+        "D": 5,
+        "R": 42,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 11,
+        "R": 81,
+        "other": 0,
+        "vacant": 2
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Kelly Armstrong",
+      "initiative": "both",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "OH": {
+      "name": "Ohio",
+      "pres24": 11.2,
+      "pres24_detail": {
+        "trump_pct": 55.14,
+        "harris_pct": 43.93,
+        "trump_votes": 3180116,
+        "harris_votes": 2533699,
+        "total_votes": 5767788
+      },
+      "senate_seats": {
+        "D": 9,
+        "R": 24,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 33,
+        "R": 65,
+        "other": 0,
+        "vacant": 1
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Mike DeWine",
+      "initiative": "both",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 11.0,
+      "minwage_note": "$11.00 for employers with gross receipts of $405,000 or more; $7.25 below that.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "OK": {
+      "name": "Oklahoma",
+      "pres24": 34.3,
+      "pres24_detail": {
+        "trump_pct": 66.16,
+        "harris_pct": 31.9,
+        "trump_votes": 1036213,
+        "harris_votes": 499599,
+        "total_votes": 1566173
+      },
+      "senate_seats": {
+        "D": 8,
+        "R": 40,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 20,
+        "R": 81,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Kevin Stitt",
+      "initiative": "both",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 7.25,
+      "minwage_note": "State rate $7.25 for employers with 10+ full-time employees or sales over $100,000; $2.00 for all others.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "OR": {
+      "name": "Oregon",
+      "pres24": -14.3,
+      "pres24_detail": {
+        "trump_pct": 40.97,
+        "harris_pct": 55.27,
+        "trump_votes": 919480,
+        "harris_votes": 1240600,
+        "total_votes": 2244493
+      },
+      "senate_seats": {
+        "D": 18,
+        "R": 12,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 36,
+        "R": 24,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Tina Kotek",
+      "initiative": "both",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 15.05,
+      "minwage_note": "Standard rate $15.05 on Jan 1, 2026 (Portland metro higher, nonurban counties lower); DOL page dated Nov 5, 2026 shows standard $15.55 after the July 1, 2026 adjustment.",
+      "grocerytax": false,
+      "grocerytax_note": "No state sales tax"
+    },
+    "PA": {
+      "name": "Pennsylvania",
+      "pres24": 1.7,
+      "pres24_detail": {
+        "trump_pct": 50.37,
+        "harris_pct": 48.66,
+        "trump_votes": 3543308,
+        "harris_votes": 3423042,
+        "total_votes": 7034206
+      },
+      "senate_seats": {
+        "D": 23,
+        "R": 27,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 102,
+        "R": 101,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "D",
+      "legislature_note": "Divided legislature: Republican Senate, Democratic House (102-101).",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Josh Shapiro",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "RI": {
+      "name": "Rhode Island",
+      "pres24": -13.8,
+      "pres24_detail": {
+        "trump_pct": 41.76,
+        "harris_pct": 55.54,
+        "trump_votes": 214406,
+        "harris_votes": 285156,
+        "total_votes": 513386
+      },
+      "senate_seats": {
+        "D": 34,
+        "R": 4,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 64,
+        "R": 10,
+        "other": 1,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": true,
+      "supermajority_party": "D",
+      "gov": "D",
+      "gov_name": "Dan McKee",
+      "initiative": "none",
+      "referendum": false,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 16.0,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "SC": {
+      "name": "South Carolina",
+      "pres24": 17.9,
+      "pres24_detail": {
+        "trump_pct": 58.23,
+        "harris_pct": 40.36,
+        "trump_votes": 1483747,
+        "harris_votes": 1028452,
+        "total_votes": 2548140
+      },
+      "senate_seats": {
+        "D": 12,
+        "R": 33,
+        "other": 0,
+        "vacant": 1
+      },
+      "house_seats": {
+        "D": 36,
+        "R": 86,
+        "other": 0,
+        "vacant": 2
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Henry McMaster",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 7.25,
+      "minwage_note": "No state minimum wage law; federal $7.25 applies.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "SD": {
+      "name": "South Dakota",
+      "pres24": 29.2,
+      "pres24_detail": {
+        "trump_pct": 63.43,
+        "harris_pct": 34.24,
+        "trump_votes": 272081,
+        "harris_votes": 146859,
+        "total_votes": 428922
+      },
+      "senate_seats": {
+        "D": 3,
+        "R": 32,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 6,
+        "R": 63,
+        "other": 0,
+        "vacant": 1
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Larry Rhoden",
+      "initiative": "both",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 11.85,
+      "grocerytax": true,
+      "grocerytax_note": "Included in base (full rate)"
+    },
+    "TN": {
+      "name": "Tennessee",
+      "pres24": 29.7,
+      "pres24_detail": {
+        "trump_pct": 64.19,
+        "harris_pct": 34.47,
+        "trump_votes": 1966865,
+        "harris_votes": 1056265,
+        "total_votes": 3063942
+      },
+      "senate_seats": {
+        "D": 6,
+        "R": 27,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 24,
+        "R": 75,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Bill Lee",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 7.25,
+      "minwage_note": "No state minimum wage law; federal $7.25 applies.",
+      "grocerytax": true,
+      "grocerytax_note": "4.00% reduced rate (2025 and 2026)"
+    },
+    "TX": {
+      "name": "Texas",
+      "pres24": 13.7,
+      "pres24_detail": {
+        "trump_pct": 56.14,
+        "harris_pct": 42.46,
+        "trump_votes": 6393597,
+        "harris_votes": 4835250,
+        "total_votes": 11388674
+      },
+      "senate_seats": {
+        "D": 11,
+        "R": 19,
+        "other": 0,
+        "vacant": 1
+      },
+      "house_seats": {
+        "D": 62,
+        "R": 88,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "R",
+      "gov_name": "Greg Abbott",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "UT": {
+      "name": "Utah",
+      "pres24": 21.6,
+      "pres24_detail": {
+        "trump_pct": 59.38,
+        "harris_pct": 37.79,
+        "trump_votes": 883818,
+        "harris_votes": 562566,
+        "total_votes": 1488494
+      },
+      "senate_seats": {
+        "D": 6,
+        "R": 22,
+        "other": 1,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 14,
+        "R": 61,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Spencer Cox",
+      "initiative": "statute",
+      "referendum": true,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": true,
+      "grocerytax_note": "3.00% reduced rate including mandatory statewide local add-on (2025 and 2026)"
+    },
+    "VT": {
+      "name": "Vermont",
+      "pres24": -31.5,
+      "pres24_detail": {
+        "trump_pct": 32.32,
+        "harris_pct": 63.83,
+        "trump_votes": 119395,
+        "harris_votes": 235791,
+        "total_votes": 369422
+      },
+      "senate_seats": {
+        "D": 16,
+        "R": 13,
+        "other": 1,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 87,
+        "R": 56,
+        "other": 7,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "R",
+      "gov_name": "Phil Scott",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 14.42,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "VA": {
+      "name": "Virginia",
+      "pres24": -5.8,
+      "pres24_detail": {
+        "trump_pct": 46.05,
+        "harris_pct": 51.83,
+        "trump_votes": 2075085,
+        "harris_votes": 2335395,
+        "total_votes": 4505941
+      },
+      "senate_seats": {
+        "D": 21,
+        "R": 19,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 51,
+        "R": 48,
+        "other": 0,
+        "vacant": 1
+      },
+      "senate": "D",
+      "house": "D",
+      "legislature_note": "Seat counts are NCSL Aug 2025; House of Delegates was elected again in Nov 2025, Democrats kept control.",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Abigail Spanberger",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 12.77,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt at state level per Tax Foundation (statewide local add-on not counted here).",
+      "recall_note": "Virginia has a removal-by-petition-and-trial process (a circuit court trial), not a recall election; recorded false."
+    },
+    "WA": {
+      "name": "Washington",
+      "pres24": -18.2,
+      "pres24_detail": {
+        "trump_pct": 39.01,
+        "harris_pct": 57.23,
+        "trump_votes": 1530923,
+        "harris_votes": 2245849,
+        "total_votes": 3924243
+      },
+      "senate_seats": {
+        "D": 30,
+        "R": 19,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 59,
+        "R": 39,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "D",
+      "house": "D",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Bob Ferguson",
+      "initiative": "statute",
+      "referendum": true,
+      "recall": true,
+      "medicaid": true,
+      "rtw": false,
+      "minwage": 17.13,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "WV": {
+      "name": "West Virginia",
+      "pres24": 41.9,
+      "pres24_detail": {
+        "trump_pct": 69.98,
+        "harris_pct": 28.11,
+        "trump_votes": 533556,
+        "harris_votes": 214309,
+        "total_votes": 762390
+      },
+      "senate_seats": {
+        "D": 2,
+        "R": 32,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 9,
+        "R": 91,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Patrick Morrisey",
+      "initiative": "none",
+      "referendum": false,
+      "recall": false,
+      "medicaid": true,
+      "rtw": true,
+      "minwage": 8.75,
+      "minwage_note": "Employers with 6+ employees at one location.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "WI": {
+      "name": "Wisconsin",
+      "pres24": 0.9,
+      "pres24_detail": {
+        "trump_pct": 49.7,
+        "harris_pct": 48.84,
+        "trump_votes": 1697626,
+        "harris_votes": 1668229,
+        "total_votes": 3415787
+      },
+      "senate_seats": {
+        "D": 15,
+        "R": 18,
+        "other": 0,
+        "vacant": 0
+      },
+      "house_seats": {
+        "D": 45,
+        "R": 54,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": false,
+      "supermajority_party": null,
+      "gov": "D",
+      "gov_name": "Tony Evers",
+      "initiative": "none",
+      "referendum": false,
+      "recall": true,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 7.25,
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    },
+    "WY": {
+      "name": "Wyoming",
+      "pres24": 45.8,
+      "pres24_detail": {
+        "trump_pct": 71.6,
+        "harris_pct": 25.84,
+        "trump_votes": 192633,
+        "harris_votes": 69527,
+        "total_votes": 269048
+      },
+      "senate_seats": {
+        "D": 2,
+        "R": 28,
+        "other": 0,
+        "vacant": 1
+      },
+      "house_seats": {
+        "D": 6,
+        "R": 56,
+        "other": 0,
+        "vacant": 0
+      },
+      "senate": "R",
+      "house": "R",
+      "supermajority": true,
+      "supermajority_party": "R",
+      "gov": "R",
+      "gov_name": "Mark Gordon",
+      "initiative": "statute",
+      "referendum": true,
+      "recall": false,
+      "medicaid": false,
+      "rtw": true,
+      "minwage": 7.25,
+      "minwage_note": "State rate $5.15; FLSA-covered employers pay federal $7.25.",
+      "grocerytax": false,
+      "grocerytax_note": "Exempt"
+    }
+  },
+  "notes": {
+    "scope": "All 50 states; DC and territories excluded. Every value was taken from the pages listed in fields; no values were filled from memory.",
+    "pres24": "Margin computed as (Trump votes - Harris votes) / total votes x 100 from the UCSB table, rounded to 0.1; it matches Trump% minus Harris% as printed in every state. pres24_detail keeps the printed percentages and vote totals.",
+    "legislature": "Control follows NCSL's Aug 29, 2025 seat counts, with Ballotpedia used for Alaska's coalitions, Minnesota's tied House and Nebraska's de facto split. The Nov 2026 elections may change control for the 2027 sessions; those results are not reflected here.",
+    "supermajority": "Ballotpedia counts 27 veto-proof legislatures (19 R, 8 D) going into Nov 2026. No state was listed with a supermajority in only one chamber. Override thresholds vary by state (one-half to two-thirds).",
+    "recall": "The NCSL 'Recall of State Officials' page did not render its state list when read, so Ballotpedia's gubernatorial recall list was used. It names 20 states including Virginia; Virginia's removal-by-trial process is recorded as false, leaving 19.",
+    "initiative": "26 states have some initiative or referendum process. Maryland and New Mexico have the veto referendum only. Mississippi's amendment-only process is recorded as none because it is inoperative.",
+    "medicaid": "10 states have not adopted expansion: AL, FL, GA, KS, MS, SC, TN, TX, WI, WY. KFF notes trigger laws in some expansion states that would end or change coverage if federal funding drops.",
+    "grocerytax": "As of Jan 1, 2025 ten states taxed groceries: full rate in HI, ID, MS, SD; reduced rate in AL, AR, IL, MO, TN, UT. By Jan 1, 2026 Arkansas and Illinois were exempt at the state level and Mississippi had cut to 5%. AK, DE, MT, NH and OR have no state sales tax.",
+    "governors_2026": "Virginia (Spanberger, D) and New Jersey (Sherrill, D) took office in Jan 2026. Governors elected in Nov 2026 are not reflected."
+  },
+  "gaps": []
+}

@@ -24,6 +24,7 @@ def home():
         ("learn/index.html", "book", "Learn the scene", "Who's who, what counts as libertarian, what doesn't, and why everyone at the convention is yelling."),
         ("causes/index.html", "torch", "Pick a cause", "Cannabis, sex work, bodily autonomy and nine more fights, with facts and things to do this month."),
         ("organize/index.html", "megaphone", "Actually organize", "The playbook libertarians keep skipping: precinct seats, candidates, messages that land in 10 seconds."),
+        ("statehouse/index.html", "ballot", "Play governor", "Run a real state for four years. Voters push back, and every choice has a second and third act."),
         ("fundraise/index.html", "dollar", "Raise money in your state", "Dinners, small-dollar giving and charity models, stolen shamelessly from Republicans, Democrats and nonprofits."),
         ("states/index.html", "map", "Find your state", "Every state affiliate, the public facts, the drama, and a page your state can claim."),
         ("website-help.html", "browser", "Website help", "Put the quiz, the plan and ready-made issue pages on the site your group already has."),
