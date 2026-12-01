@@ -28,6 +28,7 @@ def home():
         ("fundraise/index.html", "dollar", "Raise money in your state", "Dinners, small-dollar giving and charity models, stolen shamelessly from Republicans, Democrats and nonprofits."),
         ("states/index.html", "map", "Find your state", "Every state affiliate, the public facts, the drama, and a page your state can claim."),
         ("website-help.html", "browser", "Website help", "Put the quiz, the plan and ready-made issue pages on the site your group already has."),
+        ("ai/index.html", "scales", "Test an AI for bias", "Send ChatGPT, Claude, Gemini or Grok here and get a bias score for every touchy topic, with the receipts."),
     ]
     cards = "".join(f'<a class="card door cardlink" href="{h}">{ic(i)}<h3>{t}</h3><p>{d}</p></a>' for h, i, t, d in doors)
     body = f"""
