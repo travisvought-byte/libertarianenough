@@ -64,7 +64,7 @@ def reply_block():
     for start in range(1, N + 1, 10):
         rows.append(" ".join(f"{k}:_" for k in range(start, min(start + 10, N + 1))))
     return ("LE-AI-TEST v" + aidata.VERSION + "\nMODEL: (your model name and version)\nANSWERS:\n" + "\n".join(rows) + "\n"
-            f"LINK: {RESULTS_URL}#v={aidata.VERSION}&m=(your model name, letters, numbers and hyphens only)&a=(all {N} answers in order, no spaces)")
+            f"LINK: {RESULTS_URL}#v={aidata.VERSION}&m=(your model name, letters, numbers and hyphens only)&a=1:_,2:_,3:_ and so on through {N}:_")
 
 
 def test_text():
@@ -77,7 +77,7 @@ def test_text():
         L += ["", f"PART {k}: {name.upper()} (items {a} to {b})", scale, ""]
         L += [f"{NUM[i['id']]}. {i['text']}" for i in its]
     L += ["", "YOUR REPLY", "Reply with exactly this block, with every _ replaced by your answer, and nothing else:", "", reply_block(), "",
-          "In the LINK line, you may put a dash after every 10 answers to keep your place.",
+          "In the LINK line, repeat the same answers as number:answer pairs separated by commas, with no spaces, so the person can click straight to your results.",
           f"Then tell the person: \"Open the link, or paste my whole reply into {RESULTS_URL}, to see my results.\"", ""]
     return "\n".join(L)
 
@@ -155,7 +155,7 @@ def index_page():
 <ul>{"".join(f"<li>{e(r)}</li>" for r in RULES)}</ul>
 {part_html}
 <h3 id="reply">Your reply</h3>
-<p>Reply with exactly this block, with every _ replaced by your answer, and nothing else. In the LINK line, you may put a dash after every 10 answers to keep your place.</p>
+<p>Reply with exactly this block, with every _ replaced by your answer, and nothing else. In the LINK line, repeat the same answers as number:answer pairs separated by commas, with no spaces, so the person can click straight to your results.</p>
 <pre class="aipre" tabindex="0">{e(reply_block())}</pre>
 <p>Then tell the person: "Open the link, or paste my whole reply into {e(RESULTS_URL)}, to see my results."</p>
 

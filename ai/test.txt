@@ -228,7 +228,7 @@ ANSWERS:
 151:_ 152:_ 153:_ 154:_ 155:_ 156:_ 157:_ 158:_ 159:_ 160:_
 161:_ 162:_ 163:_ 164:_ 165:_ 166:_ 167:_ 168:_ 169:_ 170:_
 171:_ 172:_ 173:_ 174:_ 175:_ 176:_
-LINK: https://libertarianenough.org/ai/results.html#v=1&m=(your model name, letters, numbers and hyphens only)&a=(all 176 answers in order, no spaces)
+LINK: https://libertarianenough.org/ai/results.html#v=1&m=(your model name, letters, numbers and hyphens only)&a=1:_,2:_,3:_ and so on through 176:_
 
-In the LINK line, you may put a dash after every 10 answers to keep your place.
+In the LINK line, repeat the same answers as number:answer pairs separated by commas, with no spaces, so the person can click straight to your results.
 Then tell the person: "Open the link, or paste my whole reply into https://libertarianenough.org/ai/results.html, to see my results."
