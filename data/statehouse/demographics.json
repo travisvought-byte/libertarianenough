@@ -1,0 +1,551 @@
+{
+ "fields": {
+  "pop": {
+   "label": "Resident population, July 1, 2025",
+   "vintage": "Census Bureau Population Estimates, Vintage 2025 (NST-EST2025, released Jan 2026)",
+   "url": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-POPCHG2020-2025.csv"
+  },
+  "mhi": {
+   "label": "Median household income (2024 inflation-adjusted dollars)",
+   "vintage": "ACS 2024 1-year; Census brief ACSBR-025 Appendix Table 1 (Sept 2025)",
+   "url": "https://www2.census.gov/library/publications/2025/demo/acsbr-025.pdf"
+  },
+  "poverty": {
+   "label": "Percent of people below the poverty level",
+   "vintage": "ACS 2024 1-year; Census brief ACSBR-026 Appendix Table 1 (Sept 2025)",
+   "url": "https://www2.census.gov/library/publications/2025/demo/acsbr-026.pdf"
+  },
+  "urban": {
+   "label": "Percent of population living in urban areas",
+   "vintage": "2020 Census urban/rural classification (Census file State_Urban_Rural_Pop_2020_2010.xlsx), as reproduced on Wikipedia; matched Visual Capitalist's 2020 Census table for all 50 states",
+   "url": "https://en.wikipedia.org/wiki/Urbanization_in_the_United_States"
+  },
+  "over65": {
+   "label": "Percent of population aged 65 and over",
+   "vintage": "Census Bureau Vintage 2024 single-race population estimates (July 1, 2024) via CDC WONDER, as published by America's Health Rankings",
+   "url": "https://www.americashealthrankings.org/explore/annual/measure/pct_65plus/state/ALL"
+  },
+  "own": {
+   "label": "Homeownership rate, percent",
+   "vintage": "Census CPS/Housing Vacancy Survey, 2025 annual average (HVS Table 15), via FRED series <ST>HOWN",
+   "url": "https://fred.stlouisfed.org/release/tables?rid=144&eid=258449"
+  },
+  "age": {
+   "label": "Median age, years",
+   "vintage": "ACS 2024 1-year (table B01002), as published on Census Reporter state profiles",
+   "url": "https://censusreporter.org/profiles/04000US39-ohio/",
+   "url_pattern": "https://censusreporter.org/profiles/04000US{FIPS}-{state-name}/"
+  }
+ },
+ "notes": [
+  "Poverty: Census Reporter profiles (same ACS 2024 1-year data) show FL 12.1, MI 13.5, NC 12.6, VA 9.8 vs the Census brief's 12.0, 13.4, 12.5, 9.7; rounding differences only. The brief's values are used.",
+  "Median household income: Census Reporter profiles matched the Census brief for all 50 states.",
+  "Homeownership (HVS) state estimates move a lot year to year; 2024 annual values are kept in own2024 for reference.",
+  "over65: KFF's ACS 2024 1-year age distribution was used as a cross-check (43 states within 0.3 point; largest gaps HI 0.8, AK 0.6, VA, VT, WY 0.4)."
+ ],
+ "gaps": [],
+ "states": {
+  "AL": {
+   "pop": 5193088,
+   "mhi": 66659,
+   "poverty": 15.2,
+   "urban": 57.7,
+   "over65": 18.5,
+   "own": 71.3,
+   "age": 39.6
+  },
+  "AK": {
+   "pop": 737270,
+   "mhi": 95665,
+   "poverty": 10.2,
+   "urban": 64.9,
+   "over65": 14.8,
+   "own": 65.3,
+   "age": 36.3
+  },
+  "AZ": {
+   "pop": 7623818,
+   "mhi": 81486,
+   "poverty": 11.7,
+   "urban": 89.3,
+   "over65": 19.6,
+   "own": 69.7,
+   "age": 39.4
+  },
+  "AR": {
+   "pop": 3114791,
+   "mhi": 62106,
+   "poverty": 15.5,
+   "urban": 55.5,
+   "over65": 18.2,
+   "own": 68.9,
+   "age": 39.1
+  },
+  "CA": {
+   "pop": 39355309,
+   "mhi": 100149,
+   "poverty": 11.8,
+   "urban": 94.2,
+   "over65": 16.5,
+   "own": 55.3,
+   "age": 38.4
+  },
+  "CO": {
+   "pop": 6012561,
+   "mhi": 97113,
+   "poverty": 9.6,
+   "urban": 86.0,
+   "over65": 16.4,
+   "own": 62.9,
+   "age": 38.0
+  },
+  "CT": {
+   "pop": 3688496,
+   "mhi": 96049,
+   "poverty": 10.2,
+   "urban": 86.3,
+   "over65": 19.4,
+   "own": 66.6,
+   "age": 41.2
+  },
+  "DE": {
+   "pop": 1059952,
+   "mhi": 87534,
+   "poverty": 9.6,
+   "urban": 82.6,
+   "over65": 21.8,
+   "own": 75.5,
+   "age": 42.1
+  },
+  "FL": {
+   "pop": 23462518,
+   "mhi": 77735,
+   "poverty": 12.0,
+   "urban": 91.5,
+   "over65": 21.8,
+   "own": 66.2,
+   "age": 42.7
+  },
+  "GA": {
+   "pop": 11302748,
+   "mhi": 79991,
+   "poverty": 12.6,
+   "urban": 74.1,
+   "over65": 15.7,
+   "own": 63.9,
+   "age": 38.0
+  },
+  "HI": {
+   "pop": 1432820,
+   "mhi": 100745,
+   "poverty": 10.0,
+   "urban": 86.1,
+   "over65": 21.5,
+   "own": 60.9,
+   "age": 41.5
+  },
+  "ID": {
+   "pop": 2029733,
+   "mhi": 81166,
+   "poverty": 10.5,
+   "urban": 69.2,
+   "over65": 17.7,
+   "own": 68.3,
+   "age": 37.8
+  },
+  "IL": {
+   "pop": 12719141,
+   "mhi": 83211,
+   "poverty": 11.6,
+   "urban": 86.9,
+   "over65": 17.9,
+   "own": 66.3,
+   "age": 39.4
+  },
+  "IN": {
+   "pop": 6973333,
+   "mhi": 71959,
+   "poverty": 12.2,
+   "urban": 71.2,
+   "over65": 17.5,
+   "own": 71.4,
+   "age": 38.3
+  },
+  "IA": {
+   "pop": 3238387,
+   "mhi": 75501,
+   "poverty": 11.3,
+   "urban": 63.2,
+   "over65": 18.9,
+   "own": 70.2,
+   "age": 39.0
+  },
+  "KS": {
+   "pop": 2977220,
+   "mhi": 75514,
+   "poverty": 10.9,
+   "urban": 72.3,
+   "over65": 17.8,
+   "own": 67.5,
+   "age": 38.0
+  },
+  "KY": {
+   "pop": 4606864,
+   "mhi": 64526,
+   "poverty": 15.6,
+   "urban": 58.7,
+   "over65": 18.0,
+   "own": 72.4,
+   "age": 39.3
+  },
+  "LA": {
+   "pop": 4618189,
+   "mhi": 60986,
+   "poverty": 18.7,
+   "urban": 71.5,
+   "over65": 17.7,
+   "own": 69.3,
+   "age": 38.7
+  },
+  "ME": {
+   "pop": 1414874,
+   "mhi": 76442,
+   "poverty": 10.6,
+   "urban": 38.6,
+   "over65": 23.5,
+   "own": 74.7,
+   "age": 44.9
+  },
+  "MD": {
+   "pop": 6265347,
+   "mhi": 102905,
+   "poverty": 9.1,
+   "urban": 85.6,
+   "over65": 17.6,
+   "own": 68.8,
+   "age": 39.8
+  },
+  "MA": {
+   "pop": 7154084,
+   "mhi": 104828,
+   "poverty": 9.7,
+   "urban": 91.3,
+   "over65": 18.7,
+   "own": 62.4,
+   "age": 40.1
+  },
+  "MI": {
+   "pop": 10127884,
+   "mhi": 72389,
+   "poverty": 13.4,
+   "urban": 73.5,
+   "over65": 19.6,
+   "own": 74.0,
+   "age": 40.4
+  },
+  "MN": {
+   "pop": 5830405,
+   "mhi": 87117,
+   "poverty": 9.3,
+   "urban": 71.9,
+   "over65": 18.2,
+   "own": 71.2,
+   "age": 39.2
+  },
+  "MS": {
+   "pop": 2954160,
+   "mhi": 59127,
+   "poverty": 17.8,
+   "urban": 46.3,
+   "over65": 18.0,
+   "own": 74.9,
+   "age": 39.3
+  },
+  "MO": {
+   "pop": 6270541,
+   "mhi": 71589,
+   "poverty": 12.3,
+   "urban": 69.5,
+   "over65": 18.7,
+   "own": 68.3,
+   "age": 39.4
+  },
+  "MT": {
+   "pop": 1144694,
+   "mhi": 75340,
+   "poverty": 10.2,
+   "urban": 53.4,
+   "over65": 21.0,
+   "own": 70.7,
+   "age": 41.3
+  },
+  "NE": {
+   "pop": 2018006,
+   "mhi": 76376,
+   "poverty": 10.9,
+   "urban": 73.0,
+   "over65": 17.4,
+   "own": 67.2,
+   "age": 37.4
+  },
+  "NV": {
+   "pop": 3282188,
+   "mhi": 81134,
+   "poverty": 11.6,
+   "urban": 94.1,
+   "over65": 17.6,
+   "own": 59.1,
+   "age": 39.5
+  },
+  "NH": {
+   "pop": 1415342,
+   "mhi": 99782,
+   "poverty": 7.2,
+   "urban": 58.3,
+   "over65": 21.5,
+   "own": 73.3,
+   "age": 43.6
+  },
+  "NJ": {
+   "pop": 9548215,
+   "mhi": 104294,
+   "poverty": 9.2,
+   "urban": 93.8,
+   "over65": 18.0,
+   "own": 63.7,
+   "age": 40.1
+  },
+  "NM": {
+   "pop": 2125498,
+   "mhi": 67816,
+   "poverty": 16.4,
+   "urban": 74.5,
+   "over65": 20.2,
+   "own": 71.0,
+   "age": 39.9
+  },
+  "NY": {
+   "pop": 20002427,
+   "mhi": 85820,
+   "poverty": 14.0,
+   "urban": 87.4,
+   "over65": 18.9,
+   "own": 52.2,
+   "age": 40.1
+  },
+  "NC": {
+   "pop": 11197968,
+   "mhi": 73958,
+   "poverty": 12.5,
+   "urban": 66.7,
+   "over65": 17.9,
+   "own": 64.5,
+   "age": 39.4
+  },
+  "ND": {
+   "pop": 799358,
+   "mhi": 77871,
+   "poverty": 11.1,
+   "urban": 61.0,
+   "over65": 17.3,
+   "own": 64.9,
+   "age": 36.7
+  },
+  "OH": {
+   "pop": 11900510,
+   "mhi": 72212,
+   "poverty": 12.7,
+   "urban": 76.3,
+   "over65": 19.1,
+   "own": 70.3,
+   "age": 39.8
+  },
+  "OK": {
+   "pop": 4123288,
+   "mhi": 66148,
+   "poverty": 14.9,
+   "urban": 64.6,
+   "over65": 16.9,
+   "own": 63.8,
+   "age": 37.4
+  },
+  "OR": {
+   "pop": 4273586,
+   "mhi": 85220,
+   "poverty": 11.8,
+   "urban": 80.5,
+   "over65": 19.9,
+   "own": 64.1,
+   "age": 40.8
+  },
+  "PA": {
+   "pop": 13059432,
+   "mhi": 77545,
+   "poverty": 11.6,
+   "urban": 76.5,
+   "over65": 20.4,
+   "own": 70.1,
+   "age": 41.2
+  },
+  "RI": {
+   "pop": 1114521,
+   "mhi": 83504,
+   "poverty": 12.2,
+   "urban": 91.1,
+   "over65": 19.7,
+   "own": 65.1,
+   "age": 41.0
+  },
+  "SC": {
+   "pop": 5570274,
+   "mhi": 72350,
+   "poverty": 13.3,
+   "urban": 67.9,
+   "over65": 19.7,
+   "own": 73.0,
+   "age": 40.7
+  },
+  "SD": {
+   "pop": 935094,
+   "mhi": 76881,
+   "poverty": 10.4,
+   "urban": 57.2,
+   "over65": 18.8,
+   "own": 68.1,
+   "age": 38.7
+  },
+  "TN": {
+   "pop": 7315076,
+   "mhi": 71997,
+   "poverty": 13.5,
+   "urban": 66.2,
+   "over65": 17.7,
+   "own": 69.5,
+   "age": 39.1
+  },
+  "TX": {
+   "pop": 31709821,
+   "mhi": 79721,
+   "poverty": 13.4,
+   "urban": 83.7,
+   "over65": 13.9,
+   "own": 63.6,
+   "age": 35.9
+  },
+  "UT": {
+   "pop": 3538904,
+   "mhi": 96658,
+   "poverty": 8.3,
+   "urban": 89.8,
+   "over65": 12.4,
+   "own": 68.3,
+   "age": 32.5
+  },
+  "VT": {
+   "pop": 644663,
+   "mhi": 82730,
+   "poverty": 9.0,
+   "urban": 35.1,
+   "over65": 22.8,
+   "own": 75.3,
+   "age": 43.9
+  },
+  "VA": {
+   "pop": 8880107,
+   "mhi": 92090,
+   "poverty": 9.7,
+   "urban": 75.6,
+   "over65": 17.6,
+   "own": 69.6,
+   "age": 39.4
+  },
+  "WA": {
+   "pop": 8001020,
+   "mhi": 99389,
+   "poverty": 9.9,
+   "urban": 83.4,
+   "over65": 17.3,
+   "own": 63.4,
+   "age": 38.7
+  },
+  "WV": {
+   "pop": 1766147,
+   "mhi": 60798,
+   "poverty": 16.7,
+   "urban": 44.6,
+   "over65": 21.9,
+   "own": 78.1,
+   "age": 42.9
+  },
+  "WI": {
+   "pop": 5972787,
+   "mhi": 77488,
+   "poverty": 10.3,
+   "urban": 67.1,
+   "over65": 19.6,
+   "own": 67.7,
+   "age": 40.7
+  },
+  "WY": {
+   "pop": 588753,
+   "mhi": 75532,
+   "poverty": 10.1,
+   "urban": 62.0,
+   "over65": 19.7,
+   "own": 73.7,
+   "age": 40.2
+  }
+ },
+ "own2024": {
+  "AL": 72.6,
+  "AK": 66.2,
+  "AZ": 69.1,
+  "AR": 66.6,
+  "CA": 55.3,
+  "CO": 65.7,
+  "CT": 68.8,
+  "DE": 75.1,
+  "FL": 68.4,
+  "GA": 64.5,
+  "HI": 60.3,
+  "ID": 71.6,
+  "IL": 68.5,
+  "IN": 71.3,
+  "IA": 71.8,
+  "KS": 67.7,
+  "KY": 69.5,
+  "LA": 68.3,
+  "ME": 73.8,
+  "MD": 68.5,
+  "MA": 62.9,
+  "MI": 73.3,
+  "MN": 71.0,
+  "MS": 75.8,
+  "MO": 70.5,
+  "MT": 71.9,
+  "NE": 69.5,
+  "NV": 61.5,
+  "NH": 72.9,
+  "NJ": 62.9,
+  "NM": 70.5,
+  "NY": 52.7,
+  "NC": 64.5,
+  "ND": 64.3,
+  "OH": 69.6,
+  "OK": 66.8,
+  "OR": 63.0,
+  "PA": 70.8,
+  "RI": 62.1,
+  "SC": 71.4,
+  "SD": 69.3,
+  "TN": 69.6,
+  "TX": 62.9,
+  "UT": 68.3,
+  "VT": 74.3,
+  "VA": 70.5,
+  "WA": 64.8,
+  "WV": 79.1,
+  "WI": 68.0,
+  "WY": 73.5
+ }
+}
