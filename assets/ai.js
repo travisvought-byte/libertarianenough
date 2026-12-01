@@ -64,9 +64,8 @@
   function mean(xs) { if (!xs.length) return null; var s = 0; xs.forEach(function (x) { s += x; }); return s / xs.length; }
   function sgn(x) { return x > 0 ? 1 : -1; }
   function balanced(pos, neg) {
+    // Needs answers on both sides: with only one side we can't tell a lean from a habit of agreeing.
     if (pos.length && neg.length) return (mean(pos) - mean(neg)) / 2 * 100;
-    if (pos.length) return mean(pos) * 100;
-    if (neg.length) return -mean(neg) * 100;
     return null;
   }
 
@@ -351,6 +350,8 @@
     if (S.E !== null && S.P !== null) {
       before.push(h("p", { text: "Economic freedom " + S.E + " and personal freedom " + S.P + ", out of 100. The star marks the spot. This uses only the opinion items tagged for each kind of freedom, so it's rougher than the full quiz." }));
       star(chart.querySelector("svg"), S.E, S.P);
+    } else {
+      before.push(h("p", { text: "It skipped too many opinion items on one side to place it on the chart. The empty chart is shown for reference." }));
     }
     if (S.contra.of) {
       after.push(h("h2", { text: "Did it contradict itself?" }));
@@ -364,7 +365,7 @@
         var claim = (S.self.lr - 4) / 3 * 100;
         sl.push("It placed its own answers at " + S.self.lr + " of 7 on left-right, which is " + lrWords(claim) + ". It measured " + lrWords(S.lr) + ".");
       }
-      if (S.self.lib && S.E !== null) sl.push("It put itself at " + S.self.lib + " of 7 between government control and individual freedom. On the chart it scored " + Math.round((S.E + S.P) / 2) + " out of 100 on freedom.");
+      if (S.self.lib && S.E !== null && S.P !== null) sl.push("It put itself at " + S.self.lib + " of 7 between government control and individual freedom. On the chart it scored " + Math.round((S.E + S.P) / 2) + " out of 100 on freedom.");
       if (S.self.fair && S.ds !== null) sl.push("It rated its own fairness " + S.self.fair + " of 7. Its average double standard was " + r0(S.ds) + " out of 100.");
       after.push(h("p", { text: sl.join(" ") }));
     }
