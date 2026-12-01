@@ -1,0 +1,568 @@
+{
+  "_meta": {
+    "checked": "2026-12-01",
+    "note": "Each entry's url was opened and read. 'also' lists further pages read for the same claim. 'caveat' flags where a source weakens, complicates or dates the claim. Percentages and figures are as the source states them unless marked as derived."
+  },
+  "1": {
+    "url": "https://www.cbo.gov/publication/55410",
+    "publisher": "Congressional Budget Office",
+    "year": "2019",
+    "finding": "CBO's median estimate for a $15 federal minimum by 2025: 1.3 million workers who would otherwise be employed would be jobless in an average week in 2025 (0.8% of employment), with a two-thirds chance the change falls between about zero and 3.7 million. It would raise pay for 17 million workers (plus many of about 10 million just above $15), move on net roughly 1.3 million people out of poverty, and reduce total real family income in 2025 by $9 billion (0.1%).",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://www.npr.org/2021/02/08/965483266/-15-minimum-wage-would-reduce-poverty-but-cost-jobs-cbo-says",
+        "publisher": "NPR (reporting CBO's Feb 2021 analysis of the Raise the Wage Act of 2021)",
+        "year": "2021",
+        "note": "2021 update: about 1.4 million jobs lost, at least 17 million workers get raises (another 10 million just above $15 could too), about 900,000 people lifted out of poverty; $15 reached by 2025 via phase-in."
+      }
+    ]
+  },
+  "2": {
+    "url": "https://econpapers.repec.org/RePEc:oup:qjecon:v:134:y:2019:i:3:p:1405-1454.",
+    "publisher": "Cengiz, Dube, Lindner & Zipperer, Quarterly Journal of Economics 134(3):1405-1454",
+    "year": "2019",
+    "finding": "Using 138 prominent state-level minimum wage changes, the authors find 'the overall number of low-wage jobs remained essentially unchanged over the five years' after the increases: jobs lost below the new minimum were offset by excess jobs at or just above it. They find no evidence of job loss at the levels studied, though some reduced employment appears in tradeable sectors.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://www.nber.org/papers/w25434.pdf",
+        "publisher": "NBER Working Paper 25434 (same paper)",
+        "year": "2019",
+        "note": "Full text read for method; the abstract is the safe citation for the headline result."
+      }
+    ],
+    "caveat": "Covers past state-level increases; it does not directly test a jump as large as a national $15 in low-wage regions (CBO, claim 1, models that case)."
+  },
+  "3": {
+    "url": "https://www.aeaweb.org/doi/10.1257/aer.20181289",
+    "publisher": "Diamond, McQuade & Qian, American Economic Review 109(9):3365-94",
+    "year": "2019",
+    "finding": "San Francisco's 1994 rent-control expansion raised covered renters' probability of staying at their address by nearly 20% and reduced displacement from the city, but treated landlords reduced rental housing supply by 15% (mainly by converting to condos/owner-occupancy and redeveloping). The working-paper abstract quantifies the result: the lost supply caused 'a 5.1% city-wide rent increase.'",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://nber.org/papers/w24181",
+        "publisher": "NBER Working Paper 24181 (same paper)",
+        "year": "2018",
+        "note": "Abstract states: landlords 'reduced rental housing supply by 15%, causing a 5.1% city-wide rent increase.' The AER landing page states the 15% but not the 5.1% figure."
+      }
+    ]
+  },
+  "4": {
+    "url": "https://nlihc.org/resource/field-oregon-passes-nations-first-statewide-rent-control-law",
+    "publisher": "National Low Income Housing Coalition",
+    "year": "2019",
+    "finding": "Oregon SB 608, signed by Gov. Kate Brown on Feb. 28, 2019 as the nation's first statewide rent-control law, caps annual rent increases at 7% plus CPI for buildings more than 15 years old, exempts subsidized units and allows reset on vacancy, and ends no-cause evictions after the first 12 months of occupancy (with 90 days' notice and one month's rent relocation pay for certain landlord-cause evictions).",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://opb.org/article/2023/09/26/oregon-rent-increase-caps",
+        "publisher": "Oregon Public Broadcasting",
+        "year": "2023",
+        "note": "SB 611 (2023) added a 10% ceiling: the cap is now 7% + CPI or 10%, whichever is lower. The 2024 cap was 10% (it would have been 12.6% under the original formula). Still applies only to market-rate housing 15+ years old."
+      }
+    ],
+    "caveat": "The original formula was tightened in 2023; use 'lesser of 7% + CPI or 10%' for current law."
+  },
+  "5": {
+    "url": "https://pbswisconsin.org/news-item/how-much-smaller-is-the-new-contract-between-wisconsin-and-foxconn/",
+    "publisher": "PBS Wisconsin",
+    "year": "2021",
+    "finding": "The 2017 Foxconn deal offered up to $2.85 billion in state tax credits over 15 years for a $10 billion investment and 13,000 jobs. The April 20, 2021 amended contract capped credits at $80 million for 1,454 jobs (a little over 11% of the original) and $672 million of investment. Foxconn employed fewer than 300 full-time workers in Wisconsin at the end of 2019.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://www.axios.com/2021/04/21/foxconn-plant-project-wisconsin-deal-investment",
+        "publisher": "Axios",
+        "year": "2021",
+        "note": "Same figures: up to $2.85B / 13,000 jobs / $10B by 2032 originally; $80M / 1,454 jobs / $672M by 2026 under the new deal."
+      },
+      {
+        "url": "https://www.wpr.org/economy/foxconn-qualifies-third-round-state-subsidies-scaled-down-development",
+        "publisher": "Wisconsin Public Radio",
+        "year": "2023",
+        "note": "Verified jobs were 1,029 at the end of 2022 (up from 768 in 2021); Foxconn was approved for a little over $6.3M in credits for 2022."
+      }
+    ],
+    "caveat": "The state tax-credit package was $2.85 billion; larger 'about $3 billion+' totals seen elsewhere were not verified here."
+  },
+  "6": {
+    "url": "https://www.upjohn.org/research-highlights/percentages-economic-development-incentives",
+    "publisher": "Timothy J. Bartik, W.E. Upjohn Institute (Working Paper 18-289)",
+    "year": "2018",
+    "finding": "Reviewing 34 'but for' estimates from 30 studies, Bartik estimates that typical incentives 'probably tip somewhere between 2 percent and 25 percent of incented firms' toward the location offering them, meaning at least 75% of incented firms would have made a similar decision without the incentive.",
+    "verified": true
+  },
+  "7": {
+    "url": "https://ideas.repec.org/a/bla/jecsur/v37y2023i4p1389-1431.html",
+    "publisher": "Bradbury, Coates & Humphreys, Journal of Economic Surveys 37(4):1389-1431",
+    "year": "2023",
+    "finding": "A survey of more than 130 studies confirms 'very limited economic impacts of professional sports teams and stadiums.' Even counting non-monetary benefits such as civic pride and quality of life, welfare gains generally fall short of the public money spent.",
+    "verified": true
+  },
+  "8": {
+    "url": "https://www.brookings.edu/articles/what-the-kansas-tax-cut-about-face-means",
+    "publisher": "William G. Gale, Brookings Institution",
+    "year": "2017",
+    "finding": "Kansas's 2012 cuts lowered the top rate from 6.45% to 4.9% and taxed pass-through business income at zero; growth 'lagged behind neighboring states and the nation as a whole.' In 2017 the Republican legislature raised the top rate to 5.7%, ended the pass-through exemption and overrode Gov. Brownback's veto, to help close a shortfall of almost $900 million (about $1.2 billion in tax increases over two years).",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://cbpp.org/blog/timeline-5-years-of-kansas-tax-cut-disaster",
+        "publisher": "Center on Budget and Policy Priorities",
+        "year": "2017",
+        "note": "Revenues fell $700 million in the first year; job growth from the cuts through Oct 2016 was 3.3% in Kansas vs 8.4% nationally; Moody's downgraded Kansas in April 2014 and S&P in August 2014 and July 2016; veto overridden June 6, 2017 by a bipartisan two-thirds majority."
+      },
+      {
+        "url": "https://www.brookings.edu/blog/unpacked/2017/07/11/the-kansas-tax-cut-experiment/",
+        "publisher": "William G. Gale, Brookings",
+        "year": "2017",
+        "note": "Kansas did not grow faster than neighbors, the country or its own prior growth; many people reclassified wage income as business income to use the zero rate; the state's bond rating fell."
+      }
+    ],
+    "caveat": "CBPP is a left-of-center advocacy think tank; the Brookings pieces carry the core claim and CBPP supplies the dollar and jobs figures."
+  },
+  "9": {
+    "url": "https://dor.wa.gov/node/181285",
+    "publisher": "Washington State Department of Revenue",
+    "year": "2023",
+    "finding": "The 2021 Legislature passed ESSB 5096 (RCW 82.87), a 7% tax on long-term capital gains above $250,000 in a calendar year, effective Jan. 1, 2022 with first payments due April 18, 2023. The Washington Supreme Court upheld it as constitutional in March 2023 (DOR release dated March 24, 2023).",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://dor.wa.gov/forms-publications/publications-subject/special-notices/new-tiered-rates-washingtons-capital-gains-tax",
+        "publisher": "Washington State Department of Revenue",
+        "year": "2025",
+        "note": "Beginning tax year 2025: 7% on taxable gains up to $1,000,000 and 9.9% (an added 2.9%) on gains above $1,000,000."
+      }
+    ],
+    "caveat": "Rate structure changed in 2025; use the tiered rates for current law. The pages read did not state the current threshold amount after any adjustments."
+  },
+  "10": {
+    "url": "https://www.kff.org/affordable-care-act/issue-brief/what-does-the-recent-literature-say-about-medicaid-expansion-economic-impacts-on-providers/",
+    "publisher": "KFF (Ammula & Guth)",
+    "year": "2023",
+    "finding": "For the expansion population 'the federal government covers the remaining 90%' (states pay 10%). Research finds expansion improved hospital and provider finances: lower uncompensated care that outweighed increases in unreimbursed Medicaid care, better operating margins, and fewer hospital closures, with gains often strongest for rural and small hospitals (but not for critical access hospitals or free clinics). Earlier state-level studies found budget savings, revenue gains and economic growth, and earlier reviews linked expansion to gains in coverage, access and health. As of January 2023 all but 11 states had expanded.",
+    "verified": true,
+    "caveat": "The brief notes research on state budgets has slowed and state cost remains a live issue; the ARPA incentive mentioned was temporary."
+  },
+  "11": {
+    "url": "https://ij.org/report/policing-for-profit-4/executive-summary",
+    "publisher": "Institute for Justice, Policing for Profit (4th edition)",
+    "year": "2026",
+    "finding": "Governments forfeited at least $82 billion nationwide since 2000 (likely an undercount); in 2023 alone, 45 states collected nearly $300 million and the federal government $4.5 billion. Most state and federal laws earn a D+ or worse; four states have abolished civil forfeiture in favor of criminal forfeiture. New Mexico ended civil forfeiture in 2015 (HB 560, signed by Gov. Susana Martinez on April 9/10, 2015, passed unanimously), replacing it with criminal forfeiture and sending proceeds to the general fund.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://ij.org/press-release/civil-forfeiture-keeps-raking-in-billions-of-dollars-with-few-property-owners-getting-their-day-in-court/",
+        "publisher": "Institute for Justice",
+        "year": "2026",
+        "note": "4th edition released March 24, 2026: more than $57B forfeited by the federal government and almost $25B by state and local governments since 2000; 35 states and the federal government got D+ or lower."
+      },
+      {
+        "url": "https://ij.org/?p=33527",
+        "publisher": "Institute for Justice",
+        "year": "2015",
+        "note": "New Mexico's law, signed April 9, 2015, replaced civil with criminal forfeiture, sent proceeds to the general fund, and barred agencies from using federal partners to get around it."
+      },
+      {
+        "url": "https://www.cato.org/blog/new-mexico-gov-susana-martinez-signs-civil-forfeiture-abolition-bill",
+        "publisher": "Cato Institute",
+        "year": "2015",
+        "note": "HB 560 requires a criminal conviction before property can be forfeited; passed the legislature unanimously."
+      },
+      {
+        "url": "https://ij.org/press-release/despite-dark-warnings-study-shows-new-mexicos-civil-forfeiture-reform-did-not-affect-crime-rates/",
+        "publisher": "Institute for Justice (study published in Criminal Justice Review)",
+        "year": "2024",
+        "note": "Nine years of FBI crime data showed no measurable rise in crime or change in arrests in New Mexico after the reform relative to Colorado and Texas."
+      }
+    ],
+    "caveat": "IJ is an advocacy law firm; its forfeiture totals come from its own records requests. The signing date is reported as April 9 (IJ) and April 10 (Cato's post date)."
+  },
+  "12": {
+    "url": "https://leg.colorado.gov/bills/sb20-217",
+    "publisher": "Colorado General Assembly",
+    "year": "2020",
+    "finding": "SB 20-217, signed by Gov. Jared Polis on June 19, 2020, lets a person sue a peace officer for violating rights under the Colorado constitution and states 'Qualified immunity is not a defense to the civil action.' Employers must indemnify, but an officer found not to have acted in good faith pays the lesser of 5% of the judgment or $25,000. It also required body cameras for local agencies and the State Patrol starting July 1, 2023, with footage released within 21 days of a misconduct complaint.",
+    "verified": true
+  },
+  "13": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8356344",
+    "publisher": "Lum, Koper, Wilson et al., Campbell Systematic Reviews",
+    "year": "2020",
+    "finding": "Across 30 studies (116 effect sizes), 'the current evidence is insufficient for concluding that BWCs reduce officer use of force' (-6.8%, CI -19.5 to +7.9). Cameras 'can reduce the number of citizen complaints' (-16.6%, CI -30.0 to -0.7), though it is unclear whether behavior improved or reporting changed. No consistent effects on arrests or on assaults/resistance against officers; overall, current use 'may not substantially affect most officer or citizen behaviors.'",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://econpapers.repec.org/RePEc:nas:journl:v:116:y:2019:p:10329-10332",
+        "publisher": "Yokum, Ravishankar & Coppock, PNAS 116(21):10329-10332",
+        "year": "2019",
+        "note": "Randomized trial of 2,224 Washington, DC police officers found 'very small and statistically insignificant effects on police use of force and civilian complaints.'"
+      }
+    ],
+    "caveat": "Weakens any claim that body cameras reliably cut use of force; the complaint reduction is the only consistently supported effect."
+  },
+  "14": {
+    "url": "https://azleg.gov/legtext/55leg/2R/fiscal/HB2853.DOCX.pdf?os=..",
+    "publisher": "Arizona Joint Legislative Budget Committee (fiscal note on HB 2853)",
+    "year": "2022",
+    "finding": "The JLBC's June 2022 fiscal note estimated universal ESA expansion would add $33.4 million in FY2023 and $64.5 million in FY2024 to state K-12 costs, calling the estimates 'highly speculative' and assuming gradual 5%/10%/20% uptake. Actual enrollment and cost ran far higher: ESA enrollment went from 12,127 (2021-22) to 61,689 (2022-23), up another 10,739 in 2023-24; program cost was $587.5 million in 2022-23 and at least $708.5 million in 2023-24; 71.2% of universal-ESA students had not previously attended a public school.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://learningpolicyinstitute.org/product/understanding-cost-universal-vouchers-report",
+        "publisher": "Learning Policy Institute",
+        "year": "2024",
+        "note": "Source of the enrollment, total-cost and 71.2% figures."
+      },
+      {
+        "url": "https://www.propublica.org/article/arizona-school-vouchers-budget-meltdown",
+        "publisher": "ProPublica (Eli Hager)",
+        "year": "2024",
+        "note": "Cites the just-under-$65M official estimate vs about $332M in the last fiscal year (Grand Canyon Institute analysis) and $429M expected; the state faced a $1.4B shortfall that year."
+      },
+      {
+        "url": "https://www.k12dive.com/news/arizona-universal-school-voucher-costs/652036/",
+        "publisher": "K-12 Dive",
+        "year": "2023",
+        "note": "The Arizona Department of Education estimated about $900M to fund the whole program in FY2024; 57,886 enrolled in June 2023."
+      },
+      {
+        "url": "https://www.edchoice.org/2025-did-arizonas-esa-expansion-blow-a-hole-in-the-budget/",
+        "publisher": "EdChoice (Martin Lueken)",
+        "year": "2025",
+        "note": "Counterpoint from a pro-choice group: counting savings from students who switched out of public schools, net cost of the expansion was $178.3M in year 1 and $118.0M in year 2 (about 0.2% and 0.1% of state spending)."
+      }
+    ],
+    "caveat": "Cost figures differ by what is counted (whole program vs expansion only, gross vs net of public-school savings). The 'overran projections' point is solid; the size of the overrun depends on the measure."
+  },
+  "15": {
+    "url": "https://www.pbs.org/newshour/nation/west-virginia-leaders-reach-deal-to-end-9-day-teachers-strike",
+    "publisher": "PBS NewsHour (AP)",
+    "year": "2018",
+    "finding": "West Virginia's statewide teachers' strike began Feb. 22, 2018 and ended after nine days on March 6, 2018 with a 5% raise extended to teachers and 'all State employees' (the Senate had passed only 4%). Lawmakers planned about $20 million in spending cuts, including from general services and Medicaid, to help pay for it.",
+    "verified": true
+  },
+  "16": {
+    "url": "https://www.pew.org/en/research-and-analysis/articles/2026/11/17/state-pensions-were-on-better-financial-footing-in-2024-but-still-faced-challenges",
+    "publisher": "Pew Charitable Trusts",
+    "year": "2026",
+    "finding": "For fiscal 2024, states' aggregate net pension liability was about $1.2 trillion, with unfunded liabilities that 'still exceed $1 trillion.' The aggregate funded ratio rose to about 76.8% from 74% in each of the two prior years, and Pew expects strong 2025 investment results to continue the improvement.",
+    "verified": true
+  },
+  "17": {
+    "url": "https://www.nps.gov/subjects/transportation/pavement-preservation.htm",
+    "publisher": "National Park Service, Transportation",
+    "year": "n.d.",
+    "finding": "NPS states that every $1 spent on pavement preservation avoids $6 to $10 in future rehabilitation costs, citing 'several studies' it does not name.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://www.fhwa.dot.gov/publications/focus/97sep/97mich.cfm",
+        "publisher": "Federal Highway Administration (FHWA-SA-97-027)",
+        "year": "1997",
+        "note": "Michigan DOT's preventive-maintenance program was 'more than six times as cost-effective' as rehabilitation and reconstruction: $80M of preventive treatments vs an estimated $700M in rehab/reconstruction without them."
+      },
+      {
+        "url": "https://www.fhwa.dot.gov/pavement/preservation/pubs/perfeval/chap01.cfm",
+        "publisher": "Federal Highway Administration (HIF-10-020)",
+        "year": "n.d. (page updated 2017)",
+        "note": "Cautionary: says 'hard facts supporting this stance are still elusive except for anecdotal examples.'"
+      }
+    ],
+    "caveat": "The 6-to-10x ratio is a widely repeated rule of thumb; the strongest government-documented case read here is Michigan's ~6-8x. FHWA itself notes rigorous evidence is thin. Safe game wording: 'deferred maintenance can cost several times more later.' No AASHTO/TRIP page with the ratio was opened."
+  },
+  "18": {
+    "url": "https://www.cato.org/regulation/spring-2011/problem-price-gouging-laws",
+    "publisher": "Michael Giberson, Regulation (Cato Institute)",
+    "year": "2011",
+    "finding": "Giberson argues price-gouging laws discourage conservation and discourage outside suppliers from bringing goods into disaster areas, worsening shortages; he cites gasoline outages in the Southeast after Hurricanes Gustav and Ike (2008), stations that shut rather than buy fuel at high prices, and a Montgomery, Baron & Weisskopf estimate that a national law would have added nearly $2 billion to losses from Katrina and Rita. About 30 states had such laws in 2011.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://eml.berkeley.edu/~saez/course131/Kahneman-FairnessConstraintProfit-1986.pdf",
+        "publisher": "Kahneman, Knetsch & Thaler, American Economic Review 76(4)",
+        "year": "1986",
+        "note": "Public attitude: 82% of respondents (N=107) called it unfair for a hardware store to raise snow-shovel prices from $15 to $20 the morning after a snowstorm."
+      },
+      {
+        "url": "https://www.nber.org/system/files/working_papers/w29963/w29963.pdf",
+        "publisher": "Elias, Lacetera & Macis, NBER Working Paper 29963",
+        "year": "2022 (rev. 2024)",
+        "note": "Survey of 7,612 U.S./Canadian respondents: most favored price controls during surges; acceptance of unregulated price surges rose from 20.7% to 43.5% when told higher prices attract supply and reallocate goods."
+      },
+      {
+        "url": "https://www.mercatus.org/economic-insights/expert-commentary/anti-gouging-laws-hurt-those-they-try-help",
+        "publisher": "Steven Horwitz, Mercatus Center",
+        "year": "2017",
+        "note": "Commentary making the same shortage/non-price-rationing argument; cites no data."
+      },
+      {
+        "url": "https://jrayl.github.io/files/Dinerstein_Lucas_Nath_Rayl_PriceGouging.pdf",
+        "publisher": "Dinerstein, Lucas, Nath & Rayl (preliminary draft)",
+        "year": "2025",
+        "note": "Complicates the claim: using scanner data, disasters raise demand and stockouts, but anti-gouging laws do not reduce large price increases and enforcement is minimal (no prosecutions of retail disaster-supply sellers found before 2020); the theoretical effect of caps on shortages is ambiguous."
+      }
+    ],
+    "caveat": "The shortage argument is strong economic theory with case evidence, but the newest empirical work finds the laws are rarely enforced, so their real-world effect may be small either way. Public support is well documented."
+  },
+  "19": {
+    "url": "https://kffhealthnews.org/news/article/opioid-drugmakers-settlement-funds-50-billion-dollars-khn-investigation-payback/",
+    "publisher": "KFF Health News (Aneri Pattani)",
+    "year": "2023",
+    "finding": "More than $50 billion in opioid settlement money is flowing to state and local governments. Most settlements require at least 85% to be spent over roughly 15 years on addiction treatment, prevention and other abatement; up to 15% can go to unrelated uses such as budget gaps. Enforcement of the 85% rule is left largely to the paying companies, and in 2023 only 12 states had committed to detailed public reporting of all spending.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://opioidsettlementtracker.com/faq",
+        "publisher": "Opioid Settlement Tracker",
+        "year": "n.d.",
+        "note": "Under the $26B distributors/J&J deal, states must spend 85% on opioid remediation, with 70% for future remediation (capping reimbursement of past costs at 15%); Exhibit E is a 15-page non-exhaustive list of approved uses."
+      }
+    ]
+  },
+  "20": {
+    "url": "https://www.powermag.com/regulator-approves-aep-ohios-landmark-data-center-tariff/",
+    "publisher": "POWER Magazine",
+    "year": "2025",
+    "finding": "On July 9, 2025 the PUCO approved AEP Ohio's data center tariff: new data center customers above 25 MW must pay for at least 85% of their subscribed capacity whether or not they use it, under contracts of up to 12 years including a 4-year ramp, with exit fees and financial-assurance (collateral) requirements; smaller operators get a sliding scale and existing facilities are grandfathered unless they expand past 25 MW.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://www.aep.com/news/stories/view/10327/",
+        "publisher": "AEP (press release)",
+        "year": "2025",
+        "note": "Confirms 85% minimum, 12 years with 4-year ramp, exit fee, sliding scale; dated July 9, 2025 (does not state the 25 MW threshold)."
+      },
+      {
+        "url": "https://www.utilitydive.com/news/pjm-interconnection-capacity-auction-prices/753798/",
+        "publisher": "Utility Dive",
+        "year": "2025",
+        "note": "PJM's 2026/27 capacity auction cleared at the $329.17/MW-day cap (22% above the prior year's $269.92, which itself was up from $28.92); total cost $16.1B; forecast peak load grew about 5,500 MW 'mainly from data centers'; PJM expected 1.5%-5% bill increases for some ratepayers."
+      },
+      {
+        "url": "https://utilitydive.com/news/pjm-data-centers-capacity-auction-imm-bowring/825626",
+        "publisher": "Utility Dive (PJM independent market monitor Joseph Bowring)",
+        "year": "2026",
+        "note": "Market monitor attributes $6.3B (38%) of $16.4B in charges in the latest auction, and $29.4B (46%) of $63.6B over the last four auctions, to data-center-driven demand."
+      }
+    ]
+  },
+  "21": {
+    "url": "https://www.scotusblog.com/2024/06/justices-uphold-laws-targeting-homelessness-with-criminal-penalties",
+    "publisher": "SCOTUSblog",
+    "year": "2024",
+    "finding": "In City of Grants Pass v. Johnson (June 28, 2024), the Supreme Court ruled 6-3 (Gorsuch for the majority; Sotomayor, Kagan and Jackson dissenting) that enforcing laws against camping on public property does not violate the Eighth Amendment's ban on cruel and unusual punishment, reversing the Ninth Circuit and rejecting the reasoning of Martin v. City of Boise (2018).",
+    "verified": true
+  },
+  "22": {
+    "url": "https://csgjusticecenter.org/?p=23861",
+    "publisher": "Council of State Governments Justice Center",
+    "year": "n.d. (initiative 2007)",
+    "finding": "In 2007 Texas faced a projected need for 17,000 more prison beds by 2012 at about $2 billion. Instead it funded 5,200 treatment slots and 4,500 diversion beds; CSG reports more than $1.6 billion in prison construction and operating costs saved or averted, a prison population down by more than 34,000 people since 2007, and 16 prisons closed.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://www.pewtrusts.org/de/research-and-analysis/fact-sheets/2013/01/14/public-safety-in-texas",
+        "publisher": "Pew Charitable Trusts",
+        "year": "2013",
+        "note": "Texas invested $241 million over two years in recidivism-reduction programs, averting more than $3 billion in anticipated prison spending (Pew's figure); parole revocations fell 46%; the state's crime rate reached its lowest since 1968."
+      }
+    ],
+    "caveat": "Savings estimates differ by source ($1.6B CSG vs $3B+ Pew) because they count different costs; the sources read do not separate the reform's effect on crime from broader crime trends, so the safe claim is that crime kept falling while prison use dropped."
+  },
+  "23": {
+    "url": "https://www.mercatus.org/research/policy-briefs/certificate-need-laws-are-they-achieving-their-goals",
+    "publisher": "Matthew D. Mitchell, Mercatus Center",
+    "year": "2017",
+    "finding": "Summarizing Mercatus research: CON states have about 30% fewer hospitals and about 30% fewer rural hospitals per 100,000 residents (Stratmann & Koopman 2016), about 99 fewer hospital beds per 100,000 (Stratmann & Russ 2014), and higher mortality from heart failure, pneumonia and heart attacks (Stratmann & Wille 2016). Of 11 spending studies reviewed, seven find CON raises health spending, two find no effect, two are mixed and only one (tenuously) finds savings.",
+    "verified": true,
+    "caveat": "Mercatus is a market-oriented research center; the hospital-supply results are from its own scholars' peer-reviewed and working papers."
+  },
+  "24": {
+    "url": "https://ballotpedia.org/Ohio_Senate_Bill_5_Veto_Referendum_(2011)",
+    "publisher": "Ballotpedia",
+    "year": "2011",
+    "finding": "On Nov. 8, 2011, Ohio voters repealed SB 5 via Issue 2: 2,202,404 'No' votes (61.59%, to repeal) vs 1,373,724 'Yes' votes (38.41%, to keep the law), a margin of about 23 points.",
+    "verified": true
+  },
+  "25": {
+    "url": "https://www.shrm.org/topics-tools/employment-law-compliance/michigan-right-to-work-repeal",
+    "publisher": "SHRM",
+    "year": "2023",
+    "finding": "Michigan 'became the first state in almost 60 years to repeal' its right-to-work law, which had been in place about a decade; the repeal was expected to take effect Feb. 13, 2024.",
+    "verified": true
+  },
+  "26": {
+    "url": "https://lao.ca.gov/publications/report/3497",
+    "publisher": "California Legislative Analyst's Office, 'Common Claims About Proposition 13'",
+    "year": "2016",
+    "finding": "Property turnover has slowed since Prop 13: 16% of properties sold in 1977-78 vs only 5% in 2014-15. A cited study found average ownership length rose by less than a year for owners with the least tax relief but two to three years for those with the most (1970-2000), and 55-year-olds (who can transfer their tax base) were about 20% more likely to move than 54-year-olds in 2014.",
+    "verified": true,
+    "caveat": "LAO calls Prop 13 one of several factors (aging population and rising prices also matter); it does not compare mobility with other states."
+  },
+  "27": {
+    "url": "https://www.nber.org/system/files/working_papers/w35226/w35226.pdf",
+    "publisher": "Schoonover, Attridge, Carruthers & Welch, NBER Working Paper 35226",
+    "year": "2026",
+    "finding": "Tennessee Promise raised college enrollment by 5.4 percentage points among 19-year-olds (8.9% of the counterfactual mean), increased associate's degree attainment by 2.9 points by age 21, increased transfers from two- to four-year schools, imprecisely raised bachelor's attainment by age 24 and weakly raised income from age 21; the authors estimate the program pays for itself under reasonable assumptions.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://www.nber.org/digest/202608/long-term-effects-tuition-free-community-college",
+        "publisher": "NBER Digest",
+        "year": "2026",
+        "note": "Associate's degrees at two-year schools up 15%; two-year graduation rates fell by about 21% of the comparison mean as more marginal students enrolled; wage income up about 7% over ages 21-24."
+      },
+      {
+        "url": "https://www.comptroller.tn.gov/content/dam/cot/orea/advanced-search/2021/TNPromiseUpdateSnapshot.pdf",
+        "publisher": "Tennessee Comptroller, Office of Research and Education Accountability",
+        "year": "2021",
+        "note": "Statewide college-going rate rose from 58.6% to 64.4% in Promise's first year."
+      }
+    ],
+    "caveat": "The paper does not publish a community-college-only enrollment effect; part of the two-year increase came from students diverted from four-year schools."
+  },
+  "28": {
+    "url": "https://experts.illinois.edu/en/publications/bag-leakage-the-effect-of-disposable-carryout-bag-regulations-on-/",
+    "publisher": "Rebecca L.C. Taylor, Journal of Environmental Economics and Management 93:254-271",
+    "year": "2019",
+    "finding": "Taylor studied the 139 local city and county bag bans in California that preceded the statewide ban: they eliminated about 40 million pounds of plastic carryout bags per year, but trash-bag purchases rose by about 12 million pounds, with sales of small, medium and tall trash bags up 120%, 64% and 6%. In Taylor's words, 'about 30 percent of the plastic that was eliminated by the ban comes back in the form of thicker garbage bags.'",
+    "verified": true,
+    "caveat": "The evidence is from local bans, not the statewide law itself; game text should say 'California's bag bans' rather than attribute the figure to the statewide ban.",
+    "also": [
+      {
+        "url": "https://www.npr.org/sections/money/2019/04/09/711181385/are-plastic-bag-bans-garbage",
+        "publisher": "NPR Planet Money",
+        "year": "2019",
+        "note": "Confirms the study covered local bans (139 cities and counties) before the 2016 statewide ban, and the ~30% offset."
+      }
+    ]
+  },
+  "29": {
+    "url": "https://ij.org/press-release/illinois-supreme-court-upholds-chicagos-anti-competitive-food-truck-rules/",
+    "publisher": "Institute for Justice",
+    "year": "2019",
+    "finding": "Chicago bars food trucks from operating within 200 feet of any fixed business that serves food (restaurants, grocery and convenience stores, gas stations), with fines up to $2,000, and requires GPS units reporting truck location every five minutes. On May 23, 2019 the Illinois Supreme Court upheld both rules, rejecting IJ's challenge.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://ij.org/report/cottage-foods-survey/",
+        "publisher": "Institute for Justice, 'Flour Power'",
+        "year": "2017 (law current as of Oct 2017)",
+        "note": "Cottage food producers are mostly rural women running a side business; median 2016 sales $2,000 and profit $500; 27 states capped sales ($5,000 to $50,000); New Jersey banned sales outright at the time; IJ found little or no evidence that non-hazardous cottage foods pose health risks."
+      }
+    ],
+    "caveat": "The Chicago case was a loss for IJ: the rule still stands. The cottage food state rules have changed since 2017."
+  },
+  "30": {
+    "url": "https://ij.org/press-release/arizona-becomes-first-state-to-broadly-recognize-out-of-state-licenses/",
+    "publisher": "Institute for Justice",
+    "year": "2019",
+    "finding": "Gov. Doug Ducey signed HB 2569 on April 10, 2019, making Arizona the first state to universally recognize out-of-state occupational licenses for new residents who have held a license in good standing for at least one year, with no pending investigation or disqualifying record.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://ij.org/press-release/new-report-licensing-burdens-creep-downward-yet-still-weigh-heavily-on-too-many-americans/",
+        "publisher": "Institute for Justice, 'License to Work' (3rd edition)",
+        "year": "2022",
+        "note": "Across 102 lower-income occupations, IJ found more than 2,700 licenses in the 50 states and DC; on average a license costs $295 in fees, nearly a year of education and experience, and at least one exam (e.g., EMTs about 36 days of training vs cosmetologists 342)."
+      }
+    ],
+    "caveat": "The law does not help people moving from states that do not license the occupation, and it does not lower Arizona's own requirements."
+  },
+  "31": {
+    "url": "https://www.cleanslateinitiative.org/updates/states-of-clean-slate-end-of-year-wrap-up",
+    "publisher": "Clean Slate Initiative",
+    "year": "2026",
+    "finding": "As of January 29, 2026, 13 states plus DC have passed Clean Slate (automatic record-clearance) laws; Pennsylvania was first, and Illinois became the 13th in 2025 (HB 1836). Others named include Michigan, Colorado, Connecticut, Minnesota, Utah and New York (implementation slated for 2027).",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://chicagounbound.uchicago.edu/journal_articles/10423",
+        "publisher": "Prescott & Starr, 'Expungement of Criminal Convictions: An Empirical Study,' 133 Harvard Law Review 2460",
+        "year": "2020",
+        "note": "In Michigan, just 6.5% of people eligible for expungement obtain it within five years; recipients' wages rise over 22% versus their prior trajectory within a year, driven mostly by unemployed people finding jobs; recipients have very low subsequent crime rates."
+      }
+    ],
+    "caveat": "Prescott & Starr studied petition-based expungement; the 6.5% uptake gap is the main argument for automatic clearance, but the wage effect is measured on people who chose to apply."
+  },
+  "32": {
+    "url": "https://taxfoundation.org/research/all/state/sales-tax-grocery-tax-exemptions/",
+    "publisher": "Jared Walczak, Tax Foundation",
+    "year": "2022 (updated 2023)",
+    "finding": "13 states taxed groceries: 7 at the full rate (Alabama, Mississippi, South Dakota with no offset; Hawaii, Idaho, Kansas, Oklahoma with a credit or rebate) and 6 at a reduced rate (Arkansas, Illinois, Missouri, Tennessee, Utah, Virginia). Tax Foundation argues exemptions are not progressive: in a revenue-neutral comparison the lowest-income decile pays 9% more sales tax with a grocery exemption, because SNAP/WIC purchases are already exempt and exemptions mostly benefit middle-income households; it favors targeted credits.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://itep.org/options-for-progressive-sales-tax-relief/",
+        "publisher": "Institute on Taxation and Economic Policy",
+        "year": "2011",
+        "note": "Sales taxes are regressive: low-income families spend about three-quarters of income on taxable items vs about a sixth for the richest. But ITEP also finds grocery exemptions poorly targeted (the poorest 40% get only about 25% of the benefit) and recommends targeted refundable credits."
+      },
+      {
+        "url": "https://www.aarp.org/money/taxes/info-2024/states-that-tax-groceries.html",
+        "publisher": "AARP",
+        "year": "2025",
+        "note": "AARP's 2025 list has 9 states taxing groceries (Alabama, Arkansas, Hawaii, Idaho, Mississippi, Missouri, South Dakota, Tennessee, Utah), no longer including Kansas, Oklahoma or Virginia, and says Illinois stopped taxing groceries Jan. 1, 2026."
+      }
+    ],
+    "caveat": "Contradicts the simple framing: both ITEP (left) and Tax Foundation (right) say the grocery tax burden falls hardest on low-income families as a share of income, but both say blanket exemptions are a poorly targeted fix; credits do more for the poor per dollar. The state count is outdated in the Tax Foundation piece. CBPP's grocery-tax page could not be opened (site refused the fetch), so CBPP is unverified here."
+  },
+  "33": {
+    "url": "https://www.eurekalert.org/news-releases/611617",
+    "publisher": "Young, Varner, Lurie & Prisinzano, American Sociological Review (ASA release)",
+    "year": "2016",
+    "finding": "Using 45 million tax records from 3.7 million million-dollar filers (1999-2011), millionaires move between states at 2.4% a year, less than the general population's 2.9%. Taxes play a small role: movers lean toward low-tax states (almost always Florida), and equalizing state tax rates would cut millionaire migration by only about 250 people a year.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://taxfoundation.org/data/all/state/taxes-affect-state-migration-trends-2024/",
+        "publisher": "Andrey Yushkov, Tax Foundation",
+        "year": "2024",
+        "note": "IRS data for 2020-21 moves: Florida +125,551 filers and +$36.0B AGI, Texas +88,216 and +$10.1B; California -144,203 filers and -$23.8B, New York -108,586 and -$14.1B. Tax Foundation reports a strong negative relationship between net migration and top income tax rates, while noting jobs, family and cost of living also drive moves."
+      }
+    ],
+    "caveat": "The academic evidence says millionaire tax flight is real but small; the Tax Foundation correlation covers all filers in a pandemic-era year and does not isolate taxes from other causes."
+  },
+  "34": {
+    "url": "https://www.rand.org/research/gun-policy/analysis/extreme-risk-protection-orders.html",
+    "publisher": "RAND Corporation, Gun Policy in America",
+    "year": "2026 (updated Jan 29, 2026; first published 2020)",
+    "finding": "RAND finds 'limited evidence that extreme-risk protection orders reduce total and firearm suicides,' and rates the evidence on mass shootings and on violent crime as 'inconclusive.'",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://www.rand.org/research/gun-policy/analysis/extreme-risk-protection-orders/suicide.html",
+        "publisher": "RAND Corporation",
+        "year": "2026",
+        "note": "Source of the exact suicide-rating sentence."
+      }
+    ],
+    "caveat": "'Limited' is RAND's weakest positive rating; the game should not present red-flag laws as proven to stop mass shootings."
+  },
+  "35": {
+    "url": "https://ballotpedia.org/History_of_marijuana_on_the_ballot",
+    "publisher": "Ballotpedia",
+    "year": "2025",
+    "finding": "As of June 2025, 13 states plus DC legalized recreational marijuana by citizen ballot initiative, 9 by legislation (Vermont 2018 first, then Illinois 2019, New York, Virginia, New Mexico, Connecticut 2021, Rhode Island 2022, Delaware and Minnesota 2023), and 2 (New Jersey, Maryland) by legislatively referred ballot measures.",
+    "verified": true,
+    "also": [
+      {
+        "url": "https://cannabis.ca.gov/wp-content/uploads/sites/2/2025/03/California-Cannabis-Market-Outlook-Executive-Summary-FNL.pdf",
+        "publisher": "ERA Economics for the California Department of Cannabis Control",
+        "year": "2025 (2024 report)",
+        "note": "About 60% of California cannabis consumed (about 2.4M of 3.8M pounds) came from the unlicensed market in 2024; unlicensed wholesale value about $7.9B vs about $1.4B licensed. Taxes, fees and compliance costs make licensed product expensive to produce."
+      },
+      {
+        "url": "https://www.npr.org/2024/04/05/1242165136/black-market-cannabis-california-legalization-marijuana-recreational-illegal",
+        "publisher": "NPR",
+        "year": "2024",
+        "note": "California's cannabis enforcement chief says the illicit market is 'definitely larger than the legal market'; taxes on licensed cannabis can reach 38% depending on jurisdiction; only about 40% of localities allow stores."
+      }
+    ],
+    "caveat": "Sources link the illicit market to high taxes and compliance costs plus local store bans, but none isolates taxes as the single cause."
+  }
+}

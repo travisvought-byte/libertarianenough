@@ -1,0 +1,620 @@
+{
+  "fields": {
+    "unemp": {
+      "label": "Unemployment rate, % of labor force, seasonally adjusted",
+      "as_of": "October 2026 (preliminary); BLS page last modified Nov 20, 2026",
+      "source": "BLS Local Area Unemployment Statistics, Unemployment Rates for States",
+      "url": "https://www.bls.gov/web/laus/laumstrk.htm"
+    },
+    "union": {
+      "label": "Union members, % of employed wage and salary workers",
+      "as_of": "2025 annual average (11-month average excluding October 2025); release of Feb 18, 2026",
+      "source": "BLS Union Members news release, Table 5",
+      "url": "https://www.bls.gov/news.release/union2.t05.htm"
+    },
+    "union_2024": {
+      "label": "Union members, % of employed wage and salary workers (prior year, for smoothing noisy state estimates)",
+      "as_of": "2024 annual average",
+      "source": "BLS Union Members news release, Table 5",
+      "url": "https://www.bls.gov/news.release/union2.t05.htm"
+    },
+    "inctax": {
+      "label": "Top marginal state individual income tax rate on wage income, % (single filer)",
+      "as_of": "Tax year 2026, rates as of January 1, 2026 (published Feb 17, 2026)",
+      "source": "Tax Foundation, 2026 State Individual Income Tax Rates and Brackets",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/"
+    },
+    "flat": {
+      "label": "State taxes wage income at a single flat rate (Tax Foundation's 15 single-rate states); false for graduated and no-tax states",
+      "as_of": "Tax year 2026",
+      "source": "Tax Foundation, 2026 State Individual Income Tax Rates and Brackets",
+      "url": "https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/"
+    },
+    "salestax": {
+      "label": "Combined state + average local sales tax rate, %",
+      "as_of": "July 1, 2026 (Midyear 2026 edition, published July 6, 2026)",
+      "source": "Tax Foundation, State and Local Sales Tax Rates, Midyear 2026",
+      "url": "https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/"
+    },
+    "gf": {
+      "label": "State general fund expenditures, $ millions",
+      "as_of": "Fiscal 2025 actual",
+      "source": "NASBO Spring 2026 Fiscal Survey of States, Table 1 (Fiscal 2025 State General Fund, Actual), Expenditures column",
+      "url": "https://higherlogicdownload.s3.amazonaws.com/NASBO/9d2d2db1-c943-4f1b-b750-0fca152d64c2/UploadedImages/Fiscal%20Survey/Spring_2026_Fiscal_Survey_Full_Report_S.pdf"
+    },
+    "rainy": {
+      "label": "Rainy day fund balance as % of general fund expenditures",
+      "as_of": "Fiscal 2025 actual",
+      "source": "NASBO Spring 2026 Fiscal Survey of States, Table 19",
+      "url": "https://higherlogicdownload.s3.amazonaws.com/NASBO/9d2d2db1-c943-4f1b-b750-0fca152d64c2/UploadedImages/Fiscal%20Survey/Spring_2026_Fiscal_Survey_Full_Report_S.pdf"
+    },
+    "rainy_m": {
+      "label": "Rainy day fund balance, $ millions",
+      "as_of": "Fiscal 2025 actual",
+      "source": "NASBO Spring 2026 Fiscal Survey of States, Table 19 (matches Table 1 rainy day column)",
+      "url": "https://higherlogicdownload.s3.amazonaws.com/NASBO/9d2d2db1-c943-4f1b-b750-0fca152d64c2/UploadedImages/Fiscal%20Survey/Spring_2026_Fiscal_Survey_Full_Report_S.pdf"
+    }
+  },
+  "states": {
+    "AK": {
+      "unemp": 4.3,
+      "union": 18.1,
+      "union_2024": 17.7,
+      "inctax": 0,
+      "flat": false,
+      "salestax": 1.82,
+      "gf": 5531,
+      "rainy": 53.5,
+      "rainy_m": 2959
+    },
+    "AL": {
+      "unemp": 3.5,
+      "union": 6.3,
+      "union_2024": 6.6,
+      "inctax": 5.0,
+      "flat": false,
+      "salestax": 9.46,
+      "gf": 13504,
+      "rainy": 20.4,
+      "rainy_m": 2754
+    },
+    "AR": {
+      "unemp": 3.8,
+      "union": 2.8,
+      "union_2024": 3.5,
+      "inctax": 3.9,
+      "flat": false,
+      "salestax": 9.48,
+      "gf": 6312,
+      "rainy": 28.8,
+      "rainy_m": 1815
+    },
+    "AZ": {
+      "unemp": 4.9,
+      "union": 4.1,
+      "union_2024": 3.7,
+      "inctax": 2.5,
+      "flat": true,
+      "salestax": 8.54,
+      "gf": 16055,
+      "rainy": 9.6,
+      "rainy_m": 1545
+    },
+    "CA": {
+      "unemp": 5.0,
+      "union": 14.9,
+      "union_2024": 14.5,
+      "inctax": 13.3,
+      "flat": false,
+      "salestax": 9.03,
+      "gf": 229231,
+      "rainy": 21.9,
+      "rainy_m": 50225
+    },
+    "CO": {
+      "unemp": 4.4,
+      "union": 5.9,
+      "union_2024": 7.7,
+      "inctax": 4.4,
+      "flat": true,
+      "salestax": 7.89,
+      "gf": 18586,
+      "rainy": 13.0,
+      "rainy_m": 2408
+    },
+    "CT": {
+      "unemp": 5.1,
+      "union": 16.1,
+      "union_2024": 16.5,
+      "inctax": 6.99,
+      "flat": false,
+      "salestax": 6.35,
+      "gf": 23481,
+      "rainy": 20.6,
+      "rainy_m": 4827
+    },
+    "DE": {
+      "unemp": 4.6,
+      "union": 10.4,
+      "union_2024": 8.5,
+      "inctax": 6.6,
+      "flat": false,
+      "salestax": 0.0,
+      "gf": 6925,
+      "rainy": 5.0,
+      "rainy_m": 349
+    },
+    "FL": {
+      "unemp": 4.3,
+      "union": 5.4,
+      "union_2024": 5.1,
+      "inctax": 0,
+      "flat": false,
+      "salestax": 6.98,
+      "gf": 51886,
+      "rainy": 8.6,
+      "rainy_m": 4441
+    },
+    "GA": {
+      "unemp": 3.3,
+      "union": 5.1,
+      "union_2024": 3.8,
+      "inctax": 5.19,
+      "flat": true,
+      "salestax": 7.56,
+      "gf": 36266,
+      "rainy": 15.4,
+      "rainy_m": 5583
+    },
+    "HI": {
+      "unemp": 2.8,
+      "union": 24.8,
+      "union_2024": 26.5,
+      "inctax": 11.0,
+      "flat": false,
+      "salestax": 4.5,
+      "gf": 10888,
+      "rainy": 14.4,
+      "rainy_m": 1568
+    },
+    "IA": {
+      "unemp": 3.3,
+      "union": 6.8,
+      "union_2024": 6.4,
+      "inctax": 3.8,
+      "flat": true,
+      "salestax": 6.94,
+      "gf": 8949,
+      "rainy": 10.0,
+      "rainy_m": 891
+    },
+    "ID": {
+      "unemp": 3.7,
+      "union": 4.1,
+      "union_2024": 5.0,
+      "inctax": 5.3,
+      "flat": true,
+      "salestax": 6.03,
+      "gf": 5392,
+      "rainy": 22.2,
+      "rainy_m": 1195
+    },
+    "IL": {
+      "unemp": 4.5,
+      "union": 13.1,
+      "union_2024": 13.1,
+      "inctax": 4.95,
+      "flat": true,
+      "salestax": 8.98,
+      "gf": 55331,
+      "rainy": 4.3,
+      "rainy_m": 2357
+    },
+    "IN": {
+      "unemp": 3.4,
+      "union": 8.3,
+      "union_2024": 9.0,
+      "inctax": 2.95,
+      "flat": true,
+      "salestax": 7.0,
+      "gf": 22974,
+      "rainy": 7.9,
+      "rainy_m": 1826
+    },
+    "KS": {
+      "unemp": 3.9,
+      "union": 6.2,
+      "union_2024": 6.3,
+      "inctax": 5.58,
+      "flat": false,
+      "salestax": 8.71,
+      "gf": 10315,
+      "rainy": 18.3,
+      "rainy_m": 1890
+    },
+    "KY": {
+      "unemp": 4.6,
+      "union": 8.9,
+      "union_2024": 8.8,
+      "inctax": 3.5,
+      "flat": true,
+      "salestax": 6.0,
+      "gf": 15868,
+      "rainy": 30.3,
+      "rainy_m": 4812
+    },
+    "LA": {
+      "unemp": 3.9,
+      "union": 4.4,
+      "union_2024": 3.9,
+      "inctax": 3.0,
+      "flat": true,
+      "salestax": 10.13,
+      "gf": 13653,
+      "rainy": 9.0,
+      "rainy_m": 1227
+    },
+    "MA": {
+      "unemp": 4.2,
+      "union": 14.5,
+      "union_2024": 14.6,
+      "inctax": 9.0,
+      "flat": false,
+      "salestax": 6.25,
+      "gf": 51876,
+      "rainy": 16.4,
+      "rainy_m": 8524
+    },
+    "MD": {
+      "unemp": 3.8,
+      "union": 12.7,
+      "union_2024": 11.4,
+      "inctax": 6.5,
+      "flat": false,
+      "salestax": 6.0,
+      "gf": 27433,
+      "rainy": 9.2,
+      "rainy_m": 2531
+    },
+    "ME": {
+      "unemp": 3.3,
+      "union": 11.9,
+      "union_2024": 13.1,
+      "inctax": 7.15,
+      "flat": false,
+      "salestax": 5.5,
+      "gf": 5513,
+      "rainy": 18.7,
+      "rainy_m": 1030
+    },
+    "MI": {
+      "unemp": 5.0,
+      "union": 13.0,
+      "union_2024": 13.4,
+      "inctax": 4.25,
+      "flat": true,
+      "salestax": 6.0,
+      "gf": 15760,
+      "rainy": 13.7,
+      "rainy_m": 2157
+    },
+    "MN": {
+      "unemp": 4.6,
+      "union": 14.1,
+      "union_2024": 14.2,
+      "inctax": 9.85,
+      "flat": false,
+      "salestax": 8.14,
+      "gf": 34002,
+      "rainy": 15.9,
+      "rainy_m": 5395
+    },
+    "MO": {
+      "unemp": 3.6,
+      "union": 9.8,
+      "union_2024": 8.6,
+      "inctax": 4.7,
+      "flat": false,
+      "salestax": 8.44,
+      "gf": 15718,
+      "rainy": 6.1,
+      "rainy_m": 955
+    },
+    "MS": {
+      "unemp": 3.4,
+      "union": 4.2,
+      "union_2024": 5.2,
+      "inctax": 4.0,
+      "flat": true,
+      "salestax": 7.06,
+      "gf": 7018,
+      "rainy": 9.7,
+      "rainy_m": 678
+    },
+    "MT": {
+      "unemp": 3.1,
+      "union": 11.2,
+      "union_2024": 11.9,
+      "inctax": 5.65,
+      "flat": false,
+      "salestax": 0.0,
+      "gf": 3708,
+      "rainy": 14.0,
+      "rainy_m": 520
+    },
+    "NC": {
+      "unemp": 3.4,
+      "union": 2.5,
+      "union_2024": 2.4,
+      "inctax": 3.99,
+      "flat": true,
+      "salestax": 7.1,
+      "gf": 31267,
+      "rainy": 11.6,
+      "rainy_m": 3623
+    },
+    "ND": {
+      "unemp": 2.2,
+      "union": 6.0,
+      "union_2024": 5.0,
+      "inctax": 2.5,
+      "flat": false,
+      "salestax": 7.09,
+      "gf": 2485,
+      "rainy": 37.8,
+      "rainy_m": 939
+    },
+    "NE": {
+      "unemp": 2.8,
+      "union": 6.6,
+      "union_2024": 6.8,
+      "inctax": 4.55,
+      "flat": false,
+      "salestax": 6.98,
+      "gf": 5475,
+      "rainy": 16.0,
+      "rainy_m": 877
+    },
+    "NH": {
+      "unemp": 2.5,
+      "union": 8.9,
+      "union_2024": 9.2,
+      "inctax": 0,
+      "flat": false,
+      "salestax": 0.0,
+      "gf": 2010,
+      "rainy": 11.2,
+      "rainy_m": 225
+    },
+    "NJ": {
+      "unemp": 4.2,
+      "union": 14.7,
+      "union_2024": 16.2,
+      "inctax": 10.75,
+      "flat": false,
+      "salestax": 6.6,
+      "gf": 57153,
+      "rainy": 0.0,
+      "rainy_m": 0
+    },
+    "NM": {
+      "unemp": 4.8,
+      "union": 6.1,
+      "union_2024": 7.5,
+      "inctax": 5.9,
+      "flat": false,
+      "salestax": 7.68,
+      "gf": 13786,
+      "rainy": 23.1,
+      "rainy_m": 3181
+    },
+    "NV": {
+      "unemp": 4.7,
+      "union": 13.0,
+      "union_2024": 12.1,
+      "inctax": 0,
+      "flat": false,
+      "salestax": 8.24,
+      "gf": 6633,
+      "rainy": 18.8,
+      "rainy_m": 1244
+    },
+    "NY": {
+      "unemp": 4.2,
+      "union": 21.3,
+      "union_2024": 20.6,
+      "inctax": 10.9,
+      "flat": false,
+      "salestax": 8.54,
+      "gf": 105031,
+      "rainy": 8.3,
+      "rainy_m": 8756
+    },
+    "OH": {
+      "unemp": 3.4,
+      "union": 11.6,
+      "union_2024": 12.1,
+      "inctax": 2.75,
+      "flat": true,
+      "salestax": 7.29,
+      "gf": 30172,
+      "rainy": 13.1,
+      "rainy_m": 3943
+    },
+    "OK": {
+      "unemp": 4.1,
+      "union": 6.1,
+      "union_2024": 5.3,
+      "inctax": 4.5,
+      "flat": false,
+      "salestax": 9.06,
+      "gf": 10590,
+      "rainy": 16.8,
+      "rainy_m": 1776
+    },
+    "OR": {
+      "unemp": 4.9,
+      "union": 15.1,
+      "union_2024": 15.9,
+      "inctax": 9.9,
+      "flat": false,
+      "salestax": 0.0,
+      "gf": 17026,
+      "rainy": 17.2,
+      "rainy_m": 2923
+    },
+    "PA": {
+      "unemp": 3.5,
+      "union": 10.9,
+      "union_2024": 11.7,
+      "inctax": 3.07,
+      "flat": true,
+      "salestax": 6.34,
+      "gf": 47823,
+      "rainy": 15.6,
+      "rainy_m": 7473
+    },
+    "RI": {
+      "unemp": 3.5,
+      "union": 16.1,
+      "union_2024": 14.5,
+      "inctax": 5.99,
+      "flat": false,
+      "salestax": 7.0,
+      "gf": 5536,
+      "rainy": 5.4,
+      "rainy_m": 298
+    },
+    "SC": {
+      "unemp": 3.9,
+      "union": 2.7,
+      "union_2024": 2.8,
+      "inctax": 6.0,
+      "flat": false,
+      "salestax": 7.49,
+      "gf": 13831,
+      "rainy": 10.4,
+      "rainy_m": 1442
+    },
+    "SD": {
+      "unemp": 2.0,
+      "union": 2.3,
+      "union_2024": 2.7,
+      "inctax": 0,
+      "flat": false,
+      "salestax": 6.11,
+      "gf": 2441,
+      "rainy": 13.2,
+      "rainy_m": 323
+    },
+    "TN": {
+      "unemp": 3.4,
+      "union": 4.8,
+      "union_2024": 4.7,
+      "inctax": 0,
+      "flat": false,
+      "salestax": 9.61,
+      "gf": 21839,
+      "rainy": 9.8,
+      "rainy_m": 2150
+    },
+    "TX": {
+      "unemp": 4.4,
+      "union": 4.9,
+      "union_2024": 4.5,
+      "inctax": 0,
+      "flat": false,
+      "salestax": 8.2,
+      "gf": 76193,
+      "rainy": 32.6,
+      "rainy_m": 24841
+    },
+    "UT": {
+      "unemp": 3.5,
+      "union": 3.8,
+      "union_2024": 3.7,
+      "inctax": 4.5,
+      "flat": true,
+      "salestax": 7.42,
+      "gf": 12657,
+      "rainy": 9.4,
+      "rainy_m": 1189
+    },
+    "VA": {
+      "unemp": 3.6,
+      "union": 5.4,
+      "union_2024": 5.2,
+      "inctax": 5.75,
+      "flat": false,
+      "salestax": 5.77,
+      "gf": 36552,
+      "rainy": 13.0,
+      "rainy_m": 4750
+    },
+    "VT": {
+      "unemp": 2.6,
+      "union": 13.1,
+      "union_2024": 14.3,
+      "inctax": 8.75,
+      "flat": false,
+      "salestax": 6.43,
+      "gf": 2629,
+      "rainy": 12.5,
+      "rainy_m": 328
+    },
+    "WA": {
+      "unemp": 4.7,
+      "union": 18.0,
+      "union_2024": 16.0,
+      "inctax": 0,
+      "flat": false,
+      "salestax": 9.57,
+      "gf": 35612,
+      "rainy": 3.5,
+      "rainy_m": 1250
+    },
+    "WI": {
+      "unemp": 3.3,
+      "union": 6.4,
+      "union_2024": 6.4,
+      "inctax": 7.65,
+      "flat": false,
+      "salestax": 5.72,
+      "gf": 21496,
+      "rainy": 9.3,
+      "rainy_m": 1991
+    },
+    "WV": {
+      "unemp": 4.0,
+      "union": 8.5,
+      "union_2024": 8.8,
+      "inctax": 4.82,
+      "flat": false,
+      "salestax": 6.6,
+      "gf": 5973,
+      "rainy": 22.6,
+      "rainy_m": 1347
+    },
+    "WY": {
+      "unemp": 3.1,
+      "union": 6.0,
+      "union_2024": 5.6,
+      "inctax": 0,
+      "flat": false,
+      "salestax": 5.39,
+      "gf": 2242,
+      "rainy": 72.5,
+      "rainy_m": 1626
+    }
+  },
+  "notes": {
+    "unemp": "Monthly preliminary figure; BLS revises the prior month and re-benchmarks annually each March.",
+    "union": "2025 state union rates are 11-month averages because October 2025 CPS data were not collected (federal shutdown). Small-state estimates swing year to year (e.g., CO 7.7 -> 5.9, DE 8.5 -> 10.4, GA 3.8 -> 5.1), so union_2024 is included for averaging.",
+    "inctax": "Washington taxes only capital gains (7% up to $1M, 9% above, per SB 5813); recorded as 0 for wages. New Hampshire repealed its interest and dividends tax effective 2025; 0. California's 13.3% includes the 1% mental health millionaire surcharge. Massachusetts 9% includes the 4% surtax above about $1.08M. South Carolina's 6.0% was a temporary FY2026-budget cut (July 1, 2025 - June 30, 2026). Mississippi counted as flat (4% above an exempt first bracket) per Tax Foundation. Ohio moved to a 2.75% flat rate in 2026; Indiana, Kentucky and Mississippi cut rates Jan 1, 2026; Nebraska top rate fell 5.2 -> 4.55. Graduated states with a low top bracket threshold (AL, AR, MO, OK, KS, VA) are effectively near-flat.",
+    "salestax": "Midyear 2026 is the most recent edition (newer than the 2025 edition requested); Tax Foundation says no statewide rate changed between January and July 2026. Alaska's 1.82% is local only. New Jersey's average local rate is slightly negative (-0.02) because of reduced-rate Urban Enterprise Zones. Hawaii's 4.0% state rate is its general excise tax.",
+    "gf": "General fund definitions vary by state (NASBO footnotes each one), so cross-state comparisons are rough; total state spending including federal and other funds is far larger. Examples from NASBO notes: Alaska's figure excludes Permanent Fund dividend payments (booked as an expenditure adjustment) and its revenue includes the Permanent Fund draw; Michigan's general fund ($15.8B) is small next to similar-size states; Alabama's reserves span both its General Fund and Education Trust Fund (Table 20). Transfers into rainy day funds count as expenditures and transfers out count as revenue. Fiscal years differ: most run July-June, NY starts April 1, TX September 1, AL and MI October 1. The 50 state values sum to $1,278,627M vs NASBO's printed total of $1,278,624M (rounding). Newer data: NASBO's Fall 2026 survey is out, but only its summary report (no state tables) is public, so Spring 2026 Table 1 (FY2025 actual) is the latest state-level actual.",
+    "rainy": "Ratio is NASBO's own (FY2025 rainy day balance / FY2025 general fund expenditures). New Jersey reports $0 in a rainy day fund; its cushion is the $8.6B general fund ending balance. CO, GA, IL, MA, MN, NJ, NM, NY and SC report general fund ending balances that include the rainy day fund. Minnesota's $5.4B includes $1.86B of appropriation carryforward expected to be spent in FY2026. Outliers: Wyoming 72.5%, Alaska 53.5%, North Dakota 37.8%, Texas 32.6%. NASBO also gives FY2026 estimated and FY2027 recommended ratios (e.g., CA falls to 17.4% then 9.2%).",
+    "sanity": "CA general fund $229.2B (in the expected $200-230B range); OH $30.2B (expected $30-40B); Hawaii union rate 24.8% is the highest; NC 2.5%, SC 2.7%, SD 2.3% are the lowest."
+  },
+  "gaps": []
+}

@@ -5,9 +5,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import core
 from core import ROOT, SITE
 import quizdata
-import sec_quiz, sec_learn, sec_plan, sec_causes, sec_org, sec_states, sec_misc, sec_help, sec_life, sec_convention, sec_rpg
+import sec_quiz, sec_learn, sec_plan, sec_causes, sec_org, sec_states, sec_misc, sec_help, sec_life, sec_convention, sec_rpg, sec_statehouse
 import lifedata
 import rpgdata
+import statehousedata
 
 
 def write(path, text):
@@ -61,7 +62,8 @@ def main():
             "classes": lifedata.CLASSES, "hows": lifedata.HOWS, "areas": lifedata.LAREAS}
     write("assets/life-data.js", "window.LIFE=" + json.dumps(life, ensure_ascii=False, separators=(",", ":")) + ";\n")
     write("assets/rpg-data.js", "window.RPG=" + json.dumps(rpgdata.export(), ensure_ascii=False, separators=(",", ":")) + ";\n")
-    for m in (sec_quiz, sec_learn, sec_plan, sec_causes, sec_org, sec_states, sec_misc, sec_help, sec_life, sec_convention, sec_rpg):
+    write("assets/statehouse-data.js", "window.SH=" + json.dumps(statehousedata.export(), ensure_ascii=False, separators=(",", ":")) + ";\n")
+    for m in (sec_quiz, sec_learn, sec_plan, sec_causes, sec_org, sec_states, sec_misc, sec_help, sec_life, sec_convention, sec_rpg, sec_statehouse):
         m.build()
     # 404 is served at any depth, so its links must be absolute.
     p = os.path.join(ROOT, "404.html")
