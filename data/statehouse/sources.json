@@ -564,5 +564,348 @@
       }
     ],
     "caveat": "Sources link the illicit market to high taxes and compliance costs plus local store bans, but none isolates taxes as the single cause."
+  },
+  "36": {
+    "url": "https://www.sunset.texas.gov/impact-sunset-reviews",
+    "publisher": "Texas Sunset Advisory Commission",
+    "year": "2025",
+    "finding": "The Commission's own impact page counts 42 agencies and programs abolished since 1977, and 54 when agencies and programs that were abolished and had their functions transferred or consolidated are included. It reports $1.1 billion in state and federal savings and revenue gains since 1985, a return of $17 for every $1 appropriated to the Commission. After the 2025 session these figures rose from $1 billion and $16 per $1.",
+    "verified": true,
+    "caveat": "The counts cover 'agencies and programs', not only stand-alone agencies. The savings total runs from 1985 even though the table heading says 1977. All figures are the Commission's own estimates."
+  },
+  "37": {
+    "url": "https://ballotpedia.org/Idaho_legislature_repeals_entire_regulatory_code_(2019)",
+    "publisher": "Ballotpedia",
+    "year": "2019",
+    "finding": "On April 11, 2019, the Idaho Legislature adjourned without reauthorizing the state's administrative rules, so all 736 chapters and roughly 8,200 pages were due to expire on July 1, 2019. Gov. Brad Little kept the rules alive as temporary rules. In May 2019 he proposed letting expire or simplifying 139 full chapters and 79 partial chapters, which he put at 34% of the code. On December 4, 2019, his office said Idaho had 'cut and simplified' 75% of its rules in one year and removed 1,804 pages.",
+    "verified": true,
+    "caveat": "The 75% figure is the governor's office's own claim, and it combines outright cuts with simplifications, so it is not the share of rules repealed. Ballotpedia notes it was not independently verified. The governor's 'Cutting Red Tape' page (gov.idaho.gov) gives the later five-year Zero-Based Regulation totals: the code fell from 736 to 381 chapters and from more than 8,200 to 4,659 pages, and the office claims 95% of regulations were cut or simplified. The legislature re-approved the rules in its 2020 session, which these pages do not detail."
+  },
+  "38": {
+    "url": "https://www.pewtrusts.org/en/research-and-analysis/fact-sheets/2017/07/state-rainy-day-funds-in-2017",
+    "publisher": "The Pew Charitable Trusts",
+    "year": "2017",
+    "finding": "Pew's 2014 report 'Building State Rainy Day Funds' found that only 12 states linked their rainy-day deposit rules to observed revenue volatility, and Pew urged the rest to do so. Pew's 2017 fact sheet says eight more states adopted the practice afterwards, bringing the total to 20. Three acted from 2014 to 2016 (California 2014, Connecticut 2015, Oklahoma 2016) and five in the 2017 sessions (Maryland, Montana, New Mexico, North Carolina, North Dakota).",
+    "verified": true,
+    "caveat": "Pew presents volatility-linked deposits as a recommended practice. These pages do not give a measured result showing such states fared better in a downturn. The count of 20 dates from 2017, and Pew does not separately count states with automatic surplus deposits. Pew's newest figure (Fiscal 50 article, March 24, 2026, 'Strength of State Rainy Day Funds Declines as Budgets Tighten') puts the fiscal 2025 median rainy-day balance at 47.8 days of operating costs (13.1% of spending), down from a record 54.5 days in fiscal 2024."
+  },
+  "39": {
+    "url": "https://jlarc.virginia.gov/pdfs/reports/Rpt603.pdf",
+    "publisher": "Virginia Joint Legislative Audit and Review Commission (JLARC)",
+    "year": "2025",
+    "finding": "JLARC's report 'JLARC Impacts: Actions Taken on Report Recommendations 2025' (Report No. 603, May 5, 2025) estimates that its work has saved Virginia $1.56 billion since 1975, in 2022 inflation-adjusted dollars. For FY2023-FY2024 alone it credits an estimated $140,000 in savings, from VITA converting 20 contractor positions to state positions (about $70,000 a year).",
+    "verified": true,
+    "caveat": "The savings are JLARC's own estimates, accumulated over 50 years. An Ohio alternative: the Ohio Auditor of State's 2022 Ohio Performance Team annual report says its 22 state-agency and higher-education performance audits since FY2011 identified more than $183.7 million in possible savings. That works out to about $26 per $1 spent auditing state agencies and about $20 per $1 for local governments and schools. Those Ohio figures are savings identified, not savings realized."
+  },
+  "40": {
+    "url": "https://www.pewtrusts.org/research-and-analysis/articles/2019/03/18/states-improved-tax-incentive-evaluations-in-2018",
+    "publisher": "The Pew Charitable Trusts",
+    "year": "2019",
+    "finding": "Pew's March 2019 article says 'Thirty states now have such laws' requiring regular evaluation of tax incentives, with Massachusetts and Michigan the latest to adopt them in 2018. Pew's December 2019 article says Kansas's and Montana's 2019 requirements brought the total to 'nearly two-thirds of U.S. states.' Pew's 2017 report says 13 states approved such laws in 2015 and 2016 alone.",
+    "verified": true,
+    "caveat": "None of the Pew pages read gives one 'since 2012' count. Pew's 2015 fact sheets track laws enacted since the start of 2012, and its 2024 evaluation toolkit says only that the number of evaluating states 'increased dramatically' since Pew began this work in 2012. No count newer than 2019 was found. Some states' laws predate 2012."
+  },
+  "41": {
+    "url": "https://ballotpedia.org/Michigan_Independent_Redistricting_Commission_Initiative_(2018)",
+    "publisher": "Ballotpedia",
+    "year": "2018 / 2024",
+    "finding": "Michigan Proposal 2 (Nov. 6, 2018) passed 2,519,975 to 1,592,910 (61.27% yes). It moved congressional and state legislative mapmaking to a 13-member independent citizens commission. Ohio Issue 1 (Nov. 5, 2024), which would have set up a 15-member Ohio Citizens Redistricting Commission, was defeated, 2,937,489 no (53.71%) to 2,531,900 yes (46.29%), per Ballotpedia's 'Ohio Citizens Redistricting Commission Amendment (2024)' page. Ballotpedia's 'State-by-state redistricting procedures' page counts 14 commission states and 2 hybrid states for state legislative maps.",
+    "verified": true,
+    "caveat": "The state list comes from Ballotpedia's State-by-state redistricting procedures page (2020-cycle data, sources accessed July 2024), because NCSL's commission page refused the fetch. The list includes three kinds of body. Non-politician commissions: AK, AZ, CA, CO, HI, ID, MI, MT, WA. Politician commissions: AR, MO, NJ, OH, PA. Hybrids: NY (a non-politician commission drafts and the legislature may amend only within limits) and VA (half legislators, half citizens; the legislature votes without amending, and the state Supreme Court draws the maps if it fails). Arkansas's Board of Apportionment (governor, secretary of state, attorney general) is not bipartisan by design. Ohio's own Redistricting Commission is a politician commission, so Ohio already counts as a commission state, though not an independent one. Ballotpedia classes Iowa as legislature-dominant: its nonpartisan staff draft the maps, but the legislature adopts them. This covers legislative maps only; congressional mapmaking differs in several states and was not checked here."
+  },
+  "42": {
+    "url": "https://www.ncsl.org/about-state-legislatures/legislative-oversight-of-emergency-executive-powers",
+    "publisher": "National Conference of State Legislatures (NCSL)",
+    "year": "2023",
+    "finding": "NCSL reports that in 2021 legislators in at least 47 states considered more than 300 bills or resolutions on emergency powers, and that measures were enacted or adopted in at least 24 states, Ohio among them. It counts five states with new laws in 2022 and seven in 2023. Ohio SB 22 became law on March 24, 2021, when the legislature overrode Gov. DeWine's veto, 23-10 in the Senate and 62-35 in the House (WOSU; Ohio House release). It lets the General Assembly rescind emergency health orders by concurrent resolution and caps a state of emergency at 90 days, which the legislature can end after 30.",
+    "verified": true,
+    "caveat": "NCSL's '24 states' counts every enacted or adopted measure on the topic, and some of them extend emergencies rather than limit them (for example Alaska's HB 76). Ballotpedia uses a narrower test and counts 12 bills in 9 states that increased legislative oversight between 2020 and 2023: AR, CO, IN, KS, KY, NY, OH, PA, UT. The 'states' list below combines NCSL's two tables, states with a time limit on emergency declarations or orders and states whose legislature can end an emergency. Many of those provisions predate COVID. Some are narrow: CA's applies to war emergencies, NY's to executive orders, ME's 30-day limit can be renewed by the governor, and MN's 5-day limit can be extended by the Executive Council. The NCSL page is undated but runs through 2023 bills. Territories are omitted. DeWine did not challenge SB 22 in court (Vindicator, Jan. 2022)."
+  },
+  "43": {
+    "url": "https://www.justice.gov/usao-sdoh/pr/former-ohio-house-speaker-sentenced-20-years-prison-leading-racketeering-conspiracy",
+    "publisher": "U.S. Department of Justice, U.S. Attorney's Office, Southern District of Ohio",
+    "year": "2023",
+    "finding": "The June 29, 2023 DOJ release says former Ohio House Speaker Larry Householder was sentenced to 240 months (20 years) in prison by Senior U.S. District Judge Timothy S. Black. A jury had convicted him in March 2023, after a six-week trial, of a racketeering conspiracy involving nearly $61 million in bribes. The money was paid to secure passage of House Bill 6, a billion-dollar nuclear plant bailout, and to defeat a ballot effort to overturn it.",
+    "verified": true,
+    "caveat": "'About $60 million' matches DOJ's headline, but the body of the release says 'nearly $61 million.' The release refers to 'related-energy companies' and separately notes FirstEnergy's July 2021 deferred prosecution agreement with a $230 million penalty."
+  },
+  "44": {
+    "url": "https://pirg.org/ohio/?p=1254",
+    "publisher": "Ohio PIRG / U.S. PIRG Education Fund",
+    "year": "2015",
+    "finding": "In U.S. PIRG's 'Following the Money 2015' report, Ohio earned an A+, the first A+ in the report's history, up from a D- the year before. The Treasurer's office said this moved Ohio from 46th to 1st in the nation. PIRG called OhioCheckbook.com a state-of-the-art transparency site, built for a launch cost of $814,000 from the Treasurer's existing budget. The Dayton Daily News reports that Treasurer Josh Mandel launched the site in December 2014 and that it held the top spot two years in a row.",
+    "verified": true,
+    "caveat": "The first-place ranking dates from 2015. In 2016 PIRG listed Ohio first among its leading states (Ohio, Michigan, Indiana, Oregon, Connecticut). PIRG's 2018 edition could not be read (its site refused the fetch), so Ohio's current standing was not confirmed. The December 2014 launch date comes from the Dayton Daily News, not from PIRG."
+  },
+  "45": {
+    "url": "https://ballotpedia.org/Ohio_2023_ballot_measures",
+    "publisher": "Ballotpedia",
+    "year": "2023",
+    "finding": "Ohio Issue 1 in the August 8, 2023 special election was defeated, 1,769,482 no (57%) to 1,329,052 yes (43%). It would have required 60% voter approval for any constitutional amendment, required initiative signatures from all 88 counties instead of half, and ended the 10-day cure period for signature shortfalls.",
+    "verified": true,
+    "caveat": "The exact shares from those vote counts are about 57.1% no and 42.9% yes. Ballotpedia's dedicated Issue 1 page and the Ohio Secretary of State's results page were not read. The figures come from Ballotpedia's Ohio 2023 ballot measures page and its Aug. 9, 2023 news story."
+  },
+  "46": {
+    "url": "https://ncsbn.org/news/interstate-commission-of-nurse-licensure-compact-administrators-elects-2026-executive-committee",
+    "publisher": "NCSBN; Interstate Medical Licensure Compact Commission (presentation on mass.gov)",
+    "year": "2025-2026",
+    "finding": "NCSBN's Oct 1, 2025 release says 43 jurisdictions are members of the Nurse Licensure Compact. Massachusetts became the 43rd, and Connecticut, Guam and the U.S. Virgin Islands were due to implement in FY26. An IMLC Commission presentation to the Massachusetts Telehealth Task Force (data as of Feb 2026) puts IMLC membership at 44 jurisdictions: 42 states, DC and Guam. Of those, 39 participate fully, and the rest issue licenses only or are still implementing.",
+    "verified": true,
+    "caveat": "Both claims hold. NLC membership is not the same as implementation: Massachusetts had enacted the compact but not implemented it in the latest NCSBN materials, and Michigan's bill was still pending as of Sept 2025. The NC Medical Board (2026) gives a slightly lower IMLC figure of 43 states and territories. IMLC source: https://www.mass.gov/doc/telehealt-task-force-march-11-2026-imlcc-presentation-0/download"
+  },
+  "47": {
+    "url": "https://www.nber.org/papers/w25522",
+    "publisher": "NBER (published version: The Quarterly Journal of Economics 136(4):2615-2660)",
+    "year": "2021",
+    "finding": "Cantoni and Pons use a difference-in-differences design on a 1.6-billion-observation voter panel covering 2008-2018 and find strict ID laws have no negative effect on registration or turnout, overall or for any group by race, gender, age or party (point estimates of -0.1 percentage points for both registration and turnout). Non-white turnout relative to white turnout actually rose 1.4 points (not significant), and the laws had no effect on fraud, actual or perceived. Per Ballotpedia (as of June 2025), 14 states require no ID document to vote in person.",
+    "verified": true,
+    "caveat": "NCSL's own voter ID pages refused automated fetches, so the state list comes from Ballotpedia (as of June 2025), corroborated by a 2026 Institute for Responsive Government white paper listing the same 14 states plus DC. Older NCSL lists also included Nebraska and North Carolina, but both have since adopted photo ID. Pennsylvania asks only first-time voters for ID; Oregon and Hawaii vote mainly by mail. DC also requires no ID."
+  },
+  "48": {
+    "url": "https://ballotpedia.org/Automatic_voter_registration",
+    "publisher": "Ballotpedia",
+    "year": "2025",
+    "finding": "Ballotpedia reports that as of November 2025, 24 states and the District of Columbia had enacted automatic voter registration. Oregon passed the first AVR law (HB 2177) in March 2015, with California following later in 2015, and Oregon's system was implemented in 2016. The most recent enactments were in 2023 (Minnesota by statute, Pennsylvania by administrative action).",
+    "verified": true,
+    "caveat": "Counts differ by source. The Brennan Center's AVR history page (last updated Oct 2023) counts 23 states plus DC and leaves out Hawaii, whose 2021 law (SB 159) Ballotpedia counts. Colorado, Connecticut, Georgia and Pennsylvania adopted AVR by administrative action rather than legislation. Saying Oregon was first in 2016 is accurate for implementation; the law itself passed in 2015."
+  },
+  "49": {
+    "url": "https://ballotpedia.org/Alaska_Repeal_Top-Four_Ranked-Choice_Voting_Initiative_(2024)",
+    "publisher": "Ballotpedia",
+    "year": "2024",
+    "finding": "Ballotpedia confirms that Alaska voters approved the 2020 top-four primary and ranked-choice general election measure (Ballot Measure 2) by 50.55% to 49.45%. The 2024 repeal (also numbered Ballot Measure 2) failed with 160,230 yes votes (49.88%) to 160,973 no votes (50.12%). After a recount that concluded December 9, 2024, the no side's margin was 743 votes.",
+    "verified": true,
+    "caveat": "Ballotpedia reports that signatures were submitted in late 2025 for another repeal initiative, which would be Alaska's third ballot measure on the system, so its future may change."
+  },
+  "50": {
+    "url": "https://www.proskauer.com/blog/the-noncompete-map-is-splintering",
+    "publisher": "Proskauer Rose LLP (law firm blog); Minnesota Statutes sec. 181.988 (Office of the Revisor of Statutes)",
+    "year": "2026",
+    "finding": "Minnesota's 2023 law (Minn. Stat. 181.988, 2023 c. 53) makes employee covenants not to compete void and unenforceable, with exceptions only for sale or dissolution of a business. Nondisclosure and nonsolicitation agreements are still allowed. Proskauer (Sept 2026) names California, North Dakota and Oklahoma as long-standing non-enforcement states, plus Minnesota (2023) and Wyoming (2025). Wyoming's SF0107 voids noncompetes in contracts signed on or after July 1, 2025.",
+    "verified": true,
+    "caveat": "Wyoming's ban exempts executive and management personnel and their professional staff, sale-of-business deals and trade-secret protection, so it is not a full ban. Washington enacted a ban in March 2026 that voids all noncompetes, existing ones included, effective June 30, 2027 (Spokesman-Review, Mar 27, 2026), so it is not in the 2025 list."
+  },
+  "51": {
+    "url": "https://www.cbssports.com/betting/news/u-s-sports-betting-where-all-50-states-stand-on-legalizing-online-sports-betting-sites-proposed-legislation/",
+    "publisher": "CBS Sports",
+    "year": "2026",
+    "finding": "As of November 2026, 39 states and DC have some form of legal sports betting, and 32 states plus DC offer it online. Seven states allow in-person betting only (MS, MT, NE, NM, ND, SD, WA). The 11 states with no legal sports betting are listed below.",
+    "verified": true,
+    "caveat": "The American Gaming Association's own map refused automated fetches, so CBS Sports (Nov 25, 2026) is used instead. Per the National Council on Problem Gambling, Missouri was the only state to legalize in 2025 (voters approved in Nov 2024, live Dec 2025). Bills failed in 2025 in AL, AK, GA, HI, MN, OK, SC and TX."
+  },
+  "52": {
+    "url": "https://www.nber.org/system/files/working_papers/w33108/w33108.pdf",
+    "publisher": "NBER Working Paper 33108 (Baker, Balthrop, Johnson, Kotter, Pisciotta, 'Gambling Away Stability')",
+    "year": "2024",
+    "finding": "Using bank and card transactions from about 230,000 households (2010-2023), Baker et al. find online sports betting legalization cut net investment by about 14% ($53 per quarter), or just under $1 less invested per $1 deposited for betting. It also raised overdrafts and reduced available credit, and low-savings households' credit card balances rose about $368, an 8% increase. The paper does not study bankruptcy. That finding comes from a separate 2024 study by Hollenbeck, Larsen and Proserpio, which found the likelihood of personal bankruptcy rose 25% to 30%, credit scores fell about 2%, and debt collection amounts and auto loan delinquencies each rose about 8% (UCLA Anderson Review).",
+    "verified": true,
+    "caveat": "The claim misattributes the bankruptcy finding. The Baker et al. paper finds lower savings, more overdrafts and higher credit card debt but does not examine bankruptcy; it cites Hollenbeck, Larsen and Proserpio (2024) for bankruptcy and delinquency effects. Both are working papers, not peer-reviewed publications as of their cited versions."
+  },
+  "53": {
+    "url": "https://ballotpedia.org/California_App-Based_Drivers_Regulations_Initiative_(2020)",
+    "publisher": "Ballotpedia",
+    "year": "2020",
+    "finding": "Proposition 22 passed with 9,958,425 yes votes (58.63%) to 7,027,820 no votes (41.37%). It overrode AB 5 (2019), which presumed workers are employees unless the hiring business meets specific tests, for app-based rideshare and delivery drivers only. Supporters raised about $205.4 million, led by Uber ($59.5M), DoorDash ($52.1M) and Lyft ($49.0M).",
+    "verified": true
+  },
+  "54": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4608622",
+    "publisher": "Alcohol and Alcoholism (Kerr, Williams and Greenfield), via PubMed Central",
+    "year": "2015",
+    "finding": "After I-1183 took effect in 2012, the number of stores selling spirits rose from fewer than 500 (193 state stores plus about 300 contract stores) to about 1,600, roughly five times as many. Average prices on a brand index rose about 15.5% for 750 ml bottles and 4.7% for 1.75 L bottles, while prices in neighboring control states Oregon and Idaho changed little. NABCA lists 17 control states, plus Montgomery County, MD, as a control jurisdiction.",
+    "verified": true,
+    "caveat": "The price increase partly reflects new fees I-1183 imposed on distributors and retailers. The study measured prices, not consumption. Control types vary: per NABCA, 17 jurisdictions control spirits at the wholesale level and 13 control off-premises retail. The claim's list of 17 states matches NABCA's list exactly."
+  },
+  "55": {
+    "url": "https://leg.colorado.gov/bills/HB23-1011",
+    "publisher": "Colorado General Assembly",
+    "year": "2023",
+    "finding": "HB23-1011 requires agricultural equipment makers to give owners and independent repairers the parts, software, tools and documentation needed to repair their equipment. Gov. Polis signed it on April 25, 2023, and it took effect January 1, 2024; Colorado Politics reported it as the first such law in the nation. A July 2026 Faegre Drinker survey lists right-to-repair laws in CA, CO, CT, MN, NY, OR, TX and WA for consumer electronics, in MD, NV and WA (and CO) for powered wheelchairs or mobility devices, and in ME and MA for motor vehicles; Colorado remains the only state with an agricultural-equipment law.",
+    "verified": true,
+    "caveat": "The Colorado law repeals itself if Congress passes a federal agricultural right-to-repair law. Kansas enacted an electronics law in April 2026, after the 2025 cutoff. The states list covers all right-to-repair laws of any type enacted by 2025, not only agricultural ones."
+  },
+  "56": {
+    "url": "https://benklopack.github.io/files/JK_Gas_Tax_Holiday.pdf",
+    "publisher": "Jo and Klopack, Texas A&M University (working paper)",
+    "year": "2025",
+    "finding": "Jo and Klopack estimate pass-through of 2022 state gas tax holidays at 83% in Maryland (a 36-cent cut lowered prices about 30 cents), 82% in Florida, 62% in Georgia, 56% in Connecticut and about 3% in New York. The Penn Wharton Budget Model (2022, prices through May 16, 2022) found similar results: 72% in Maryland, 58-65% in Georgia and 71-87% in Connecticut.",
+    "verified": true,
+    "caveat": "These are working-paper and policy-model estimates, not peer-reviewed results. Pass-through varied widely by state, so there is no single national figure; a fair summary is that roughly 55-85% of the cut reached drivers in most states, and almost none did in New York."
+  },
+  "57": {
+    "url": "https://itep.org/state-earned-income-tax-credits-2027/",
+    "publisher": "Institute on Taxation and Economic Policy (ITEP); NCSL",
+    "year": "2026",
+    "finding": "ITEP (Sept 15, 2026) says 32 states plus DC and Puerto Rico offer an EITC. NCSL's table (current as of May 2026) lists 31 states plus DC but does not yet include Pennsylvania, whose new refundable Working Pennsylvanians Tax Credit (10% of the federal credit) was enacted in the Nov 2025 budget per the PA Department of Revenue and ITEP. The 18 states without a state EITC are listed below.",
+    "verified": true,
+    "caveat": "ITEP does not name the 32 states. The no-EITC list is derived from NCSL's May 2026 table of 31 states plus Pennsylvania. Sources dated before late 2025 give 31 states plus DC."
+  },
+  "58": {
+    "url": "https://alaskabeacon.com/2026/05/19/alaska-legislators-fail-to-override-governors-veto-of-public-pension-bill/",
+    "publisher": "Alaska Beacon",
+    "year": "2026",
+    "finding": "Alaska closed its defined-benefit pension to new public employees, teachers included, in 2006 and moved them to a 401(k)-style plan. In 2026 the Legislature passed HB 78 to create a new pension for state, municipal and teacher hires, pitched as a recruitment and retention measure. Gov. Dunleavy vetoed it on May 18, 2026, and the override failed 33-27 on May 19, with 40 votes needed. Pew (July 2024) reported that close to one-fifth of state positions were vacant as of late May 2024. Michigan's Office of Retirement Services confirms state employees hired on or after March 31, 1997 go into the defined contribution plan.",
+    "verified": true,
+    "caveat": "The claim is out of date: Alaska went beyond debating and passed a pension bill in 2026, which was vetoed. Michigan's cutoff is March 31, 1997 (michigan.gov/en/ors/state-emp). Vacancy figure from Pew (pew.org, July 29, 2024). Reason Foundation disputes that the DC switch drove turnover."
+  },
+  "59": {
+    "url": "https://www.cookcountyil.gov/sites/g/files/ywwepo161/files/documents/2024-03/CMAP-UIC_Exemptions%20Briefing%20Paper%20Final.pdf",
+    "publisher": "UIC Government Finance Research Center for CMAP and Cook County (Oct 2023); also NBER Working Paper 25468",
+    "year": "2023",
+    "finding": "UIC's Cook County analysis, which covers homeowner exemptions including the senior exemption and the Senior Freeze, finds they shift about $1.6 billion a year, roughly 10% of incorporated-area property tax revenue. Composite tax rates rise for everyone, by a median of 1.4 points and up to 14.45 points in Park Forest, and non-claimants and commercial and rental property pay more. In Dolton, a claimant's bill shows $2,792 in savings, but the real net saving is about $311. Banzhaf, Mickey and Patrick (NBER WP 25468, 2019) estimate that Cobb County, Georgia's full senior exemption from school taxes costs about $56.2 million a year, 12% of the district's local tax revenue, which 'may be made up by taxing others (e.g. young owners) more.'",
+    "verified": true,
+    "caveat": "The Cook County figures are a simulation that holds levies constant, and they combine senior and general homestead exemptions. The report says more analysis is needed on how much passes through to renters. The Cobb estimate is a static score for one county. Where a state backfills the lost revenue, the cost falls on state taxpayers rather than local property owners: Texas Tribune (Sept 30, 2026) reports about 60% of Texas homeowners 65+ now pay no school property tax, funded from state surpluses that experts call a generational transfer. Lincoln Institute (Langley & Youngman 2022) finds assessment limits shift the burden to owners of slower-appreciating property and new buyers. NBER source: https://www.nber.org/papers/w25468.pdf"
+  },
+  "60": {
+    "url": "https://www.nea.org/resource-library/rankings-estimates",
+    "publisher": "National Education Association, Rankings & Estimates",
+    "year": "2026 (published April 20, 2026; revised Aug. 2026)",
+    "finding": "NEA reports a national average public school teacher salary of $74,495 for 2024-25, up 3.5% from $71,985 in 2023-24, and says average pay in most states has not kept up with inflation over the past decade. On pay and retention, Nguyen, Anglum and Crouch (AERA Open, 2023) found that court-ordered school finance reforms raised teacher salaries by about $4,000 on average and cut teacher turnover by about 3 percentage points, with effects taking up to a decade to appear.",
+    "verified": true,
+    "caveat": "NEA is the teachers' union; its figures are the standard reference. The AERA Open study (doi 10.1177/23328584231174447; abstract read via DOAJ) links finance-reform-driven raises to retention, not to recruitment directly."
+  },
+  "61": {
+    "url": "https://www.hcd.ca.gov/sites/default/files/docs/policy-and-research/adu-handbook-update.pdf",
+    "publisher": "California Department of Housing and Community Development (HCD), ADU Handbook",
+    "year": "2026",
+    "finding": "HCD's March 2026 ADU Handbook says the number of ADUs permitted each year in California grew from 1,336 in 2016 to 30,354 in 2024, about a 20-fold increase, and that ADUs were more than 26.6% of all homes permitted statewide in 2024. A separate HCD fact sheet gives 25,150 ADU permits in 2022 and 27,919 in 2023. The Terner Center (Aug 2020) reported 5,911 statewide permits in 2018 and 15,571 in 2019.",
+    "verified": true,
+    "caveat": "The claim understates the latest figure: it is now more than 30,000 a year (2024), not just over 20,000. Year-to-year figures from different HCD datasets differ slightly because the collection method changed around 2018."
+  },
+  "62": {
+    "url": "https://papers.ssrn.com/abstract=3006832",
+    "publisher": "Barron, Kung & Proserpio, SSRN abstract page (published in Marketing Science, INFORMS)",
+    "year": "2021",
+    "finding": "The paper's abstract says that in the zip code with the median owner-occupancy rate, a 1% increase in Airbnb listings leads to a 0.018% increase in rents and a 0.026% increase in house prices. INFORMS's Feb 2, 2021 release confirms it appeared in Marketing Science's February 2021 issue (DOI 10.1287/mksc.2020.1227). The effect is larger where fewer homes are owner-occupied, and listings move homes from long-term to short-term rental without changing total housing supply.",
+    "verified": true,
+    "caveat": "The elasticities apply at the median owner-occupancy zip code. They are larger in renter-heavy or vacation areas and smaller where most homes are owner-occupied. The data cover 2012-2016."
+  },
+  "63": {
+    "url": "https://www.aanp.org/advocacy/advocacy-resource/policy-briefs/issues-full-practice-brief",
+    "publisher": "American Association of Nurse Practitioners (AANP)",
+    "year": "2026",
+    "finding": "AANP's full practice policy brief (reviewed 2026) lists 30 jurisdictions with full practice authority laws for NPs: 27 states, the District of Columbia, and two territories (Guam and the Northern Mariana Islands). AANP's state practice environment map is dated 05/2026.",
+    "verified": true,
+    "caveat": "New York's independent-practice law was due to expire July 1, 2026, but was extended on May 28, 2026, through July 1, 2030 (per McCarthy law firm summary). Many FPA states require a transition-to-practice period first, such as New York's 3,600 hours. New Jersey (Mar 2026) and Oklahoma (Nov 2025) loosened their rules only partly, so AANP does not count them as full practice. States list excludes DC and the territories."
+  },
+  "64": {
+    "url": "https://diabetes.org/tools-resources/affordable-insulin/state-insulin-copay-caps",
+    "publisher": "American Diabetes Association; HHS ASPE for Medicare",
+    "year": "2025-2026",
+    "finding": "The ADA says 29 states plus the District of Columbia cap insulin copays for state-regulated commercial plans. Monthly caps range from $0 (New York) to $100 (e.g., Alabama, Colorado, Delaware, Vermont), and California's $35 cap is the most recent addition. HHS ASPE (Jan 24, 2023) confirms Medicare's $35 monthly insulin cap took effect January 1, 2023 for Part D, with a similar cap for Part B (pump-administered) insulin from July 1, 2023.",
+    "verified": true,
+    "caveat": "State caps apply only to state-regulated plans, not self-funded employer (ERISA) plans. The ADA page has no as-of date, though its map file is dated Oct 2025, and its meta description still says '25 states'. An older NCSL page says 'at least 26 states and DC'. Virginia's HB 1214 (2026) lowered its existing cap from $50 to $35 from July 1, 2026, so it adds no new state. The Medicare source is https://www.aspe.hhs.gov/reports/insulin-affordability-ira-data-point."
+  },
+  "65": {
+    "url": "https://www.kff.org/state-health-policy-data/state-indicator/pharmacist-prescribing-of-hormonal-contraception/",
+    "publisher": "KFF (State Health Facts)",
+    "year": "2026",
+    "finding": "KFF's state indicator, current as of February 2026, shows 37 jurisdictions (36 states plus DC) that let pharmacists prescribe hormonal contraception, and 14 states that do not. Its sources are Birth Control Pharmacist (Feb 6, 2026) and Power to Decide (Dec 2025).",
+    "verified": true,
+    "caveat": "KFF notes that the type of authority (statewide protocol, standing order or independent prescribing), minimum age and covered methods vary by state. The states without it are AL, AK, FL, GA, KS, LA, MS, MO, ND, OH, OK, PA, TX and WY. The states list excludes DC."
+  },
+  "66": {
+    "url": "https://www.beckershospitalreview.com/capital/which-states-have-con-laws-a-breakdown/",
+    "publisher": "NCSL data, as listed by Becker's Hospital Review; counts confirmed by DC Health (June 2024) and HFMA (May 2026)",
+    "year": "2021-2026",
+    "finding": "NCSL counts 35 states plus DC with a certificate-of-need program. HFMA's May 5, 2026 article still cites that NCSL figure. A June 2024 DC Health review, citing NCSL, says 12 states had fully repealed their CON programs or let them expire as of 2022: CA, CO, ID, KS, NH, NM, ND, PA, SD, TX, UT and WY. Arizona, Minnesota and Wisconsin have no formal program but run similar approval processes.",
+    "verified": true,
+    "caveat": "The state-by-state list comes from NCSL's 2021 fact sheet, because NCSL's own page could not be fetched. Counts depend on the definition: the Cicero Institute (Dec 2025) counts 41 states with some CON law. Since 2021, several states have narrowed their programs while still counting as CON states. South Carolina repealed all but nursing homes in 2023, Montana's program is now narrow, and Tennessee's April 2026 law phases out most hospital CON by 2030. Pacific Legal (Aug 2025) says Wyoming repealed its last nursing-home CON in 2025. In early 2026, nearly half of CON states told the federal government they plan to loosen or eliminate their laws. Sources: https://dchealth.dc.gov/sites/default/files/dc/sites/doh/publication/attachments/Brief%20Review%20of%20State%20Certificate%20of%20Need%20Processes%20June%202024.pdf and https://www.hfma.org/fast-finance/certificate-of-need-legislation-2026-states/"
+  },
+  "67": {
+    "url": "https://proddrupal.njcourts.gov/sites/default/files/cjrreport2018.pdf",
+    "publisher": "New Jersey Judiciary (Administrative Office of the Courts), Criminal Justice Reform Report to the Governor and Legislature",
+    "year": "2019 (covers 2018)",
+    "finding": "The Judiciary's 2018 CJR report shows the pretrial jail population fell 43.9% from Dec. 31, 2015 to Dec. 31, 2018 (9,137 to 5,124 statewide), and 45.0% measured from Jan. 1, 2015. Its companion press release reports court appearance rates of 92.7% (2014, pre-reform) vs 89.4% (2017) and new indictable charges while on release of 12.7% vs 13.7%, which the Judiciary called a 'slight' change, saying defendants were 'no more likely' to reoffend or miss court. Illinois separately ended cash bail on Sept. 18, 2023 under the Pretrial Fairness Act provisions of the SAFE-T Act, after the Illinois Supreme Court upheld the law 5-2 in July 2023.",
+    "verified": true,
+    "caveat": "'Without a rise' is slightly generous: appearance rates dipped about 3 points and new-charge rates rose about 1 point in the early years. Post-pandemic, the Judiciary's 2022-2024 report shows new indictable charges on release of about 20.3-20.7% (2020-2022) and 17.6% (2023), and the jail snapshot climbed back to 9,340 in 2022. The 2015 baseline also predates the Jan. 2017 start, so part of the decline came before reform took effect. Illinois facts confirmed by CBS Chicago (cbsnews.com/chicago/news/illinois-supreme-court-ruling-cash-bail-safe-t-act) and St. Louis Public Radio (stlpr.org, Sept. 14, 2023), which names the Pretrial Fairness Act."
+  },
+  "68": {
+    "url": "https://news.ballotpedia.org/2024/04/02/drug-decriminalization-to-recriminalization-oregon-governor-signs-legislative-alteration-of-2020s-measure-110/",
+    "publisher": "Ballotpedia News",
+    "year": "2024",
+    "finding": "Measure 110 passed in November 2020 with 58.46% of the vote and cut possession of small amounts of Schedule I-IV drugs from a Class A misdemeanor to a new Class E offense carrying a $100 fine that could be cleared by completing a health assessment. Gov. Tina Kotek signed HB 4002 on April 1, 2024, making possession of small amounts a misdemeanor punishable by up to six months (180 days) in jail, effective Sept. 1, 2024, with county deflection-to-treatment programs as an alternative.",
+    "verified": true,
+    "caveat": "OPB (April 1, 2024) describes the new charge as an 'unclassified misdemeanor'; HB 4002 also expanded treatment funding and record sealing, so it was a partial rollback rather than a full repeal of Measure 110."
+  },
+  "69": {
+    "url": "https://giffords.org/lawcenter/gun-laws/policy-areas/guns-in-public/concealed-carry/",
+    "publisher": "Giffords Law Center (state-law tracker); count corroborated by the Rockefeller Institute of Government",
+    "year": "2026 (page modified Oct. 2026; no new states since 2024)",
+    "finding": "29 states allow concealed carry without a permit. The last two to join were South Carolina (signed and effective March 7, 2024) and Louisiana (effective July 4, 2024); no state was added in 2025, so the count stood at 29 throughout 2025 and still does. The Rockefeller Institute (July 2026) and the Wake Forest Law Review (Feb. 2026) also give 29.",
+    "verified": true,
+    "caveat": "Giffords is a gun-safety advocacy group, though its state list is factual and matches neutral sources. North Carolina's SB 50 would make 30: the Senate overrode Gov. Stein's June 2025 veto, but the House override vote has been repeatedly postponed (still pending as of Feb. 2026 per Wake Forest Law Review)."
+  },
+  "70": {
+    "url": "https://www.rand.org/research/gun-policy/analysis/concealed-carry.html",
+    "publisher": "RAND Corporation, Gun Policy in America",
+    "year": "2026 (updated Jan. 29, 2026)",
+    "finding": "RAND finds 'supportive evidence' (its strongest rating) that shall-issue concealed-carry laws increase total homicides, firearm homicides and violent crime; RAND reviews shall-issue and permitless-carry laws together. It rates the evidence as 'limited' that permitless carry increases police shootings, and 'inconclusive' for mass shootings, suicide, unintentional deaths and gun-industry outcomes.",
+    "verified": true,
+    "caveat": "The 'supportive' rating rests mostly on shall-issue studies; RAND groups permitless carry with shall-issue, and most of the 27 stronger homicide studies found uncertain effects (five found significant increases)."
+  },
+  "71": {
+    "url": "https://www.iihs.org/media/bfb25e65-6fae-40eb-a8a6-56f112b321d7/b9jm9w/Topics/Research%20summaries/IIHS-HLDI%20Safety%20Solution—speed%20safety%20cameras.pdf",
+    "publisher": "Insurance Institute for Highway Safety (IIHS-HLDI Safety Solution summary)",
+    "year": "2026",
+    "finding": "IIHS reports that Montgomery County, Md.'s corridor approach, with cameras moved periodically along a road, cut the likelihood that a crash involved a fatal or incapacitating injury by 39%. Cameras in Arizona, Maryland and D.C. cut the share of drivers going more than 10 mph over the limit by 70% or more. IIHS says more than 350 communities in 26 states and D.C. use speed cameras.",
+    "verified": true,
+    "caveat": "Counts differ by definition: GHSA (updated Oct. 2025) says 19 states plus D.C. permit speed cameras by law and 10 prohibit them, while IIHS counts states with any community using them (26 + D.C.). IIHS's original 2015 Montgomery County study found a 59% drop in speeding more than 10 mph over and a 19% drop in fatal/incapacitating-injury crash likelihood on camera-eligible roads."
+  },
+  "72": {
+    "url": "https://nces.ed.gov/programs/digest/d19/tables/dt19_221.40.asp?current=yes",
+    "publisher": "U.S. Department of Education, NCES Digest of Education Statistics Table 221.40 (NAEP)",
+    "year": "2019 table; 2024 figures from Mississippi First (Feb. 2025)",
+    "finding": "Mississippi's NAEP 4th-grade reading average rose from 209 in 2013 (U.S. public 221) to 214 (2015), 215 (2017) and 219 in 2019, matching the U.S. public average of 219. It held at 217 in 2022 (U.S. 216) and reached 219 in 2024 vs a national average of 214, beating the national average for the first time. The Urban Institute's demographically adjusted rankings put Mississippi first in the nation in 4th-grade reading.",
+    "verified": true,
+    "caveat": "2022 and 2024 figures come from the NCES 2022 state snapshot and Mississippi First's Feb. 18, 2025 analysis; the demographic-adjusted #1 ranking is reported by The 74 (Feb. 25, 2025) and Mississippi First, citing the Urban Institute. Part of the gain may reflect third-grade retention (The 74 cites research attributing about a quarter of gains to it), and 8th-grade results improved less."
+  },
+  "73": {
+    "url": "https://edweek.org/technology/which-states-ban-or-restrict-cellphones-in-schools/2024/06",
+    "publisher": "Education Week (state tracker)",
+    "year": "2026 (updated Oct. 26, 2026)",
+    "finding": "Education Week's tracker now says at least 40 states plus D.C. require districts to ban or restrict student cellphone use. In 2025, NPR (Sept. 1, 2025), citing the same tracker, reported 31 states plus D.C. Ballotpedia counted 26 states with laws or policies requiring local boards to ban or limit phones as of Aug. 8, 2025, 22 of them enacted in 2025.",
+    "verified": true,
+    "caveat": "Counts vary with what qualifies (statute vs executive order vs board policy; full-day ban vs restriction). Use 'about 30 states by fall 2025, 40+ by late 2026'."
+  },
+  "74": {
+    "url": "https://www.birmingham.ac.uk/news/2025/school-bans-alone-not-enough-to-tackle-negative-impacts-of-phone-and-social-media-use",
+    "publisher": "University of Birmingham (on Goodyear et al., The Lancet Regional Health - Europe)",
+    "year": "2025",
+    "finding": "The SMART Schools study (Goodyear et al., published Feb. 5, 2025) compared 1,227 students aged 12-15 at 30 English secondary schools, 20 with restrictive phone policies and 10 with permissive ones. It found no differences in mental wellbeing, anxiety, depressive symptoms, sleep, physical activity, English and math attainment, or classroom disruption. Restrictive schools cut in-school phone use by about 40 minutes and social media use by about 30 minutes, but students made up the time outside school; more total phone and social media time was linked to worse outcomes across all students.",
+    "verified": true,
+    "caveat": "Cross-sectional and non-randomized, with about a 10% school response rate (per the Weiss and Bonell commentary in the same journal), so it can't rule out effects. Other studies, such as Norway's, report some benefits."
+  },
+  "75": {
+    "url": "https://reason.org/open-enrollment/public-schools-without-boundaries-2026/",
+    "publisher": "Reason Foundation, Public Schools Without Boundaries 2026",
+    "year": "2026 (Oct. 13, 2026)",
+    "finding": "Reason's 2026 report counts 16 states with strong statewide cross-district open enrollment laws (full 60 of 100 points on that metric). Oklahoma (99), Arkansas (98), Idaho (97), Arizona and West Virginia (95) and Utah (91) score highest. Reason's May 2025 data study found more than 1.6 million students using open enrollment across 19 states that report data; Colorado and Delaware had about 1 in 4 public school students participating. Example: Wisconsin's DPI reports 75,126 inter-district open-enrollment transfers in 2024-25.",
+    "verified": true,
+    "caveat": "Reason is a pro-school-choice think tank; its grading weights reflect its policy preferences, though the state counts are factual. Wisconsin figure from DPI's 2024-25 Open Enrollment Annual Report (dpi.wi.gov). The 1.6 million figure is from Reason's 'K-12 Open Enrollment by the Numbers: 2025' (May 27, 2025)."
+  },
+  "76": {
+    "url": "https://epic.uchicago.edu/research/do-renewable-portfolio-standards-deliver",
+    "publisher": "Energy Policy Institute at the University of Chicago (EPIC); Lawrence Berkeley National Laboratory for the state count",
+    "year": "2019 (paper); 2026 (state count)",
+    "finding": "Greenstone and Nath find that seven years after an RPS passes, average retail electricity prices are 1.3 cents/kWh, or 11%, higher, and that after twelve years they are 2.0 cents/kWh, or 17%, higher. They put the cost of carbon abatement above $130 per metric ton and as high as $460. Berkeley Lab's June 2026 data update says 27 states plus DC have RPS policies and 16 states have broader 100% clean electricity standards, most of which also have an RPS. The 2025 update counted 28 states plus DC, and Arizona has since repealed its RPS.",
+    "verified": true,
+    "caveat": "This is not an NBER paper. It is an EPIC/Becker Friedman Institute working paper (BFI WP 2019-62, April 2019). A Nov 2021 revision, retitled 'Do Renewable Portfolio Standards Deliver Cost-Effective Carbon Abatement?', gives the 12-year figure as 1.9 cents/kWh (17%). It remains a working paper, not peer-reviewed. Berkeley Lab source: https://emp.lbl.gov/sites/default/files/2026-06/State%20Electricity%20Resource%20Standards-2026%20Data%20Update.pdf"
+  },
+  "77": {
+    "url": "https://www.nei.org/advocacy/nuclear-moratoriums",
+    "publisher": "Nuclear Energy Institute; corroborated by DOE/INL GAIN (Dec 2025) and NJ Governor's Office (Apr 2026)",
+    "year": "2026",
+    "finding": "NEI says 8 states still enforce nuclear moratoriums (CA, HI, ME, MA, MN, OR, RI, VT) and 2 more keep partial restrictions: Connecticut, partly lifted in 2022 and 2025, and New York, where a Long Island ban remains. That makes 10 states. Repeals since 2016 are Wisconsin (2016), Kentucky (2017), Montana (2021), West Virginia (2022), Illinois (full repeal January 2026) and New Jersey (April 8, 2026, S3870/A4528). DOE's GAIN counted 12 restricting states as of Dec 1, 2025, before the Illinois and New Jersey repeals.",
+    "verified": true,
+    "caveat": "NCSL's own page on this is from May 2017 and lists 14 states, so it is out of date. Connecticut has only partly lifted its restrictions: since 2025 a new reactor needs the host town's approval. A separate NEI article counts New Jersey as partial, giving 11. Minnesota (2026 study bill) and California are considering repeal, but neither had enacted one as of mid-2026."
+  },
+  "78": {
+    "url": "https://www.open.ga.gov/openga/report/downloadFile?rid=23536",
+    "publisher": "Georgia Department of Audits and Accounts (Performance Audit Report No. 18-03B, Impact of the Georgia Film Tax Credit)",
+    "year": "2020",
+    "finding": "The January 2020 audit found the state's return on investment was 10 cents per dollar of credit in 2016: about $65 million in net new state tax revenue against $667 million in film tax credits generated, a net state revenue loss of about $602 million. Local governments got another 11 cents per dollar, for a combined state and local return of 21 cents.",
+    "verified": true,
+    "caveat": "The figures are for tax year 2016. A December 2023 DOAA summary of a Georgia State University Fiscal Research Center study reported FY2024 credits of $762.8 million claimed (about $1.08 billion generated over the carryforward period) against $224.7 million in state revenue from the activity, but it did not state a per-dollar ratio."
   }
 }
