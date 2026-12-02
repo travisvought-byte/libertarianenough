@@ -4,8 +4,15 @@
   var Q=D.questions, N=Q.length;
   function parse(code){
     if(!code) return null; var m=/^(v\d+)\.([0-4]+)$/.exec(code);
-    if(!m||m[1]!==D.version||m[2].length!==N) return null;
-    return m[2].split('').map(Number);
+    if(!m) return null;
+    var a=m[2].split('').map(Number), up=(D.upgrade||{})[m[1]];
+    if(m[1]!==D.version&&up&&a.length===N-1){
+      var ids=Q.map(function(q){return q.id}), at=ids.indexOf(up.insert), from=ids.indexOf(up.copy);
+      if(at<0||from<0) return null;
+      a.splice(at,0,a[from<at?from:from-1]);
+    } else if(m[1]!==D.version) return null;
+    if(a.length!==N) return null;
+    return a;
   }
   function score(a){
     var dims={E:0,P:0,R:0,L:0,T:0,G:0,C:0,M:0,V:0,X:0}, tot={};
