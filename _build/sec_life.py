@@ -1,7 +1,7 @@
 """The real-life quiz: what you'd actually do, scored, explained and argued with. Pages: life/index.html and life/result.html."""
 import copy
 from core import page, e, ic, chart_svg, halo
-from quizdata import REFS
+from quizdata import REFS, QUESTIONS
 import lifedata as L
 
 MAIN = len(L.ORDER)
@@ -61,7 +61,7 @@ def play():
 
 <h2>Why this one is different</h2>
 <div class="grid">
-<div class="card">{ic("quiz")}<h3>The purity test asks what you think</h3><p>Agree or disagree with 40 statements. It's the easy version: everyone is a libertarian about things that never happen to them.</p><p><a href="../quiz.html">Take the purity test</a></p></div>
+<div class="card">{ic("quiz")}<h3>The purity test asks what you think</h3><p>Agree or disagree with {len(QUESTIONS)} statements. It's the easy version: everyone is a libertarian about things that never happen to them.</p><p><a href="../quiz.html">Take the purity test</a></p></div>
 <div class="card">{ic("handshake")}<h3>This one asks what you'd do</h3><p>Your neighbor, your cousin, your kid, your jury. Real choices cost something, and the cost is where your actual beliefs live.</p></div>
 <div class="card">{ic("scales")}<h3>Then it compares the two</h3><p>Take both and your result puts what you say and what you do on the same chart. The gap is usually the interesting part.</p></div>
 </div>

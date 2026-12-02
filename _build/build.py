@@ -48,6 +48,7 @@ def lastmods(paths):
 def main():
     js = {
         "version": quizdata.VERSION,
+        "upgrade": quizdata.UPGRADE,
         "answers": quizdata.ANSWERS,
         "hedge": quizdata.HEDGE,
         "verdicts": quizdata.VERDICTS,

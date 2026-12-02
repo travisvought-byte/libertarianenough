@@ -10,7 +10,10 @@ Dimensions
   V voluntaryist / agorist  X exclusion (only used to flag "liberty for my people only")
 """
 
-VERSION = "v1"
+VERSION = "v2"
+# v2 split "families and churches" into two statements. A v1 code is upgraded by
+# giving "churches" the same answer as "families", which scores exactly as v1 did.
+UPGRADE = {"v1": {"insert": "churches", "copy": "families"}}
 
 # trap: which answer the purity police want. "agree" or "disagree".
 QUESTIONS = [
@@ -45,7 +48,8 @@ QUESTIONS = [
          pass_="Even heroin. The purity committee nods solemnly.",
          fail="You legalized the drugs you like and kept the rest illegal. A bold and very common strategy."),
     dict(id="schools", t="Parents should be able to take their child's share of school funding to any school they choose.", w={"E": .8, "P": .4}),
-    dict(id="families", t="A free society needs strong families and churches to hold it together.", w={"T": 1.2, "E": .3}),
+    dict(id="families", t="A free society needs strong families to hold it together.", w={"T": .6, "E": .15}),
+    dict(id="churches", t="A free society needs strong churches to hold it together.", w={"T": .6, "E": .15}),
     dict(id="immigration", t="Peaceful people from other countries should be free to move here and work.", w={"P": 1, "L": .8, "T": -1.2}),
     dict(id="marriage", t="The government should get out of marriage entirely.", w={"P": .8, "R": .6},
          aside="That means no state marriage licenses. Couples, contracts and churches would handle it."),
