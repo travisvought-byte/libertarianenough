@@ -1,0 +1,262 @@
+{
+ "checked": "2026-12-07",
+ "list_source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf",
+ "list_note": "The FEC's list of state offices (updated October 2021) checked against each state's own campaign-finance office. Ten offices (AK, DE, DC, KS, LA, MA, MN, NJ, RI, SC) come from the office's own site, read December 7, 2026.",
+ "offices": {
+  "AL": {
+   "office": "Alabama Secretary of State, Elections Division",
+   "url": "https://www.sos.alabama.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "AK": {
+   "office": "Alaska Public Offices Commission",
+   "url": "https://apoc.doa.alaska.gov/filer-resources/campaign-disclosure/",
+   "source": "https://apoc.doa.alaska.gov/filer-resources/campaign-disclosure/"
+  },
+  "AZ": {
+   "office": "Arizona Secretary of State",
+   "url": "https://azsos.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "AR": {
+   "office": "Arkansas Secretary of State, Elections Division",
+   "url": "https://www.sos.arkansas.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "CA": {
+   "office": "California Secretary of State, Political Reform Division (Cal-Access)",
+   "url": "https://cal-access.sos.ca.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "CO": {
+   "office": "Colorado Secretary of State, Elections Division",
+   "url": "https://www.coloradosos.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "CT": {
+   "office": "Connecticut State Elections Enforcement Commission",
+   "url": "https://portal.ct.gov/seec",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "DE": {
+   "office": "Delaware Department of Elections, campaign finance",
+   "url": "https://elections.delaware.gov/",
+   "source": "https://elections.delaware.gov/candidates/campaignfinance/pdfs/Welcome_Packet.pdf"
+  },
+  "DC": {
+   "office": "DC Office of Campaign Finance",
+   "url": "https://ocf.dc.gov/",
+   "source": "https://ocf.dc.gov/service/register-candidate-committee-constituent-service-program-or-statehood-fund"
+  },
+  "FL": {
+   "office": "Florida Division of Elections",
+   "url": "https://dos.myflorida.com/elections",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "GA": {
+   "office": "Georgia Government Transparency and Campaign Finance Commission",
+   "url": "https://ethics.ga.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "HI": {
+   "office": "Hawaii Campaign Spending Commission",
+   "url": "http://ags.hawaii.gov/campaign/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "ID": {
+   "office": "Idaho Secretary of State, Elections Division",
+   "url": "https://sos.idaho.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "IL": {
+   "office": "Illinois State Board of Elections",
+   "url": "https://www.elections.il.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "IN": {
+   "office": "Indiana Election Division",
+   "url": "https://www.in.gov/sos/elections",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "IA": {
+   "office": "Iowa Ethics and Campaign Disclosure Board",
+   "url": "https://ethics.iowa.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "KS": {
+   "office": "Kansas Public Disclosure Commission",
+   "url": "https://kpdc.kansas.gov/",
+   "source": "https://kpdc.kansas.gov/"
+  },
+  "KY": {
+   "office": "Kentucky Registry of Election Finance",
+   "url": "https://kref.ky.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "LA": {
+   "office": "Louisiana Board of Ethics",
+   "url": "https://ethics.la.gov/campfinanforms",
+   "source": "https://ethics.la.gov/campfinanforms"
+  },
+  "ME": {
+   "office": "Maine Commission on Governmental Ethics and Election Practices",
+   "url": "https://www.maine.gov/ethics/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "MD": {
+   "office": "Maryland State Board of Elections",
+   "url": "https://www.elections.maryland.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "MA": {
+   "office": "Massachusetts Office of Campaign and Political Finance",
+   "url": "https://www.ocpf.us/",
+   "source": "https://www.mass.gov/doc/970-cmr-1-campaign-finance-activity/download"
+  },
+  "MI": {
+   "office": "Michigan Secretary of State, Bureau of Elections",
+   "url": "https://www.michigan.gov/sos",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "MN": {
+   "office": "Minnesota Campaign Finance Board",
+   "url": "https://cfb.mn.gov/",
+   "source": "https://cfb.mn.gov/filer-resources/complete-a-filing/campaign-finance-filings/registration/"
+  },
+  "MS": {
+   "office": "Mississippi Secretary of State",
+   "url": "https://www.sos.ms.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "MO": {
+   "office": "Missouri Ethics Commission",
+   "url": "https://www.mec.mo.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "MT": {
+   "office": "Montana Commissioner of Political Practices",
+   "url": "https://politicalpractices.mt.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "NE": {
+   "office": "Nebraska Accountability and Disclosure Commission",
+   "url": "https://nadc.nebraska.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "NV": {
+   "office": "Nevada Secretary of State",
+   "url": "https://www.nvsos.gov/sos",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "NH": {
+   "office": "New Hampshire Secretary of State",
+   "url": "https://sos.nh.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "NJ": {
+   "office": "New Jersey Election Law Enforcement Commission",
+   "url": "https://www.elec.nj.gov/",
+   "source": "https://www.elec.nj.gov/"
+  },
+  "NM": {
+   "office": "New Mexico Secretary of State",
+   "url": "https://www.sos.state.nm.us",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "NY": {
+   "office": "New York State Board of Elections",
+   "url": "https://www.elections.ny.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "NC": {
+   "office": "North Carolina State Board of Elections",
+   "url": "https://www.ncsbe.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "ND": {
+   "office": "North Dakota Secretary of State",
+   "url": "https://sos.nd.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "OH": {
+   "office": "Ohio Secretary of State, Elections Division",
+   "url": "https://www.sos.state.oh.us",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "OK": {
+   "office": "Oklahoma Ethics Commission",
+   "url": "https://www.ok.gov/ethics",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "OR": {
+   "office": "Oregon Secretary of State, Elections Division",
+   "url": "https://sos.oregon.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "PA": {
+   "office": "Pennsylvania Department of State, Bureau of Commissions, Elections and Legislation",
+   "url": "https://www.dos.pa.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "RI": {
+   "office": "Rhode Island Board of Elections",
+   "url": "https://elections.ri.gov/",
+   "source": "https://elections.ri.gov/sites/g/files/xkgbur756/files/2025-01/2025%20Campaign%20Finance%20Manual%20010825%20Readable.pdf"
+  },
+  "SC": {
+   "office": "South Carolina State Ethics Commission",
+   "url": "https://ethics.sc.gov/",
+   "source": "https://ethics.sc.gov/sites/ethics/files/Documents/User%20Guides/Electronic%20Filing%20Campaign%20Disclosure%20Registration%20User%20Guide%20V1%2001%2002.pdf"
+  },
+  "SD": {
+   "office": "South Dakota Secretary of State",
+   "url": "https://sdsos.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "TN": {
+   "office": "Tennessee Registry of Election Finance",
+   "url": "https://www.tn.gov/tref",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "TX": {
+   "office": "Texas Ethics Commission",
+   "url": "https://www.ethics.state.tx.us/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "UT": {
+   "office": "Utah Lieutenant Governor, Office of Elections",
+   "url": "https://ltgovernor.utah.gov/office-of-elections/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "VT": {
+   "office": "Vermont Secretary of State",
+   "url": "https://sos.vermont.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "VA": {
+   "office": "Virginia Department of Elections",
+   "url": "https://www.elections.virginia.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "WA": {
+   "office": "Washington Public Disclosure Commission",
+   "url": "https://www.pdc.wa.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "WV": {
+   "office": "West Virginia Secretary of State",
+   "url": "https://sos.wv.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "WI": {
+   "office": "Wisconsin Ethics Commission",
+   "url": "https://ethics.wi.gov",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  },
+  "WY": {
+   "office": "Wyoming Secretary of State, Elections Division",
+   "url": "https://sos.wyo.gov/",
+   "source": "https://www.fec.gov/resources/cms-content/documents/StateRecordsOffices.pdf"
+  }
+ }
+}

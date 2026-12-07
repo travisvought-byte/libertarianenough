@@ -76,10 +76,18 @@ def state_page(s, cs):
            else "<p>Not on the Libertarian National Committee's state affiliates page as of our last check.</p>")
     note = f'<div class="note"><p><b>Worth knowing:</b> {e(s["notes"])}</p></div>' if s.get("notes") else ""
     sw = SEXWORK.get(code, SEXWORK_DEFAULT)
-    extra = ""
-    if code in GAMING or code in BALLOT:
-        extra = "<h2>Organizing and fundraising notes</h2><ul class=\"facts\">" + "".join(
-            f"<li>{e(x)}</li>" for x in [BALLOT.get(code), GAMING.get(code)] if x) + '</ul><p><a href="../fundraise/index.html">The fundraising playbook</a></p>'
+    fo = data("finance-offices")["offices"].get(code)
+    notes = [x for x in [BALLOT.get(code), GAMING.get(code)] if x]
+    extra = f"<h2>Raise money in {e(s['name'])}</h2>"
+    if fo:
+        extra += (f"<p>Campaign-finance office: {ext(fo['url'], e(fo['office']))}. Read its guide for party committees before you raise a dollar: "
+                  f"when to register, who can give and how much, and when reports are due. "
+                  f'<a href="../fundraise/state-rules.html#{code.lower()}">What to look up there</a>.</p>')
+    if notes:
+        extra += '<ul class="facts">' + "".join(f"<li>{e(x)}</li>" for x in notes) + "</ul>"
+    extra += ('<p class="row"><a class="btn ghost small" href="../fundraise/index.html">The fundraising playbook</a>'
+              '<a class="btn ghost small" href="../fundraise/event-kits.html">Event kits</a>'
+              '<a class="btn ghost small" href="../fundraise/donate-page.html">A donate page</a></p>')
     own = ""
     if code == "OH":
         own = f'<p>Ohio has its own cannabis guide from the same builders: {ext("https://ohioweed.org", "OhioWeed.org")}.</p>'

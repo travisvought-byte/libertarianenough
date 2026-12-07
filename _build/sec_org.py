@@ -1,5 +1,5 @@
 """Organize and fundraise playbooks."""
-from core import page, e, ic, ext, sources, data
+from core import page, e, ic, ext, sources, data, mailto
 
 OC = [("Organize", "organize/index.html")]
 FC = [("Fundraise", "fundraise/index.html")]
@@ -13,7 +13,7 @@ def pts(topic_id, idx=None):
 
 def build():
     org_index(); structure(); meetings(); field(); candidates(); ballot(); messaging(); steal()
-    fund_index(); events(); small_dollar(); models(); rules()
+    fund_index(); events(); small_dollar(); models(); rules(); event_kits(); donate_page(); state_rules()
 
 
 def org_index():
@@ -246,6 +246,12 @@ def fund_index():
         ("rules.html", "scroll", "The rules", "Treasurers, FEC thresholds and why your state's rules come first."),
     ]
     ch = "".join(f'<a class="card cardlink" href="{h}">{ic(i)}<h3>{t}</h3><p>{d}</p></a>' for h, i, t, d in cards)
+    tools = [
+        ("event-kits.html", "clock", "Event kits", "A dinner and a cookout: ticket ladders, run-of-show and a sponsor sheet you can copy."),
+        ("donate-page.html", "wallet", "A donate page to paste in", "Accessible HTML for the site you already have, pointing at your own processor."),
+        ("state-rules.html", "map", "Your state's rules", "The campaign-finance office for every state and DC, and what to look up there first."),
+    ]
+    tl = "".join(f'<a class="card cardlink" href="{h}">{ic(i)}<h3>{t}</h3><p>{d}</p></a>' for h, i, t, d in tools)
     body = f"""
 <h2>How the money works</h2>
 <div class="grid">
@@ -253,12 +259,8 @@ def fund_index():
 <div class="card"><h3>We don't hand out money</h3><p>No national pot, no pass-through. Money raised in Ohio should be spent by Ohioans, and the same goes for every other state.</p></div>
 <div class="card"><h3>We give states the tools</h3><p>Playbooks, templates, event kits and website pieces, so each state affiliate can raise its own money, under its own state's rules, from its own people.</p></div>
 </div>
-<h2>What's coming</h2>
-<ul class="facts">
-<li>Event kits: a dinner and a cheap cookout, with ticket ladders, run-of-show and sponsor sheets.</li>
-<li>A paste-ready donate page for the site you already have, pointing at your own processor.</li>
-<li>A state-by-state sheet of the basic fundraising rules, starting with the states that ask first.</li>
-</ul>
+<h2>The tools</h2>
+<div class="grid">{tl}</div>
 <h2>The playbook</h2>
 <div class="grid">{ch}</div>
 <h2>The one-sentence version</h2>
@@ -267,6 +269,13 @@ def fund_index():
     page("fundraise/index.html", "How libertarian state affiliates can raise money", "How the money works at Libertarian Enough, and a fundraising playbook for state and county libertarian groups.",
          "Raise money in your own state", body, kicker="The fundraising playbook", lead="We don't take your money or hand it out. We show state affiliates how to raise their own.",
          crumbs=[("Fundraise", "")])
+
+
+def snip(sid, label, text, rows=10):
+    return (f'<div class="snip"><label for="{sid}">{label}</label>'
+            f'<textarea id="{sid}" rows="{rows}" readonly spellcheck="false">{e(text)}</textarea>'
+            f'<div class="row"><button type="button" class="btn ghost small" data-copy="{sid}" hidden>Copy</button>'
+            f'<span class="copied" id="{sid}-s" role="status"></span></div></div>')
 
 
 def events():
@@ -349,3 +358,186 @@ def rules():
 <p class="row"><a class="btn ghost" href="index.html">Back to fundraising</a></p>"""
     page("fundraise/rules.html", "Campaign finance basics for small party affiliates", "Treasurers, FEC registration thresholds for state and local parties, and why state law comes first.",
          "The rules", body, crumbs=FC + [("Rules", "")], wide=False)
+
+
+SPONSOR_SHEET = """[YOUR GROUP] [EVENT NAME]
+[Day, date] at [venue, city]
+
+What the money pays for: [one sentence, with a number. Example: "$3,000 prints the petitions we need to get on the ballot."]
+
+Sponsor levels
+- [Level 1 name], $[amount]: [number] tickets, your name on a table, a thank-you from the stage.
+- [Level 2 name], $[amount]: [number] tickets, a half-page in the program.
+- [Level 3 name], $[amount]: [number] tickets, your name in the program.
+
+Deadline to be in the program: [date]
+Reply to: [name, group email, group phone]
+
+Paid for by [committee name] ([website]).
+[If your state or the FEC requires other wording, put it here.]"""
+
+ROS = [
+    ("-60 min", "Setup: sign-in table, name tags, sponsor signs, mic check. One person owns the sign-in sheet all night."),
+    ("Doors", "Reception. Volunteers greet at the door and walk first-timers to someone they should meet."),
+    ("+30", "Seats. Chair welcomes everyone in two minutes or less and thanks the sponsors by name."),
+    ("+35", "Dinner served."),
+    ("+60", "The draw: your speaker, 15 to 20 minutes."),
+    ("+80", "The ask: one person, one number, one reason, under three minutes. Pledge cards on every table."),
+    ("+85", "Recognize candidates in the room, any party, by name only."),
+    ("+90", "Thank-you and the one next step: the date of the next meeting or the petition drive."),
+    ("Next day", "Thank every donor and sponsor by name. Log every ticket and gift with names and addresses."),
+]
+
+
+def event_kits():
+    rows = "".join(f'<tr><th scope="row">{e(t)}</th><td>{e(d)}</td></tr>' for t, d in ROS)
+    body = f"""
+<p>Two events a year carry most small groups: a dinner in the spring and a cheap cookout in the fall. Here's each one as a kit you can run with five volunteers. Why these two work is on <a href="events.html">Events and dinners</a>.</p>
+<div class="note"><p><b>Before you sell a ticket:</b> name a treasurer, and treat every ticket and sponsorship as a contribution until your state office's guide says otherwise. That means a name and address for every buyer. Find your office on <a href="state-rules.html">Your state's rules</a>.</p></div>
+
+<h2>The dinner kit</h2>
+<h3>The ticket ladder</h3>
+<p>Price from your costs, not from what the big parties charge. Get the venue's per-plate price first, then build up.</p>
+<ol class="facts">
+<li><b>Single ticket:</b> about twice the per-plate cost, so every seat pays for itself and one more.</li>
+<li><b>Table of eight or ten:</b> a small break for a table captain who fills it. Ten captains fill a 100-seat room.</li>
+<li><b>Two or three sponsor levels:</b> each one includes tickets, so a sponsor never pays twice. The perks are recognition, not access: a name on a table, a line in the program, thanks from the stage.</li>
+<li><b>Student or first-timer seats:</b> a few at cost, so the room isn't only the people who already agree.</li>
+</ol>
+<h3>Twelve weeks out to the day after</h3>
+<ul class="facts">
+<li><b>12 weeks:</b> book the venue and the speaker. Pick the one number the night has to raise and what it pays for.</li>
+<li><b>10 weeks:</b> recruit table captains. Send the sponsor sheet to everyone who gave last year.</li>
+<li><b>6 weeks:</b> tickets on sale on your own processor. One link, on every page you run.</li>
+<li><b>2 weeks:</b> program to print. Final headcount to the venue.</li>
+<li><b>The night:</b> the run-of-show below.</li>
+<li><b>The next day:</b> thank-yous, the books, and a post with what the night raised and what it will do.</li>
+</ul>
+<h3>Run-of-show</h3>
+<div class="tablewrap"><table><caption>A three-hour dinner, timed from when the doors open</caption>
+<thead><tr><th scope="col">When</th><th scope="col">What happens</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h3>The sponsor sheet</h3>
+<p>Copy it, fill in the brackets, and send it as a one-page PDF or in the body of an email.</p>
+{snip("sponsor-sheet", "Sponsor sheet template", SPONSOR_SHEET, rows=16)}
+
+<h2>The cookout kit</h2>
+<ul class="facts">
+<li><b>Cheap or free to get in.</b> Charge for the food at cost, or ask for a small suggested donation at the gate. The point is the crowd, not the take.</li>
+<li><b>Invite every candidate on your county's ballot, any party.</b> Give each one two minutes at the mic. The group that hosts the event everyone attends is the group everyone calls back.</li>
+<li><b>Sign-in sheet at the gate.</b> Name, email, and a box for "I'll help." That list is next spring's dinner.</li>
+<li><b>One ask, late in the day.</b> One number, one reason, a jar and a donate link on a sign.</li>
+<li><b>No raffles or 50/50s unless a licensed charity runs them.</b> Games of chance are usually licensed to charities, and some states bar parties outright. See <a href="models.html">partnering with a charity</a>.</li>
+<li><b>Check the venue.</b> A public park may need a permit for a political event or for food. Call the parks office before you print a flyer.</li>
+</ul>
+<h3>The cookout checklist</h3>
+<ol class="facts">
+<li>Date and place, with a rain plan.</li>
+<li>Grill crew, gate crew, cleanup crew: two people each.</li>
+<li>Invitations to every candidate on the ballot, sent the same day, with the same wording.</li>
+<li>Sign-in sheet, pens, a donate sign with your own link, a receipt book for cash.</li>
+<li>The next-day thank-you to everyone who signed in.</li>
+</ol>
+<p class="row"><a class="btn ghost" href="index.html">Back to fundraising</a><a class="btn gold" href="donate-page.html">Get a donate page</a></p>"""
+    page("fundraise/event-kits.html", "Event kits for libertarian groups: a dinner and a cookout",
+         "A fundraising dinner kit with a ticket ladder, run-of-show and sponsor sheet, and a cheap cookout kit for state and county libertarian groups.",
+         "Event kits", body, crumbs=FC + [("Event kits", "")], scripts=("assets/copy.js",), wide=False)
+
+
+DONATE_HTML = """<section class="donate" aria-labelledby="donate-h">
+  <h2 id="donate-h">Help us [WHAT THE MONEY DOES]</h2>
+  <p>We need $[GOAL] by [DATE] to [ONE SENTENCE: what it pays for].</p>
+  <p><strong>$[RAISED] raised of $[GOAL].</strong></p>
+  <p>
+    <a class="donate-btn" href="[LINK TO YOUR PROCESSOR'S MONTHLY FORM]">Give $10 a month</a>
+    <a class="donate-btn" href="[LINK TO YOUR PROCESSOR'S ONE-TIME FORM]">Give once</a>
+  </p>
+  <p>Last time, your gifts [WHAT THE LAST CAMPAIGN PAID FOR, WITH A NUMBER].</p>
+  <p class="donate-fine">
+    Paid for by [COMMITTEE NAME] ([WEBSITE]) and not authorized by any candidate or candidate's committee.
+    Contributions to [COMMITTEE NAME] are not tax deductible.
+    [IF YOU RAISE FOR FEDERAL RACES: Federal law requires us to use our best efforts to collect and report the name, mailing address, occupation and name of employer of individuals whose contributions exceed $200 in a calendar year.]
+    [ANY WORDING YOUR STATE REQUIRES.]
+  </p>
+</section>
+<style>
+.donate{max-width:40rem;padding:1.25rem;border:2px solid #1a1a1a;border-radius:8px}
+.donate-btn{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.75rem 1.25rem;background:#1a1a1a;color:#fff;
+  font-weight:700;text-decoration:none;border-radius:6px}
+.donate-btn:hover,.donate-btn:focus{background:#000;outline:3px solid #f2b705;outline-offset:2px}
+.donate-fine{font-size:.875rem;color:#333}
+</style>"""
+
+THANKS = """Subject: Thank you, [FIRST NAME]
+
+[FIRST NAME],
+
+Thank you for your $[AMOUNT] gift to [GROUP]. It goes straight to [WHAT IT PAYS FOR].
+
+We'll write again by [DATE] to show you what it did.
+
+[YOUR NAME]
+[YOUR ROLE], [GROUP]
+
+[COMMITTEE NAME] is not a charity, and gifts are not tax deductible."""
+
+
+def donate_page():
+    body = f"""
+<p>Your group needs one place to give, on the site you already have, that works on a phone and with a screen reader. Copy the block below into your site, fill in the brackets, and point the two buttons at your own payment processor's forms. We never touch the money.</p>
+<h2>Before you paste it</h2>
+<ol class="facts">
+<li><b>Pick a processor your state allows.</b> Party committees can usually use any processor that records each donor's name and address, but read your state office's guide first. Your office is on <a href="state-rules.html">Your state's rules</a>.</li>
+<li><b>Make two forms on it:</b> a monthly form with $10 picked by default, and a one-time form. Ask for name, address, and, if you raise for federal races, occupation and employer.</li>
+<li><b>Pick one goal, one date and one reason.</b> That's the headline. See <a href="small-dollar.html">Small-dollar and recurring</a>.</li>
+</ol>
+
+<h2>The donate block</h2>
+<p>Plain HTML, no scripts, no tracking. It works in any site builder that takes an HTML or embed block. The colors meet WCAG AA contrast; if you change them, check yours with a contrast checker.</p>
+{snip("donate-html", "Donate block HTML", DONATE_HTML, rows=22)}
+
+<h2>The fine print, and where it comes from</h2>
+<ul class="facts">
+<li><b>"Paid for by" line.</b> The FEC's model notice for a party's fundraising page reads: "Paid for by the XYZ State Party Committee (www.XYZ.org) and not authorized by any candidate or candidate's committee." Most states have their own disclaimer rule too. {sources(["https://www.fec.gov/help-candidates-and-committees/making-disbursements-political-party/fundraising-notices-party/"])}</li>
+<li><b>"Not tax deductible."</b> Political committees whose gross annual receipts are normally over $100,000 must say so in every solicitation, under the tax code. Smaller groups should say it anyway: it saves a donor a mistake on their taxes. {sources(["https://www.fec.gov/help-candidates-and-committees/making-disbursements-political-party/fundraising-notices-party/"])}</li>
+<li><b>Best-efforts notice.</b> If you raise money for federal races, you must ask for the name, mailing address, occupation and employer of anyone whose gifts top $200 in a calendar year, and your ask has to say that federal law requires you to. The bracketed sentence in the block is the FEC's own example wording. Delete it if you raise only for state and local races. {sources(["https://www.fec.gov/help-candidates-and-committees/best-efforts-document-receipts/"])}</li>
+</ul>
+
+<h2>The thank-you</h2>
+<p>Send it within a day, from a person, not a "no-reply" address.</p>
+{snip("thanks-email", "Thank-you email template", THANKS, rows=14)}
+<p class="row"><a class="btn ghost" href="index.html">Back to fundraising</a><a class="btn gold" href="state-rules.html">Find your state's rules</a></p>"""
+    page("fundraise/donate-page.html", "A donate page for your libertarian group's website",
+         "Copy-paste, accessible donate block for a state or county libertarian group's own site, with the FEC's disclaimer and best-efforts wording and a thank-you template.",
+         "A donate page to paste in", body, crumbs=FC + [("Donate page", "")], scripts=("assets/copy.js",), wide=False)
+
+
+def state_rules():
+    from sec_states import slug
+    fo = data("finance-offices")
+    names = {s["code"]: s["name"] for s in data("states")["states"]}
+    rows = []
+    for code in sorted(fo["offices"], key=lambda c: names[c]):
+        o = fo["offices"][code]
+        rows.append(f'<tr id="{code.lower()}"><th scope="row"><a href="../states/{slug(names[code])}.html">{e(names[code])}</a></th>'
+                    f'<td>{ext(o["url"], e(o["office"]))}</td><td>{sources([o["source"]], "Source")}</td></tr>')
+    body = f"""
+<p>Campaign-finance law for state and local parties is state law, and it differs a lot from state to state. So the first job for any treasurer is to find the state's office and read its guide for party committees. Here's the office for every state and DC.</p>
+<h2>What to look up first</h2>
+<ol class="facts">
+<li><b>When you have to register.</b> Many states set a dollar amount raised or spent. Some say "before you raise anything."</li>
+<li><b>Who can give, and how much.</b> Contribution limits, and whether businesses, unions or other committees can give at all.</li>
+<li><b>What you have to record.</b> Usually every donor's name and address, and occupation and employer above a set amount.</li>
+<li><b>When reports are due.</b> Put every deadline for the year on the calendar in January.</li>
+<li><b>Disclaimer wording.</b> What has to be on flyers, signs, ads and your donate page.</li>
+<li><b>Electronic filing.</b> Whether you file online, and how to get a login.</li>
+</ol>
+<p>If your group will spend on federal races, the FEC's rules apply on top of the state's. See <a href="rules.html">The rules</a>.</p>
+<h2>Every state's office</h2>
+<div class="tablewrap"><table><caption>State campaign-finance offices, checked {e(fo["checked"])}</caption>
+<thead><tr><th scope="col">State</th><th scope="col">Campaign-finance office</th><th scope="col">Where we found it</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>
+<p class="src">{e(fo["list_note"])} {sources([fo["list_source"]], "List")}</p>
+<p>Found an office that moved or a dead link? Tell us at {mailto("State finance office correction")} and we'll fix it.</p>
+<p class="row"><a class="btn ghost" href="index.html">Back to fundraising</a><a class="btn gold" href="donate-page.html">Get a donate page</a></p>"""
+    page("fundraise/state-rules.html", "Campaign-finance offices for every state, for libertarian groups",
+         "The campaign-finance office for every state and DC, and what a libertarian state or county party treasurer should look up first.",
+         "Your state's rules", body, crumbs=FC + [("State rules", "")], wide=False)
