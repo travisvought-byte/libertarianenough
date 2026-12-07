@@ -91,13 +91,21 @@
   "date": "2026-11-29",
   "key": "6b40a48531a3fe5a"
  },
+ "fundraise/donate-page.html": {
+  "date": "2026-12-07",
+  "key": "98483ef8bf953f37"
+ },
+ "fundraise/event-kits.html": {
+  "date": "2026-12-07",
+  "key": "4a46bf14ecd9ace4"
+ },
  "fundraise/events.html": {
   "date": "2026-11-29",
   "key": "7bb1a89050c685c7"
  },
  "fundraise/index.html": {
-  "date": "2026-11-29",
-  "key": "9ba11ea08c46f8d1"
+  "date": "2026-12-07",
+  "key": "762aa7f63fcc675e"
  },
  "fundraise/models.html": {
   "date": "2026-11-29",
@@ -110,6 +118,10 @@
  "fundraise/small-dollar.html": {
   "date": "2026-11-29",
   "key": "3d50cff36627c740"
+ },
+ "fundraise/state-rules.html": {
+  "date": "2026-12-07",
+  "key": "9e80b5bd93250217"
  },
  "index.html": {
   "date": "2026-12-06",
@@ -228,212 +240,212 @@
   "key": "3f3b103fbbf92425"
  },
  "states/alabama.html": {
-  "date": "2026-11-29",
-  "key": "9b3c201515473217"
+  "date": "2026-12-07",
+  "key": "da6556e932159f1e"
  },
  "states/alaska.html": {
-  "date": "2026-11-29",
-  "key": "7e5df2894dd7f665"
+  "date": "2026-12-07",
+  "key": "d25bf62db3092ab4"
  },
  "states/arizona.html": {
-  "date": "2026-11-29",
-  "key": "c7968bd6e0b2e964"
+  "date": "2026-12-07",
+  "key": "d8b07ec746a52673"
  },
  "states/arkansas.html": {
-  "date": "2026-11-29",
-  "key": "7b838c999bac9d85"
+  "date": "2026-12-07",
+  "key": "d9ba9fa407f029e6"
  },
  "states/california.html": {
-  "date": "2026-11-29",
-  "key": "77c08d4495203062"
+  "date": "2026-12-07",
+  "key": "c1d772c3b50bb813"
  },
  "states/colorado.html": {
-  "date": "2026-11-29",
-  "key": "36d22eea0016c543"
+  "date": "2026-12-07",
+  "key": "7bdd1d8705e473a3"
  },
  "states/connecticut.html": {
-  "date": "2026-11-29",
-  "key": "6d23e1ff9002a69a"
+  "date": "2026-12-07",
+  "key": "4d2de5de9ae4d0e2"
  },
  "states/delaware.html": {
-  "date": "2026-11-29",
-  "key": "415e712d08dbaa04"
+  "date": "2026-12-07",
+  "key": "a1bea328656caa7e"
  },
  "states/district-of-columbia.html": {
-  "date": "2026-11-29",
-  "key": "1e010e281e27fee0"
+  "date": "2026-12-07",
+  "key": "3979b90ceae643b7"
  },
  "states/florida.html": {
-  "date": "2026-11-29",
-  "key": "bdbd55494e2c3356"
+  "date": "2026-12-07",
+  "key": "4ab015e87f4ea31a"
  },
  "states/georgia.html": {
-  "date": "2026-11-29",
-  "key": "8f4c8c6f712f4768"
+  "date": "2026-12-07",
+  "key": "38b761aef83dad76"
  },
  "states/hawaii.html": {
-  "date": "2026-11-29",
-  "key": "636e8b09e9359e21"
+  "date": "2026-12-07",
+  "key": "60b18fb10a452d25"
  },
  "states/idaho.html": {
-  "date": "2026-11-29",
-  "key": "b604f601dacb94ac"
+  "date": "2026-12-07",
+  "key": "083fe8b414a8998b"
  },
  "states/illinois.html": {
-  "date": "2026-11-29",
-  "key": "6afd790a847304eb"
+  "date": "2026-12-07",
+  "key": "8065b017aba46817"
  },
  "states/index.html": {
   "date": "2026-11-29",
   "key": "47255988d2ac58a8"
  },
  "states/indiana.html": {
-  "date": "2026-11-29",
-  "key": "6129fecb2cbe1654"
+  "date": "2026-12-07",
+  "key": "541da9ff840e84bc"
  },
  "states/iowa.html": {
-  "date": "2026-11-29",
-  "key": "96f1e5584572979d"
+  "date": "2026-12-07",
+  "key": "e8652b485174e7c4"
  },
  "states/kansas.html": {
-  "date": "2026-11-29",
-  "key": "31e3698741a9d586"
+  "date": "2026-12-07",
+  "key": "7c1f2ec711282fdd"
  },
  "states/kentucky.html": {
-  "date": "2026-11-29",
-  "key": "b0ff8d7c608d7880"
+  "date": "2026-12-07",
+  "key": "a9937ce98f4e3271"
  },
  "states/louisiana.html": {
-  "date": "2026-11-29",
-  "key": "513f1376ed5bf8e4"
+  "date": "2026-12-07",
+  "key": "81307b31b6292c49"
  },
  "states/maine.html": {
-  "date": "2026-11-29",
-  "key": "c7568f375afb8155"
+  "date": "2026-12-07",
+  "key": "c5bc9d16f8759fde"
  },
  "states/maryland.html": {
-  "date": "2026-11-29",
-  "key": "4e598a572cc7b9ad"
+  "date": "2026-12-07",
+  "key": "c86d26764d898964"
  },
  "states/massachusetts.html": {
-  "date": "2026-11-29",
-  "key": "bf642925c4d509ed"
+  "date": "2026-12-07",
+  "key": "08edce78134741d8"
  },
  "states/michigan.html": {
-  "date": "2026-11-29",
-  "key": "acd7354a272b2b5b"
+  "date": "2026-12-07",
+  "key": "2e1d8e7d349564dd"
  },
  "states/minnesota.html": {
-  "date": "2026-11-29",
-  "key": "c30497aae26769e5"
+  "date": "2026-12-07",
+  "key": "9aa3e83c8dbf3eed"
  },
  "states/mississippi.html": {
-  "date": "2026-11-29",
-  "key": "0c0c646a32a4096a"
+  "date": "2026-12-07",
+  "key": "d6550eb7f65ad7bd"
  },
  "states/missouri.html": {
-  "date": "2026-11-29",
-  "key": "cfce7714d32dc1d0"
+  "date": "2026-12-07",
+  "key": "8716f64c2cbd6771"
  },
  "states/montana.html": {
-  "date": "2026-11-29",
-  "key": "649d7ecff934c700"
+  "date": "2026-12-07",
+  "key": "451455e37dd37eed"
  },
  "states/nebraska.html": {
-  "date": "2026-11-29",
-  "key": "a82013c0bd4509d4"
+  "date": "2026-12-07",
+  "key": "49c04a8ea4b50262"
  },
  "states/nevada.html": {
-  "date": "2026-11-29",
-  "key": "470b7a22974de381"
+  "date": "2026-12-07",
+  "key": "3ad9c543613703c2"
  },
  "states/new-hampshire.html": {
-  "date": "2026-11-29",
-  "key": "a5ba7c7640e677b1"
+  "date": "2026-12-07",
+  "key": "8c660ec13fe74677"
  },
  "states/new-jersey.html": {
-  "date": "2026-11-29",
-  "key": "2543fed7842b746a"
+  "date": "2026-12-07",
+  "key": "ea01e899702ae74e"
  },
  "states/new-mexico.html": {
-  "date": "2026-11-29",
-  "key": "bc87118deb5c5f51"
+  "date": "2026-12-07",
+  "key": "8612fed8d1683d10"
  },
  "states/new-york.html": {
-  "date": "2026-11-29",
-  "key": "540c9d554d22862b"
+  "date": "2026-12-07",
+  "key": "ae9ffe35ba95b816"
  },
  "states/north-carolina.html": {
-  "date": "2026-11-29",
-  "key": "3a6c5276dbd8707b"
+  "date": "2026-12-07",
+  "key": "38862d021e2a5fe8"
  },
  "states/north-dakota.html": {
-  "date": "2026-11-29",
-  "key": "22d32baf0b9b640d"
+  "date": "2026-12-07",
+  "key": "0a61f8f1eadf2cfc"
  },
  "states/ohio.html": {
-  "date": "2026-11-29",
-  "key": "cd15d9c5c0def022"
+  "date": "2026-12-07",
+  "key": "0602b70e8fa3cec4"
  },
  "states/oklahoma.html": {
-  "date": "2026-11-29",
-  "key": "dab818b9a03bcd50"
+  "date": "2026-12-07",
+  "key": "93b3d582a485d673"
  },
  "states/oregon.html": {
-  "date": "2026-11-29",
-  "key": "7e5b4b8e8647ff3e"
+  "date": "2026-12-07",
+  "key": "35e8627ed6cc6bec"
  },
  "states/pennsylvania.html": {
-  "date": "2026-11-29",
-  "key": "5bb662e806f4bff5"
+  "date": "2026-12-07",
+  "key": "97c4767843be5931"
  },
  "states/rhode-island.html": {
-  "date": "2026-11-29",
-  "key": "5306b8f941d64822"
+  "date": "2026-12-07",
+  "key": "35dbbbcd4eb53e35"
  },
  "states/south-carolina.html": {
-  "date": "2026-11-29",
-  "key": "122a29940c3d7dbc"
+  "date": "2026-12-07",
+  "key": "7aa945da9baef2de"
  },
  "states/south-dakota.html": {
-  "date": "2026-11-29",
-  "key": "3518eb089aeafdbe"
+  "date": "2026-12-07",
+  "key": "926b21883c381346"
  },
  "states/tennessee.html": {
-  "date": "2026-11-29",
-  "key": "3d76eb5a16db4ecd"
+  "date": "2026-12-07",
+  "key": "44f2c6390e5bd078"
  },
  "states/texas.html": {
-  "date": "2026-11-29",
-  "key": "91fe7cc6a894d752"
+  "date": "2026-12-07",
+  "key": "c3a19f4b0220a4f6"
  },
  "states/utah.html": {
-  "date": "2026-11-29",
-  "key": "4214c17aec6b41b4"
+  "date": "2026-12-07",
+  "key": "163c7cc28123cf7a"
  },
  "states/vermont.html": {
-  "date": "2026-11-29",
-  "key": "3ca4b975adffd344"
+  "date": "2026-12-07",
+  "key": "f8462063c3b4deed"
  },
  "states/virginia.html": {
-  "date": "2026-11-29",
-  "key": "5b9dc1832e424c8d"
+  "date": "2026-12-07",
+  "key": "9f9e46962b5477e6"
  },
  "states/washington.html": {
-  "date": "2026-11-29",
-  "key": "aa86a6829b0c3dfa"
+  "date": "2026-12-07",
+  "key": "79606aabd0a4e3d7"
  },
  "states/west-virginia.html": {
-  "date": "2026-11-29",
-  "key": "33d1912cafcbd729"
+  "date": "2026-12-07",
+  "key": "e8c983b0cf636ab8"
  },
  "states/wisconsin.html": {
-  "date": "2026-11-29",
-  "key": "1a0061754f50e2b3"
+  "date": "2026-12-07",
+  "key": "11f612eadaef4dfe"
  },
  "states/wyoming.html": {
-  "date": "2026-11-29",
-  "key": "c87eba71b317d547"
+  "date": "2026-12-07",
+  "key": "c14c46019e2585ff"
  },
  "traps.html": {
   "date": "2026-11-29",

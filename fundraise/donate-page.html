@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A donate page for your libertarian group&#x27;s website | Libertarian Enough</title>
+<meta name="description" content="Copy-paste, accessible donate block for a state or county libertarian group&#x27;s own site, with the FEC&#x27;s disclaimer and best-efforts wording and a thank-you template.">
+<link rel="canonical" href="https://libertarianenough.org/fundraise/donate-page.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Libertarian Enough"><meta property="og:title" content="A donate page for your libertarian group&#x27;s website | Libertarian Enough"><meta property="og:description" content="Copy-paste, accessible donate block for a state or county libertarian group&#x27;s own site, with the FEC&#x27;s disclaimer and best-efforts wording and a thank-you template."><meta property="og:url" content="https://libertarianenough.org/fundraise/donate-page.html"><meta property="og:image" content="https://libertarianenough.org/assets/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#1f2a44">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Libertarian Enough", "item": "https://libertarianenough.org/"}, {"@type": "ListItem", "position": 2, "name": "Fundraise", "item": "https://libertarianenough.org/fundraise/index.html"}, {"@type": "ListItem", "position": 3, "name": "Donate page", "item": "https://libertarianenough.org/fundraise/donate-page.html"}]}</script><meta name="google-adsense-account" content="ca-pub-9220804879239310"><script>(window.adsbygoogle=window.adsbygoogle||[]).requestNonPersonalizedAds=1;</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9220804879239310" crossorigin="anonymous"></script><script>window.goatcounter={path:function(){return "/libertarianenough.org"+location.pathname},referrer:function(){try{var u=new URL(document.referrer);return u.origin+u.pathname}catch(e){return ""}}};</script><script data-goatcounter="https://vhg-guide.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="in"><a class="brand" href="../index.html"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="../assets/icons.svg#porcupine"/></svg><span>Libertarian Enough</span></a>
+<nav class="main" aria-label="Main"><a href="../quiz.html">Quiz</a><a href="../learn/index.html">Learn</a><a href="../plan/index.html">Plan</a><a href="../causes/index.html">Causes</a><a href="../organize/index.html">Organize</a><a href="../fundraise/index.html" aria-current="page">Fundraise</a><a href="../states/index.html">States</a><a href="../website-help.html">Website help</a></nav></div></header>
+<main id="main" class="narrow"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Libertarian Enough</a> / <a href="../fundraise/index.html">Fundraise</a> / <span aria-current="page">Donate page</span></nav><h1>A donate page to paste in</h1>
+
+<p>Your group needs one place to give, on the site you already have, that works on a phone and with a screen reader. Copy the block below into your site, fill in the brackets, and point the two buttons at your own payment processor's forms. We never touch the money.</p>
+<h2>Before you paste it</h2>
+<ol class="facts">
+<li><b>Pick a processor your state allows.</b> Party committees can usually use any processor that records each donor's name and address, but read your state office's guide first. Your office is on <a href="state-rules.html">Your state's rules</a>.</li>
+<li><b>Make two forms on it:</b> a monthly form with $10 picked by default, and a one-time form. Ask for name, address, and, if you raise for federal races, occupation and employer.</li>
+<li><b>Pick one goal, one date and one reason.</b> That's the headline. See <a href="small-dollar.html">Small-dollar and recurring</a>.</li>
+</ol>
+
+<h2>The donate block</h2>
+<p>Plain HTML, no scripts, no tracking. It works in any site builder that takes an HTML or embed block. The colors meet WCAG AA contrast; if you change them, check yours with a contrast checker.</p>
+<div class="snip"><label for="donate-html">Donate block HTML</label><textarea id="donate-html" rows="22" readonly spellcheck="false">&lt;section class=&quot;donate&quot; aria-labelledby=&quot;donate-h&quot;&gt;
+  &lt;h2 id=&quot;donate-h&quot;&gt;Help us [WHAT THE MONEY DOES]&lt;/h2&gt;
+  &lt;p&gt;We need $[GOAL] by [DATE] to [ONE SENTENCE: what it pays for].&lt;/p&gt;
+  &lt;p&gt;&lt;strong&gt;$[RAISED] raised of $[GOAL].&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;
+    &lt;a class=&quot;donate-btn&quot; href=&quot;[LINK TO YOUR PROCESSOR&#x27;S MONTHLY FORM]&quot;&gt;Give $10 a month&lt;/a&gt;
+    &lt;a class=&quot;donate-btn&quot; href=&quot;[LINK TO YOUR PROCESSOR&#x27;S ONE-TIME FORM]&quot;&gt;Give once&lt;/a&gt;
+  &lt;/p&gt;
+  &lt;p&gt;Last time, your gifts [WHAT THE LAST CAMPAIGN PAID FOR, WITH A NUMBER].&lt;/p&gt;
+  &lt;p class=&quot;donate-fine&quot;&gt;
+    Paid for by [COMMITTEE NAME] ([WEBSITE]) and not authorized by any candidate or candidate&#x27;s committee.
+    Contributions to [COMMITTEE NAME] are not tax deductible.
+    [IF YOU RAISE FOR FEDERAL RACES: Federal law requires us to use our best efforts to collect and report the name, mailing address, occupation and name of employer of individuals whose contributions exceed $200 in a calendar year.]
+    [ANY WORDING YOUR STATE REQUIRES.]
+  &lt;/p&gt;
+&lt;/section&gt;
+&lt;style&gt;
+.donate{max-width:40rem;padding:1.25rem;border:2px solid #1a1a1a;border-radius:8px}
+.donate-btn{display:inline-block;margin:.25rem .5rem .25rem 0;padding:.75rem 1.25rem;background:#1a1a1a;color:#fff;
+  font-weight:700;text-decoration:none;border-radius:6px}
+.donate-btn:hover,.donate-btn:focus{background:#000;outline:3px solid #f2b705;outline-offset:2px}
+.donate-fine{font-size:.875rem;color:#333}
+&lt;/style&gt;</textarea><div class="row"><button type="button" class="btn ghost small" data-copy="donate-html" hidden>Copy</button><span class="copied" id="donate-html-s" role="status"></span></div></div>
+
+<h2>The fine print, and where it comes from</h2>
+<ul class="facts">
+<li><b>"Paid for by" line.</b> The FEC's model notice for a party's fundraising page reads: "Paid for by the XYZ State Party Committee (www.XYZ.org) and not authorized by any candidate or candidate's committee." Most states have their own disclaimer rule too. <span class="src">Source: <a href="https://www.fec.gov/help-candidates-and-committees/making-disbursements-political-party/fundraising-notices-party/" rel="noopener" target="_blank">FEC<span class="sr"> (opens in a new tab)</span></a></span></li>
+<li><b>"Not tax deductible."</b> Political committees whose gross annual receipts are normally over $100,000 must say so in every solicitation, under the tax code. Smaller groups should say it anyway: it saves a donor a mistake on their taxes. <span class="src">Source: <a href="https://www.fec.gov/help-candidates-and-committees/making-disbursements-political-party/fundraising-notices-party/" rel="noopener" target="_blank">FEC<span class="sr"> (opens in a new tab)</span></a></span></li>
+<li><b>Best-efforts notice.</b> If you raise money for federal races, you must ask for the name, mailing address, occupation and employer of anyone whose gifts top $200 in a calendar year, and your ask has to say that federal law requires you to. The bracketed sentence in the block is the FEC's own example wording. Delete it if you raise only for state and local races. <span class="src">Source: <a href="https://www.fec.gov/help-candidates-and-committees/best-efforts-document-receipts/" rel="noopener" target="_blank">FEC<span class="sr"> (opens in a new tab)</span></a></span></li>
+</ul>
+
+<h2>The thank-you</h2>
+<p>Send it within a day, from a person, not a "no-reply" address.</p>
+<div class="snip"><label for="thanks-email">Thank-you email template</label><textarea id="thanks-email" rows="14" readonly spellcheck="false">Subject: Thank you, [FIRST NAME]
+
+[FIRST NAME],
+
+Thank you for your $[AMOUNT] gift to [GROUP]. It goes straight to [WHAT IT PAYS FOR].
+
+We&#x27;ll write again by [DATE] to show you what it did.
+
+[YOUR NAME]
+[YOUR ROLE], [GROUP]
+
+[COMMITTEE NAME] is not a charity, and gifts are not tax deductible.</textarea><div class="row"><button type="button" class="btn ghost small" data-copy="thanks-email" hidden>Copy</button><span class="copied" id="thanks-email-s" role="status"></span></div></div>
+<p class="row"><a class="btn ghost" href="index.html">Back to fundraising</a><a class="btn gold" href="state-rules.html">Find your state's rules</a></p>
+<section class="email-signup" aria-labelledby="es-title" style="max-width:640px;margin:2rem auto;padding:1.25rem;border:2px solid #2f4f7f;border-radius:12px;background:#f6f8fc;color:#1b2430"><h2 id="es-title" style="margin:0 0 .4rem;font-size:1.35rem"><span aria-hidden="true">✉️</span> Get one short email a month</h2><p id="es-desc" style="margin:0 0 .75rem">What's new on Libertarian Enough, once a month. Free, and you can unsubscribe any time.</p><form action="https://app.kit.com/forms/10257132/subscriptions" method="post" data-email-signup style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center"><label for="es-email" style="flex-basis:100%;font-weight:600">Email address</label><input id="es-email" name="email_address" type="email" autocomplete="email" required aria-describedby="es-desc es-status" style="flex:1 1 14rem;min-height:44px;padding:.5rem .75rem;font-size:1rem;border:2px solid #4a5568;border-radius:8px;color:#1b2430;background:#fff"><button type="submit" style="min-height:44px;padding:.5rem 1.25rem;font-size:1rem;font-weight:600;border:0;border-radius:8px;background:#2f4f7f;color:#fff;cursor:pointer">Sign up</button><p id="es-status" role="status" aria-live="polite" style="flex-basis:100%;margin:0;min-height:1.25em"></p></form></section><script src="../assets/email-signup.js" defer></script>
+</main>
+<footer class="site"><div class="in"><div class="cols">
+<div><p><b>Libertarian Enough</b> is an independent libertarian organizing project. It is not a political party and is not affiliated with the Libertarian National Committee or any state party.</p>
+<p>Made in Ohio by <a href="https://travisvought.com/">Travis Vought</a>, author of <a href="../book.html">The Asymmetric Libertarian</a>. Every jab here is aimed from inside the tent.</p></div>
+<div><p><b>The site</b></p><ul><li><a href="../quiz.html">Take the quiz</a></li><li><a href="../life/index.html">What would you actually do?</a></li><li><a href="../convention/index.html">Convention guide</a></li><li><a href="../rpg/index.html">Herding Porcupines, the game</a></li><li><a href="../statehouse/index.html">Statehouse, the governing game</a></li><li><a href="../ai/index.html">The AI bias test</a></li><li><a href="../plan/index.html">The plan</a></li><li><a href="../spectrum.html">The spectrum</a></li><li><a href="../traps.html">Purity traps</a></li><li><a href="../types/index.html">All 15 types</a></li><li><a href="../book.html">The book</a></li></ul></div>
+<div><p><b>About</b></p><ul><li><a href="../about.html">About, scoring and privacy</a></li><li><a href="../about.html#sources">Sources and data</a></li><li><a href="../website-help.html">Website help</a></li><li><a href="https://github.com/travisvought-byte/libertarianenough" rel="noopener" target="_blank">Code on GitHub<span class="sr"> (opens in a new tab)</span></a></li></ul></div>
+<div><p><b>Related</b></p><ul><li><a href="https://the-reefer.com/">The Reefer</a>: cannabis law in every state</li><li><a href="https://abuseofoffice.org/">Abuse of Office</a>: public officials who broke the public's trust</li></ul></div>
+</div><p>Facts checked November 26, 2026. Quiz answers never leave your browser.</p></div></footer>
+<script src="../assets/copy.js"></script>
+</body></html>
