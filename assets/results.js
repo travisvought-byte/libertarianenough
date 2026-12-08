@@ -82,6 +82,8 @@
   html+='<div class="meter" role="img" aria-label="Purity '+me.purity+' out of 100"><span style="width:'+me.purity+'%"></span></div>';
   html+='<p><b>'+esc(verdict(me.purity))+'</b></p>';
   if(me.type==='collectivist') html+='<p>We rounded it down to zero. You know why.</p>';
+  /* Lower scores get the joke and the welcome. No purity test at the door. */
+  else if(me.purity<70) html+='<div class="note"><p><b>No purity test required.</b> If '+(isMine?'you distrust':'they distrust')+' the state, there\'s a seat for '+(isMine?'you':'them')+'. The rest is a conversation.</p><p><a href="states/index.html">Find your state party</a></p></div>';
   /* Top marks are fine. The note says what they cost. */
   if(me.purity>=85&&me.type!=='collectivist'){
     var Y=isMine?'You':'They', y2=isMine?'you':'they', yr=isMine?'your':'their', yrs=isMine?'yourself':'themselves';
