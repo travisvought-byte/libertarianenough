@@ -129,7 +129,7 @@ def results():
 <p>The questions the purity police actually care about, and how you did.</p>
 <div id="receipts"></div>
 <h2>Share it, start a fight</h2>
-<p>Your link holds your answers, so anyone who opens it sees this result. If they've taken the quiz in their own browser, they'll see who's more libertarian enough.</p>
+<p id="share-note">Your link holds your answers, so anyone who opens it sees this result. If they've taken the quiz in their own browser, they'll see who's more libertarian enough.</p>
 <div class="copyrow"><label class="sr" for="share-url">Your results link</label><input id="share-url" readonly><button class="btn" id="copy-btn" type="button">Copy link</button><button class="btn ghost" id="share-native" type="button" hidden>Share</button></div>
 <p id="copy-msg" aria-live="polite"></p>
 <h2>Now do something with it</h2>
@@ -140,7 +140,7 @@ def results():
 </div>
 <h2>Everyone on the chart</h2>
 {ref_table(REFS, you_row=True)}
-<p class="row"><a class="btn ghost" href="quiz.html">Retake the quiz</a></p>
+<p class="row"><a class="btn ghost" id="retake" href="quiz.html">Retake the quiz</a></p>
 </div>
 """
     page("results.html", "Your results", "Your libertarian type, purity score and spot on the spectrum.", "", body,

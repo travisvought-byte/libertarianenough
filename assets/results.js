@@ -74,6 +74,8 @@
   html+='<div class="result-head"><svg class="typeic" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><use href="assets/icons.svg#'+t.icon+'"/></svg><div>';
   html+='<p class="kicker">'+(isMine?'You are':'This person is')+'</p><h1 id="type-name" tabindex="-1">'+esc(t.name)+'</h1><p class="lead"><b>'+esc(t.tagline)+'</b></p></div></div>';
   html+='<p>'+esc(t.short)+'</p><p class="sass">'+esc(t.roast)+'</p>';
+  /* Someone opened a friend's link and has no result of their own: their turn, near the top. */
+  if(!isMine&&!mine) html+='<div class="note"><p><b>Think you\'re more libertarian enough?</b> Take the quiz yourself: 41 statements, about five minutes, nothing leaves your browser. Then open their link again and you will both be on the chart.</p><p><a class="btn gold" href="quiz.html">Take the quiz</a></p></div>';
   if(ru) html+='<p>Runner-up: <a href="types/'+ru.id+'.html">'+esc(ru.name)+'</a>. You flirted with it.</p>';
   html+='<p><a href="types/'+t.id+'.html">Read the full '+esc(t.name)+' profile</a></p>';
   html+='<h2>Purity score</h2><p class="purity">'+me.purity+'<span style="font-size:1.4rem">/100</span></p>';
@@ -96,6 +98,10 @@
   var liberty=Math.round((me.E+me.P)/2), lr=me.E-me.P;
   html+='<h2>Where '+(isMine?'you':'they')+' sit</h2><p>Liberty: <b>'+liberty+'</b> of 100. Left to right: <b>'+(Math.abs(lr)<5?'dead center':Math.abs(lr)+' points '+(lr>0?'right':'left')+' of center')+'</b>. That comes from economic freedom <b>'+me.E+'</b> and personal freedom <b>'+me.P+'</b>.</p>';
   out.innerHTML=html;
+  if(!isMine){
+    var rt=document.getElementById('retake'); if(rt) rt.textContent=mineCode?'Retake the quiz':'Take the quiz yourself';
+    var sn=document.getElementById('share-note'); if(sn) sn.textContent='This link holds their answers, so anyone who opens it sees this result. Pass it on, or take the quiz and send your own.';
+  }
   var svg=document.querySelector('#chart svg');
   if(svg){
     if(mine) plot(svg,mine.E,mine.P,'You','#ffffff',true);
